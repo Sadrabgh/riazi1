@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   BookMarked,
+  Library,
   Moon,
   Play,
   Search,
@@ -11,6 +12,8 @@ import {
 } from 'lucide-react';
 import { CHAPTERS } from './data/chapters';
 import { useStudyProgress } from './hooks/useStudyProgress';
+import { useThomasProgress } from './hooks/useThomasProgress';
+import { THOMAS_PROBLEMS } from './data/thomas';
 import type { SearchHit, ThemeMode } from './types';
 import { computeChapterMastery, computeOverallMastery } from './utils/mastery';
 import { getChapterPalette } from './utils/themePalette';
@@ -19,10 +22,12 @@ import { GuidedChapterView } from './components/lesson/GuidedChapterView';
 import { SearchModal } from './components/ui/SearchModal';
 import { ConfirmResetButton } from './components/ui/ConfirmResetButton';
 import { CheatSheetPage } from './pages/CheatSheetPage';
+import { ThomasBankPage } from './pages/ThomasBankPage';
 
 type RouteState =
   | { page: 'home' }
   | { page: 'cheatsheet' }
+  | { page: 'thomas'; chapterId?: string; stepId?: string }
   | { page: 'chapter'; chapterId: string; stepIndex: number };
 
 const THEME_KEY = 'math1-v5-theme';
@@ -32,6 +37,13 @@ function parseHash(): RouteState {
   if (!hash) return { page: 'home' };
   if (hash === 'cheatsheet') return { page: 'cheatsheet' };
   const parts = hash.split('/');
+  if (parts[0] === 'thomas') {
+    return {
+      page: 'thomas',
+      chapterId: parts[1] || undefined,
+      stepId: parts[2] || undefined,
+    };
+  }
   if (parts[0] === 'chapter' && parts[1]) {
     const exists = CHAPTERS.some((c) => c.id === parts[1]);
     if (exists) {
@@ -79,6 +91,13 @@ export default function App() {
     resetAllProgress,
   } = useStudyProgress();
 
+  const {
+    solvedIds: thomasSolvedIds,
+    toggleSolved: toggleThomasSolved,
+    resetChapter: resetThomasChapter,
+    resetAll: resetThomasAll,
+  } = useThomasProgress();
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
@@ -114,6 +133,17 @@ export default function App() {
   const navigateCheatSheet = useCallback(() => {
     window.location.hash = '#/cheatsheet';
     setRoute({ page: 'cheatsheet' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const navigateThomas = useCallback((chapterId?: string, stepId?: string) => {
+    const target = chapterId
+      ? stepId
+        ? `#/thomas/${chapterId}/${stepId}`
+        : `#/thomas/${chapterId}`
+      : '#/thomas';
+    window.location.hash = target;
+    setRoute({ page: 'thomas', chapterId, stepId });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -205,6 +235,25 @@ export default function App() {
           </a>
 
           <nav className="flex items-center gap-1.5 sm:gap-2">
+            <a
+              href="#/thomas"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateThomas();
+              }}
+              aria-label="بانک مسائل توماس"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium no-underline transition-colors min-h-[40px]"
+              style={{
+                backgroundColor:
+                  route.page === 'thomas' ? 'var(--brand-soft)' : 'transparent',
+                color:
+                  route.page === 'thomas' ? 'var(--brand)' : 'var(--text-secondary)',
+              }}
+            >
+              <Library className="w-4 h-4" />
+              <span className="hidden sm:inline">بانک توماس</span>
+            </a>
+
             <a
               href="#/cheatsheet"
               onClick={(e) => {
@@ -324,6 +373,20 @@ export default function App() {
                       <ArrowLeft className="w-4 h-4" />
                     </motion.button>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={() => navigateThomas()}
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      border: '1px solid var(--border-strong)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <Library className="w-4 h-4" style={{ color: 'var(--brand)' }} />
+                    بانک توماس ({THOMAS_PROBLEMS.length} سوال)
+                  </button>
 
                   <button
                     type="button"
@@ -520,7 +583,24 @@ export default function App() {
             onResetStep={resetStepProgress}
             onResetChapter={resetChapterProgress}
             onNavigateChapter={navigateChapter}
+            onOpenThomas={navigateThomas}
             onBackHome={navigateHome}
+          />
+        )}
+
+        {route.page === 'thomas' && (
+          <ThomasBankPage
+            chapters={CHAPTERS}
+            problems={THOMAS_PROBLEMS}
+            solvedIds={thomasSolvedIds}
+            theme={theme}
+            initialChapterId={route.chapterId}
+            initialStepId={route.stepId}
+            onToggleSolved={toggleThomasSolved}
+            onResetChapter={resetThomasChapter}
+            onResetAll={resetThomasAll}
+            onBackHome={navigateHome}
+            onOpenChapterStep={navigateChapter}
           />
         )}
 

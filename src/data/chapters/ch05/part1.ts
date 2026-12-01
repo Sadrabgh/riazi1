@@ -21,20 +21,303 @@ export const ch05Part1Steps: LessonStep[] = [
       },
     ],
     examples: [
-      { id: 'ch5-ex1', number: '۱', question: 'حاصل $\\int_{-1}^1 |xe^x|\\,dx$ را بیابید.', hint: 'در $[-1,0]$ منفی و در $[0,1]$ مثبت است؛ سپس جزبه‌جز بزنید.', steps: [{ label: 'شکستن بازه در x=0', text: '$[-e^x(x-1)]_{-1}^0 + [e^x(x-1)]_0^1 = (1-\\frac{2}{e}) + (0+1)$:' }], answerLatex: '2 - \\frac{2}{e}' },
-      { id: 'ch5-ex2', number: '۲', question: 'مساحت محصور به دو منحنی $f(x)=e^x$ و $g(x)=e^{e^x+x}$ در بازه $[0,1]$ را بیابید.', hint: 'در $[0,1]$ داریم $g(x) > f(x)$؛ تغییر متغیر $u=e^x$ بزنید.', steps: [{ label: 'تغییر متغیر u=e^x', text: '$\\int_1^e(e^u-1)du = [e^u-u]_1^e = e^e - e - (e-1)$:' }], answerLatex: 'e^e - 2e + 1' },
-      { id: 'ch5-ex3', number: '۳', question: 'مقدار $\\int_{-\\pi}^\\pi x\\cos(x+|x|)\\,dx$ را بیابید.', hint: 'در $[-\\pi,0]$ داریم $x+|x|=0$ و در $[0,\\pi]$ داریم $x+|x|=2x$.', steps: [{ label: 'تفکیک بازه و جزبه‌جز', text: '$\\int_{-\\pi}^0 x\\,dx + \\int_0^\\pi x\\cos 2x\\,dx = -\\frac{\\pi^2}{2} + 0$:' }], answerLatex: '-\\frac{\\pi^2}{2}' },
-      { id: 'ch5-ex4', number: '۴', question: 'حاصل $\\int_{-5}^1 \\ln(\\sqrt{x^2+4x+5} - x - 2)\\,dx$ را بیابید.', hint: '$u=x+2$ بگذارید تا بازه به $[-3,3]$ تبدیل شود؛ تابع $\\ln(\\sqrt{u^2+1}-u)$ فرد است!', steps: [{ label: 'تغییر متغیر متقارن', text: '$\\int_{-3}^3 \\ln(\\sqrt{u^2+1}-u)\\,du = 0$ چون $f(-u) = \\ln(\\sqrt{u^2+1}+u) = -f(u)$:' }], answerLatex: '0' },
-      { id: 'ch5-ex5', number: '۵', question: 'حاصل $\\int_{-1}^1\\frac{dx}{1+x^5+\\sqrt{1+x^{10}}}$ را بیابید.', hint: 'صورت و مخرج را در مزدوج $(1+x^5) - \\sqrt{1+x^{10}}$ ضرب کنید.', steps: [{ label: 'گویاسازی و حذف بخش فرد', text: '$\\int_{-1}^1\\frac{1}{2}dx + \\int_{-1}^1\\frac{1-\\sqrt{1+x^{10}}}{2x^5}dx = 1 + 0$:' }], answerLatex: '1' },
+      {
+        id: 'ch5-ex1',
+        number: '۱',
+        question: 'حاصل $\\int_{-1}^1 |xe^x|\\,dx$ را بیابید.',
+        hint: 'در $[-1,0]$ منفی و در $[0,1]$ مثبت است؛ سپس جزبه‌جز بزنید.',
+        steps: [
+          {
+            label: 'گام ۱: تعیین علامت و شکستن بازه در $x=0$',
+            text: 'چون $e^x > 0$ همیشه مثبت است، علامت عبارت $xe^x$ تابع علامت $x$ است. در بازه $[-1,0]$ داریم $|xe^x| = -xe^x$ و در بازه $[0,1]$ داریم $|xe^x| = xe^x$؛ بنابراین بازه را در $x=0$ می‌شکنیم:',
+            latex: '\\int_{-1}^{1} |xe^x|\\,dx = -\\int_{-1}^{0} xe^x\\,dx + \\int_{0}^{1} xe^x\\,dx',
+          },
+          {
+            label: 'گام ۲: محاسبه پادمشتق با انتگرال‌گیری جزبه‌جز',
+            text: 'برای یافتن پادمشتق $xe^x$ از روش جزبه‌جز با انتخاب $u = x$ و $dv = e^x\\,dx$ (در نتیجه $du = dx$ و $v = e^x$) استفاده می‌کنیم:',
+            latex: '\\int xe^x\\,dx = xe^x - \\int e^x\\,dx = e^x(x-1) + C',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌های بالا و پایین',
+            text: 'پادمشتق به‌دست‌آمده را در هر دو انتگرال جایگذاری کرده و کران بالا منهای کران پایین را محاسبه می‌کنیم:',
+            latex: '-\\left[e^x(x-1)\\right]_{-1}^{0} + \\left[e^x(x-1)\\right]_{0}^{1} = -\\left(-1 + \\frac{2}{e}\\right) + (0 - (-1)) = \\left(1 - \\frac{2}{e}\\right) + 1 = 2 - \\frac{2}{e}',
+          },
+        ],
+        answerLatex: '2 - \\frac{2}{e}',
+      },
+      {
+        id: 'ch5-ex2',
+        number: '۲',
+        question: 'مساحت محصور به دو منحنی $f(x)=e^x$ و $g(x)=e^{e^x+x}$ در بازه $[0,1]$ را بیابید.',
+        hint: 'در $[0,1]$ داریم $g(x) > f(x)$؛ تغییر متغیر $u=e^x$ بزنید.',
+        steps: [
+          {
+            label: 'گام ۱: تشخیص منحنی بالایی و تشکیل انتگرال مساحت',
+            text: 'در بازه $[0,1]$ همواره $e^x > 0$ است، پس $e^x + x > x$ و در نتیجه $g(x) = e^{e^x+x} > e^x = f(x)$ می‌باشد. با استفاده از $e^{e^x+x} = e^{e^x} \\cdot e^x$ انتگرال مساحت را می‌نویسیم:',
+            latex: 'S = \\int_{0}^{1} \\left(e^{e^x+x} - e^x\\right)dx = \\int_{0}^{1} \\left(e^{e^x} - 1\\right)e^x\\,dx',
+          },
+          {
+            label: 'گام ۲: تغییر متغیر، تبدیل کران‌ها و محاسبه پادمشتق',
+            text: 'تغییر متغیر $u = e^x$ می‌زنیم که نتیجه می‌دهد $du = e^x\\,dx$. برای کران‌ها: به ازای $x=0$ داریم $u=1$ و به ازای $x=1$ داریم $u=e$. سپس پادمشتق را می‌یابیم:',
+            latex: 'S = \\int_{1}^{e} (e^u - 1)\\,du = \\left[e^u - u\\right]_{1}^{e}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران بالا منهای کران پایین',
+            text: 'کران‌های جدید $u=e$ و $u=1$ را در پادمشتق قرار داده و ساده‌سازی می‌کنیم:',
+            latex: 'S = (e^e - e) - (e^1 - 1) = e^e - 2e + 1',
+          },
+        ],
+        answerLatex: 'e^e - 2e + 1',
+      },
+      {
+        id: 'ch5-ex3',
+        number: '۳',
+        question: 'مقدار $\\int_{-\\pi}^\\pi x\\cos(x+|x|)\\,dx$ را بیابید.',
+        hint: 'در $[-\\pi,0]$ داریم $x+|x|=0$ و در $[0,\\pi]$ داریم $x+|x|=2x$.',
+        steps: [
+          {
+            label: 'گام ۱: شکستن قدرمطلق در $x=0$',
+            text: 'در بازه $[-\\pi,0]$ داریم $|x| = -x$ پس $x+|x|=0$ و $\\cos(0)=1$ می‌شود. در بازه $[0,\\pi]$ داریم $|x|=x$ پس $x+|x|=2x$ می‌گردد:',
+            latex: 'I = \\int_{-\\pi}^{0} x\\cos(0)\\,dx + \\int_{0}^{\\pi} x\\cos(2x)\\,dx = \\int_{-\\pi}^{0} x\\,dx + \\int_{0}^{\\pi} x\\cos(2x)\\,dx',
+          },
+          {
+            label: 'گام ۲: محاسبه انتگرال اول و پادمشتق انتگرال دوم',
+            text: 'انتگرال اول مستقیماً محاسبه می‌شود. برای انتگرال دوم از جزبه‌جز با $u=x$ و $dv=\\cos(2x)\\,dx$ (در نتیجه $v = \\frac{1}{2}\\sin(2x)$) استفاده می‌کنیم:',
+            latex: '\\int_{-\\pi}^{0} x\\,dx = \\left[\\frac{x^2}{2}\\right]_{-\\pi}^{0} = 0 - \\frac{\\pi^2}{2} = -\\frac{\\pi^2}{2}, \\qquad \\int x\\cos(2x)\\,dx = \\frac{x}{2}\\sin(2x) + \\frac{1}{4}\\cos(2x) + C',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌ها در انتگرال دوم و جمع نتایج',
+            text: 'کران‌های $0$ و $\\pi$ را در پادمشتق انتگرال دوم قرار داده و با حاصل انتگرال اول جمع می‌کنیم:',
+            latex: '\\left[\\frac{x}{2}\\sin(2x) + \\frac{1}{4}\\cos(2x)\\right]_{0}^{\\pi} = \\left(0 + \\frac{1}{4}\\right) - \\left(0 + \\frac{1}{4}\\right) = 0 \\implies I = -\\frac{\\pi^2}{2} + 0 = -\\frac{\\pi^2}{2}',
+          },
+        ],
+        answerLatex: '-\\frac{\\pi^2}{2}',
+      },
+      {
+        id: 'ch5-ex4',
+        number: '۴',
+        question: 'حاصل $\\int_{-5}^1 \\ln(\\sqrt{x^2+4x+5} - x - 2)\\,dx$ را بیابید.',
+        hint: '$u=x+2$ بگذارید تا بازه به $[-3,3]$ تبدیل شود؛ تابع $\\ln(\\sqrt{u^2+1}-u)$ فرد است!',
+        steps: [
+          {
+            label: 'گام ۱: مربع کامل کردن و تبدیل کران‌ها به بازه متقارن',
+            text: 'عبارت زیر رادیکال را به شکل $(x+2)^2 + 1$ می‌نویسیم و تغییر متغیر $u = x+2$ ($du=dx$) اعمال می‌کنیم. کران پایین $x=-5$ به $u=-3$ و کران بالا $x=1$ به $u=3$ تبدیل می‌شود:',
+            latex: 'u = x + 2 \\implies I = \\int_{-3}^{3} \\ln\\left(\\sqrt{u^2+1} - u\\right)du',
+          },
+          {
+            label: 'گام ۲: بررسی فرد بودن تابع زیر انتگرال',
+            text: 'فرض می‌کنیم $f(u) = \\ln(\\sqrt{u^2+1} - u)$. برای محاسبه $f(-u)$، عبارت داخل لگاریتم را در مزدوجش ضرب و تقسیم می‌کنیم تا رابطه با $f(u)$ مشخص شود:',
+            latex: 'f(-u) = \\ln\\left(\\sqrt{u^2+1} + u\\right) = \\ln\\left(\\frac{(u^2+1) - u^2}{\\sqrt{u^2+1} - u}\\right) = -\\ln\\left(\\sqrt{u^2+1} - u\\right) = -f(u)',
+          },
+          {
+            label: 'گام ۳: اعمال قضیه تقارن روی بازه $[-3,3]$',
+            text: 'چون $f(u)$ تابعی پیوسته و فرد روی بازه متقارن $[-3,3]$ است، حاصل انتگرال معین آن بدون نیاز به محاسبه پادمشتق برابر صفر است:',
+            latex: 'I = \\int_{-3}^{3} f(u)\\,du = 0',
+          },
+        ],
+        answerLatex: '0',
+      },
+      {
+        id: 'ch5-ex5',
+        number: '۵',
+        question: 'حاصل $\\int_{-1}^1\\frac{dx}{1+x^5+\\sqrt{1+x^{10}}}$ را بیابید.',
+        hint: 'صورت و مخرج را در مزدوج $(1+x^5) - \\sqrt{1+x^{10}}$ ضرب کنید.',
+        steps: [
+          {
+            label: 'گام ۱: گویاسازی مخرج با ضرب در مزدوج',
+            text: 'صورت و مخرج کسر را در مزدوج $(1+x^5) - \\sqrt{1+x^{10}}$ ضرب می‌کنیم تا جمله $x^{10}$ و ثابت $1$ در مخرج حذف شوند:',
+            latex: '\\frac{1}{1+x^5+\\sqrt{1+x^{10}}} = \\frac{1+x^5-\\sqrt{1+x^{10}}}{(1+x^5)^2 - (1+x^{10})} = \\frac{1+x^5-\\sqrt{1+x^{10}}}{2x^5}',
+          },
+          {
+            label: 'گام ۲: تفکیک به بخش ثابت و تابع فرد',
+            text: 'کسر را به دو جمله جدا می‌کنیم. تابع $g(x) = \\frac{1-\\sqrt{1+x^{10}}}{2x^5}$ در $x=0$ ناپیوستگی رفع‌شدنی دارد (حدش صفر است) و چون صورتش زوج و مخرجش فرد است، خود $g(x)$ فرد می‌باشد:',
+            latex: 'I = \\int_{-1}^{1} \\frac{1}{2}\\,dx + \\int_{-1}^{1} \\frac{1-\\sqrt{1+x^{10}}}{2x^5}\\,dx',
+          },
+          {
+            label: 'گام ۳: حذف بخش فرد و محاسبه انتگرال نهایی',
+            text: 'انتگرال بخش فرد روی بازه متقارن $[-1,1]$ برابر صفر است و برای بخش ثابت کران بالا منهای کران پایین را جایگذاری می‌کنیم:',
+            latex: 'I = \\left[\\frac{x}{2}\\right]_{-1}^{1} + 0 = \\frac{1}{2} - \\left(-\\frac{1}{2}\\right) = 1',
+          },
+        ],
+        answerLatex: '1',
+      },
     ],
     exercises: [
-      { id: 'ch5-pr1-1', number: '۱-۱', difficulty: 'امتحانی', question: 'حاصل $\\int_0^{\\ln 2}\\sqrt{e^x-1}\\,dx$ را بیابید.', hint: '$u=\\sqrt{e^x-1} \\Rightarrow 2\\int_0^1\\frac{u^2}{u^2+1}du$.', steps: [{ label: 'تغییر متغیر رادیکالی', text: '$2\\int_0^1(1 - \\frac{1}{u^2+1})du = 2[u-\\tan^{-1}u]_0^1$:' }], answerLatex: '2 - \\frac{\\pi}{2}' },
-      { id: 'ch5-pr1-2', number: '۱-۲', difficulty: 'امتحانی', question: 'حاصل $\\int_{\\ln 2}^{\\ln 3}\\frac{1-e^{-2x}}{1+e^{-2x}}\\,dx$ را بیابید.', hint: 'صورت و مخرج را در $e^x$ ضرب کنید: $\\frac{e^x-e^{-x}}{e^x+e^{-x}}$ که دقیقاً مشتق $\\ln(e^x+e^{-x})$ است.', steps: [{ label: 'تغییر متغیر u=e^x+e^{-x}', text: '$[\\ln(e^x+e^{-x})]_{\\ln 2}^{\\ln 3} = \\ln(3+\\frac{1}{3}) - \\ln(2+\\frac{1}{2}) = \\ln\\frac{10/3}{5/2}$:' }], answerLatex: '\\ln\\left(\\frac{4}{3}\\right)' },
-      { id: 'ch5-pr1-3', number: '۱-۳', difficulty: 'امتحانی', question: 'حاصل $\\int_0^{\\pi/2}\\frac{2\\sin x+\\cos x}{2\\sin x-3\\cos x}\\,dx$ (در صورت پیوستگی یا مقدار اصلی با علامت $+3\\cos x$ در مخرج) را بررسی کنید.', hint: 'با مخرج $2\\sin x-3\\cos x$ در $\\tan x=\\frac{3}{2}$ مجانب دارد (ناسره واگرا)؛ اگر مخرج $2\\sin x+3\\cos x$ باشد با روش $A(\\text{مخرج})+B(\\text{مشتق مخرج})$ حل می‌شود.', steps: [{ label: 'بررسی ناپیوستگی', text: 'چون در $x_0 = \\tan^{-1}(3/2) \\in (0,\\pi/2)$ مخرج صفر ساده دارد و صورت غیرصفر است، انتگرال واگراست.' }], answerLatex: '\\text{واگرا (مجانب در } x = \\tan^{-1}\\tfrac{3}{2}\\text{)}' },
-      { id: 'ch5-pr1-4', number: '۱-۴', difficulty: 'پایه', question: 'حاصل $\\int_1^e\\frac{1}{x}\\sqrt{(\\ln x)^2+(\\ln x)^3}\\,dx$ را بیابید.', hint: '$u=\\ln x \\in [0,1]$ و سپس $\\int_0^1 u\\sqrt{1+u}\\,du$.', steps: [{ label: 'تغییر متغیر u=ln x و t=1+u', text: '$\\int_1^2(t-1)\\sqrt{t}\\,dt = [\\frac{2}{5}t^{5/2}-\\frac{2}{3}t^{3/2}]_1^2$:' }], answerLatex: '\\frac{4\\sqrt{2}+4}{15}' },
-      { id: 'ch5-pr1-5', number: '۱-۵', difficulty: 'پایه', question: 'حاصل $\\int_0^1\\ln(1+x^2)\\,dx$ را بیابید.', hint: 'جزبه‌جز با $u=\\ln(1+x^2), dv=dx$.', steps: [{ label: 'جزبه‌جز', text: '$[x\\ln(1+x^2)]_0^1 - 2\\int_0^1(1 - \\frac{1}{1+x^2})dx$:' }], answerLatex: '\\ln 2 - 2 + \\frac{\\pi}{2}' },
-      { id: 'ch5-pr1-6', number: '۱-۶', difficulty: 'پایه', question: 'حاصل $\\int_{-1}^1 2|x|e^{-x^2}\\,dx$ را بیابید.', hint: 'تابع زوج است: $4\\int_0^1 x e^{-x^2}dx$.', steps: [{ label: 'تقارن زوج و تغییر متغیر u=-x^2', text: '$[-2e^{-x^2}]_0^1 = 2(1 - e^{-1})$:' }], answerLatex: '2\\left(1 - \\frac{1}{e}\\right)' },
-      { id: 'ch5-pr1-7', number: '۱-۷', difficulty: 'پایه', question: 'حاصل $\\int_{-1/2}^{1/2}\\ln\\left(\\frac{1+x}{1-x}\\right)\\sin^2 x\\,dx$ را بیابید.', hint: '$\\ln\\frac{1+x}{1-x}$ فرد و $\\sin^2 x$ زوج است؛ حاصل‌ضربشان فرد است!', steps: [{ label: 'تقارن فرد روی بازه متقارن', text: 'انتگرال تابع فرد روی $[-\\frac{1}{2},\\frac{1}{2}]$ برابر صفر است:' }], answerLatex: '0' },
+      {
+        id: 'ch5-pr1-1',
+        number: '۱-۱',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int_0^{\\ln 2}\\sqrt{e^x-1}\\,dx$ را بیابید.',
+        hint: '$u=\\sqrt{e^x-1} \\Rightarrow 2\\int_0^1\\frac{u^2}{u^2+1}du$.',
+        steps: [
+          {
+            label: 'گام ۱: تغییر متغیر رادیکالی و تبدیل کران‌ها',
+            text: 'قرار می‌دهیم $u = \\sqrt{e^x-1}$ که نتیجه می‌دهد $e^x = u^2+1$ و $e^x\\,dx = 2u\\,du$ پس $dx = \\frac{2u}{u^2+1}\\,du$. کران‌ها از $x=0 \\to u=0$ و از $x=\\ln 2 \\to u=\\sqrt{2-1}=1$ تغییر می‌کنند:',
+            latex: 'I = \\int_{0}^{1} u\\cdot\\frac{2u}{u^2+1}\\,du = 2\\int_{0}^{1} \\frac{u^2}{u^2+1}\\,du',
+          },
+          {
+            label: 'گام ۲: تفکیک کسر و محاسبه پادمشتق',
+            text: 'در صورت یک واحد اضافه و کم می‌کنیم تا $\\frac{u^2}{u^2+1} = 1 - \\frac{1}{u^2+1}$ شود و سپس پادمشتق هر جمله را می‌نویسیم:',
+            latex: 'I = 2\\int_{0}^{1} \\left(1 - \\frac{1}{u^2+1}\\right)du = 2\\left[u - \\tan^{-1}u\\right]_{0}^{1}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌های بالا و پایین',
+            text: 'مقادیر $u=1$ و $u=0$ را در پادمشتق قرار داده و حاصل نهایی را ساده می‌کنیم:',
+            latex: 'I = 2\\left[(1 - \\tan^{-1}1) - (0 - \\tan^{-1}0)\\right] = 2\\left(1 - \\frac{\\pi}{4}\\right) = 2 - \\frac{\\pi}{2}',
+          },
+        ],
+        answerLatex: '2 - \\frac{\\pi}{2}',
+      },
+      {
+        id: 'ch5-pr1-2',
+        number: '۱-۲',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int_{\\ln 2}^{\\ln 3}\\frac{1-e^{-2x}}{1+e^{-2x}}\\,dx$ را بیابید.',
+        hint: 'صورت و مخرج را در $e^x$ ضرب کنید: $\\frac{e^x-e^{-x}}{e^x+e^{-x}}$ که دقیقاً مشتق $\\ln(e^x+e^{-x})$ است.',
+        steps: [
+          {
+            label: 'گام ۱: بازنویسی کسر و انتخاب تغییر متغیر',
+            text: 'صورت و مخرج را در $e^x$ ضرب می‌کنیم تا صورت دقیقاً مشتق مخرج شود؛ سپس تغییر متغیر $u = e^x + e^{-x}$ با $du = (e^x - e^{-x})\\,dx$ را اعمال می‌کنیم:',
+            latex: 'I = \\int_{\\ln 2}^{\\ln 3} \\frac{e^x - e^{-x}}{e^x + e^{-x}}\\,dx, \\qquad u = e^x + e^{-x} \\implies du = (e^x - e^{-x})\\,dx',
+          },
+          {
+            label: 'گام ۲: محاسبه پادمشتق',
+            text: 'با توجه به فرم $\\int \\frac{du}{u} = \\ln|u| + C$ و مثبت بودن $e^x + e^{-x}$، پادمشتق مستقیماً به دست می‌آید:',
+            latex: 'I = \\left[\\ln\\left(e^x + e^{-x}\\right)\\right]_{\\ln 2}^{\\ln 3}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌ها و ساده‌سازی لگاریتم',
+            text: 'کران‌های $\\ln 3$ و $\\ln 2$ را جایگذاری می‌کنیم (با توجه به $e^{\\ln a} = a$ و $e^{-\\ln a} = \\frac{1}{a}$) و تفاضل لگاریتم‌ها را به نسبت تبدیل می‌کنیم:',
+            latex: 'I = \\ln\\left(3 + \\frac{1}{3}\\right) - \\ln\\left(2 + \\frac{1}{2}\\right) = \\ln\\left(\\frac{10}{3}\\right) - \\ln\\left(\\frac{5}{2}\\right) = \\ln\\left(\\frac{10/3}{5/2}\\right) = \\ln\\left(\\frac{4}{3}\\right)',
+          },
+        ],
+        answerLatex: '\\ln\\left(\\frac{4}{3}\\right)',
+      },
+      {
+        id: 'ch5-pr1-3',
+        number: '۱-۳',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int_0^{\\pi/2}\\frac{2\\sin x+\\cos x}{2\\sin x-3\\cos x}\\,dx$ (در صورت پیوستگی یا مقدار اصلی با علامت $+3\\cos x$ در مخرج) را بررسی کنید.',
+        hint: 'با مخرج $2\\sin x-3\\cos x$ در $\\tan x=\\frac{3}{2}$ مجانب دارد (ناسره واگرا)؛ اگر مخرج $2\\sin x+3\\cos x$ باشد با روش $A(\\text{مخرج})+B(\\text{مشتق مخرج})$ حل می‌شود.',
+        steps: [
+          {
+            label: 'گام ۱: یافتن ریشه مخرج در بازه انتگرال‌گیری',
+            text: 'ابتدا بررسی می‌کنیم آیا مخرج در بازه $[0, \\frac{\\pi}{2}]$ صفر می‌شود یا خیر. با مساوی صفر قرار دادن مخرج، یک نقطه ناپیوستگی درون بازه پیدا می‌شود:',
+            latex: '2\\sin x - 3\\cos x = 0 \\implies \\tan x = \\frac{3}{2} \\implies x_0 = \\tan^{-1}\\left(\\frac{3}{2}\\right) \\in \\left(0, \\frac{\\pi}{2}\\right)',
+          },
+          {
+            label: 'گام ۲: بررسی مرتبه ناپیوستگی و واگرایی انتگرال ناسره',
+            text: 'در نقطه $x_0$ صورت برابر $2\\sin x_0 + \\cos x_0 = 4\\cos x_0 \\neq 0$ است، ولی مخرج ریشه ساده دارد (مشتق مخرج در $x_0$ ناصفر است). بنابراین تابع در همسایگی $x_0$ هم‌ارز $\\frac{c}{x-x_0}$ بوده و انتگرال ناسره در دو سمت $x_0$ به بی‌نهایت میل می‌کند:',
+            latex: '\\int_{0}^{x_0} \\frac{2\\sin x + \\cos x}{2\\sin x - 3\\cos x}\\,dx = -\\infty, \\qquad \\int_{x_0}^{\\pi/2} \\frac{2\\sin x + \\cos x}{2\\sin x - 3\\cos x}\\,dx = +\\infty',
+          },
+          {
+            label: 'گام ۳: نتیجه‌گیری نهایی (و اشاره به حالت مخرج مثبت)',
+            text: 'چون هر دو انتگرال ناسره واگرا هستند، انتگرال داده‌شده واگراست. (در حالت جایگزین با مخرج $2\\sin x+3\\cos x > 0$ روی $[0,\\frac{\\pi}{2}]$، با نوشتن صورت به شکل $A(2\\sin x+3\\cos x)+B(2\\cos x-3\\sin x)$ به $A=\\frac{7}{13}$ و $B=-\\frac{4}{13}$ رسیده و انتگرال همگرا می‌شود.)',
+            latex: '\\text{واگرا (مجانب در } x = \\tan^{-1}\\tfrac{3}{2}\\text{)}',
+          },
+        ],
+        answerLatex: '\\text{واگرا (مجانب در } x = \\tan^{-1}\\tfrac{3}{2}\\text{)}',
+      },
+      {
+        id: 'ch5-pr1-4',
+        number: '۱-۴',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int_1^e\\frac{1}{x}\\sqrt{(\\ln x)^2+(\\ln x)^3}\\,dx$ را بیابید.',
+        hint: '$u=\\ln x \\in [0,1]$ و سپس $\\int_0^1 u\\sqrt{1+u}\\,du$.',
+        steps: [
+          {
+            label: 'گام ۱: تغییر متغیر اول و خروج از زیر رادیکال',
+            text: 'قرار می‌دهیم $u = \\ln x$ که می‌دهد $du = \\frac{dx}{x}$. کران‌ها از $x=1 \\to u=0$ و از $x=e \\to u=1$ تغییر می‌کنند. چون $u \\ge 0$ است، داریم $\\sqrt{u^2} = u$:',
+            latex: 'u = \\ln x \\implies I = \\int_{0}^{1} \\sqrt{u^2(1+u)}\\,du = \\int_{0}^{1} u\\sqrt{1+u}\\,du',
+          },
+          {
+            label: 'گام ۲: تغییر متغیر دوم و محاسبه پادمشتق',
+            text: 'قرار می‌دهیم $t = 1+u$ (پس $u = t-1$ و $dt = du$). کران‌ها به $[1,2]$ منتقل می‌شوند. پس از بسط $(t-1)\\sqrt{t} = t^{3/2} - t^{1/2}$، پادمشتق را می‌یابیم:',
+            latex: 'I = \\int_{1}^{2} \\left(t^{3/2} - t^{1/2}\\right)dt = \\left[\\frac{2}{5}t^{5/2} - \\frac{2}{3}t^{3/2}\\right]_{1}^{2}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌های بالا و پایین',
+            text: 'با توجه به $2^{5/2} = 4\\sqrt{2}$ و $2^{3/2} = 2\\sqrt{2}$، کران بالا منهای کران پایین را حساب و مخرج‌مشترک می‌گیریم:',
+            latex: 'I = \\left(\\frac{8\\sqrt{2}}{5} - \\frac{4\\sqrt{2}}{3}\\right) - \\left(\\frac{2}{5} - \\frac{2}{3}\\right) = \\frac{4\\sqrt{2}}{15} - \\left(-\\frac{4}{15}\\right) = \\frac{4\\sqrt{2}+4}{15}',
+          },
+        ],
+        answerLatex: '\\frac{4\\sqrt{2}+4}{15}',
+      },
+      {
+        id: 'ch5-pr1-5',
+        number: '۱-۵',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int_0^1\\ln(1+x^2)\\,dx$ را بیابید.',
+        hint: 'جزبه‌جز با $u=\\ln(1+x^2), dv=dx$.',
+        steps: [
+          {
+            label: 'گام ۱: اعمال انتگرال‌گیری جزبه‌جز',
+            text: 'انتخاب می‌کنیم $u = \\ln(1+x^2)$ و $dv = dx$ که نتیجه می‌دهد $du = \\frac{2x}{1+x^2}\\,dx$ و $v = x$:',
+            latex: 'I = \\left[x\\ln(1+x^2)\\right]_{0}^{1} - \\int_{0}^{1} \\frac{2x^2}{1+x^2}\\,dx',
+          },
+          {
+            label: 'گام ۲: تفکیک کسر گویا و محاسبه پادمشتق',
+            text: 'در انتگرال دوم از اتحاد $\\frac{x^2}{1+x^2} = 1 - \\frac{1}{1+x^2}$ استفاده کرده و پادمشتق کل عبارت را می‌نویسیم:',
+            latex: 'I = \\left[x\\ln(1+x^2)\\right]_{0}^{1} - 2\\int_{0}^{1}\\left(1 - \\frac{1}{1+x^2}\\right)dx = \\left[x\\ln(1+x^2) - 2x + 2\\tan^{-1}x\\right]_{0}^{1}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌های بالا و پایین',
+            text: 'مقادیر $x=1$ و $x=0$ را در پادمشتق جایگذاری می‌کنیم:',
+            latex: 'I = \\left(1\\cdot\\ln 2 - 2 + 2\\cdot\\frac{\\pi}{4}\\right) - (0 - 0 + 0) = \\ln 2 - 2 + \\frac{\\pi}{2}',
+          },
+        ],
+        answerLatex: '\\ln 2 - 2 + \\frac{\\pi}{2}',
+      },
+      {
+        id: 'ch5-pr1-6',
+        number: '۱-۶',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int_{-1}^1 2|x|e^{-x^2}\\,dx$ را بیابید.',
+        hint: 'تابع زوج است: $4\\int_0^1 x e^{-x^2}dx$.',
+        steps: [
+          {
+            label: 'گام ۱: استفاده از تقارن تابع زوج',
+            text: 'چون $f(-x) = 2|-x|e^{-(-x)^2} = 2|x|e^{-x^2} = f(x)$، تابع زیر انتگرال روی بازه متقارن $[-1,1]$ زوج است؛ پس انتگرال برابر دو برابر انتگرال روی $[0,1]$ (که در آن $|x|=x$ است) می‌شود:',
+            latex: 'I = 2\\int_{0}^{1} 2x e^{-x^2}\\,dx = 4\\int_{0}^{1} x e^{-x^2}\\,dx',
+          },
+          {
+            label: 'گام ۲: تغییر متغیر و محاسبه پادمشتق',
+            text: 'تغییر متغیر $u = -x^2$ می‌زنیم که می‌دهد $du = -2x\\,dx$ پس $4x\\,dx = -2\\,du$. کران‌ها از $x=0 \\to u=0$ و از $x=1 \\to u=-1$ تبدیل می‌شوند:',
+            latex: 'I = -2\\int_{0}^{-1} e^u\\,du = 2\\int_{-1}^{0} e^u\\,du = 2\\left[e^u\\right]_{-1}^{0}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران بالا منهای کران پایین',
+            text: 'مقادیر $u=0$ و $u=-1$ را قرار داده و حاصل را ساده می‌کنیم:',
+            latex: 'I = 2\\left(e^0 - e^{-1}\\right) = 2\\left(1 - \\frac{1}{e}\\right)',
+          },
+        ],
+        answerLatex: '2\\left(1 - \\frac{1}{e}\\right)',
+      },
+      {
+        id: 'ch5-pr1-7',
+        number: '۱-۷',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int_{-1/2}^{1/2}\\ln\\left(\\frac{1+x}{1-x}\\right)\\sin^2 x\\,dx$ را بیابید.',
+        hint: '$\\ln\\frac{1+x}{1-x}$ فرد و $\\sin^2 x$ زوج است؛ حاصل‌ضربشان فرد است!',
+        steps: [
+          {
+            label: 'گام ۱: بررسی پیوستگی و تقارن بازه',
+            text: 'در تمام نقاط بازه متقارن $[-\\frac{1}{2}, \\frac{1}{2}]$ داریم $\\frac{1+x}{1-x} > 0$؛ بنابراین تابع زیر انتگرال روی کل این بازه پیوسته است:',
+            latex: 'f(x) = \\ln\\left(\\frac{1+x}{1-x}\\right)\\sin^2 x, \\qquad x \\in \\left[-\\frac{1}{2}, \\frac{1}{2}\\right]',
+          },
+          {
+            label: 'گام ۲: اثبات فرد بودن تابع زیر انتگرال',
+            text: 'به جای $x$ مقدار $-x$ قرار می‌دهیم. بخش لگاریتمی قرینه می‌شود (فرد است) و بخش $\\sin^2(-x) = (-\\sin x)^2 = \\sin^2 x$ ثابت می‌ماند (زوج است)، پس حاصل‌ضربشان فرد است:',
+            latex: 'f(-x) = \\ln\\left(\\frac{1-x}{1+x}\\right)\\sin^2(-x) = -\\ln\\left(\\frac{1+x}{1-x}\\right)\\sin^2 x = -f(x)',
+          },
+          {
+            label: 'گام ۳: اعمال قضیه تقارن و نتیجه‌گیری',
+            text: 'انتگرال معین هر تابع پیوسته و فرد روی یک بازه متقارن نسبت به مبدأ دقیقاً برابر صفر است:',
+            latex: '\\int_{-1/2}^{1/2} \\ln\\left(\\frac{1+x}{1-x}\\right)\\sin^2 x\\,dx = 0',
+          },
+        ],
+        answerLatex: '0',
+      },
     ],
   },
   {
@@ -51,20 +334,314 @@ export const ch05Part1Steps: LessonStep[] = [
       },
     ],
     examples: [
-      { id: 'ch5-ex6-1', number: '۶-۱', question: 'حاصل $\\lim_{n\\to\\infty}\\left(\\frac{n}{(n+1)^2}+\\frac{n}{(n+2)^2}+\\dots+\\frac{n}{(n+n)^2}\\right)$ را بیابید.', hint: 'مخرج را از $n^2$ فاکتور بگیرید تا $\\frac{1}{n}\\sum\\frac{1}{(1+i/n)^2}$ شود.', steps: [{ label: 'تبدیل به انتگرال', text: '$\\int_0^1\\frac{dx}{(1+x)^2} = [-\\frac{1}{1+x}]_0^1 = \\frac{1}{2}$:' }], answerLatex: '\\frac{1}{2}' },
-      { id: 'ch5-ex6-2', number: '۶-۲', question: 'حاصل $\\lim_{n\\to\\infty}\\left(\\frac{n^3}{(n^2+1)^2}+\\frac{n^3}{(n^2+4)^2}+\\dots+\\frac{n^3}{4n^4}\\right)$ را بیابید.', hint: 'از $n^4$ در مخرج فاکتور بگیرید: $\\int_0^1\\frac{dx}{(1+x^2)^2}$ با $x=\\tan\\theta$.', steps: [{ label: 'تغییر متغیر مثلثاتی', text: '$\\int_0^{\\pi/4}\\cos^2\\theta\\,d\\theta = [\\frac{1}{2}(\\theta+\\frac{1}{2}\\sin 2\\theta)]_0^{\\pi/4}$:' }], answerLatex: '\\frac{\\pi}{8} + \\frac{1}{4}' },
-      { id: 'ch5-ex6-3', number: '۶-۳', examTag: 'خواجه نصیر — دی ۹۷', question: 'حاصل $\\lim_{n\\to\\infty}\\frac{1}{n^2}\\left(e^{-1/n}+2e^{-2/n}+\\dots+ne^{-n/n}\\right)$ را بیابید.', hint: '$\\frac{1}{n}\\sum\\frac{i}{n}e^{-i/n} = \\int_0^1 x e^{-x}dx$.', steps: [{ label: 'جزبه‌جز روی [0,1]', text: '$[-xe^{-x}-e^{-x}]_0^1 = 1 - \\frac{2}{e}$:' }], answerLatex: '1 - \\frac{2}{e}' },
-      { id: 'ch5-ex6-4', number: '۶-۴', examTag: 'خواجه نصیر — دی ۹۶', question: 'حاصل $\\lim_{n\\to\\infty}\\frac{1}{n^2}\\left(\\sin\\frac{\\pi}{n}+2\\sin\\frac{2\\pi}{n}+\\dots+(n-1)\\sin\\frac{(n-1)\\pi}{n}\\right)$ را بیابید.', hint: '$\\int_0^1 x\\sin(\\pi x)\\,dx$ با جزبه‌جز.', steps: [{ label: 'جزبه‌جز', text: '$[-\\frac{x}{\\pi}\\cos\\pi x + \\frac{1}{\\pi^2}\\sin\\pi x]_0^1$:' }], answerLatex: '\\frac{1}{\\pi}' },
-      { id: 'ch5-ex6-5', number: '۶-۵', examTag: 'خواجه نصیر — دی ۹۰', question: 'حاصل $\\lim_{n\\to\\infty}\\frac{1}{n}\\left((n+1)(n+2)\\dots(n+n)\\right)^{1/n}$ را بیابید.', hint: '$\\ln A = \\int_0^1\\ln(1+x)\\,dx = 2\\ln 2 - 1 = \\ln(4/e)$.', steps: [{ label: 'لگاریتم‌گیری و انتگرال', text: '$A = e^{\\ln 4 - 1} = \\frac{4}{e}$:' }], answerLatex: '\\frac{4}{e}' },
+      {
+        id: 'ch5-ex6-1',
+        number: '۶-۱',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\left(\\frac{n}{(n+1)^2}+\\frac{n}{(n+2)^2}+\\dots+\\frac{n}{(n+n)^2}\\right)$ را بیابید.',
+        hint: 'مخرج را از $n^2$ فاکتور بگیرید تا $\\frac{1}{n}\\sum\\frac{1}{(1+i/n)^2}$ شود.',
+        steps: [
+          {
+            label: 'گام ۱: نوشتن با سیگما و فاکتورگیری $\\frac{1}{n}$',
+            text: 'مجموع را به شکل سیگما از $k=1$ تا $n$ نوشته و از $n^2$ در مخرج فاکتور می‌گیریم تا ضریب $\\frac{1}{n}$ بیرون بیاید و بقیه عبارت بر حسب $\\frac{k}{n}$ شود:',
+            latex: 'L = \\lim_{n\\to\\infty} \\sum_{k=1}^{n} \\frac{n}{(n+k)^2} = \\lim_{n\\to\\infty} \\frac{1}{n} \\sum_{k=1}^{n} \\frac{1}{\\left(1 + \\frac{k}{n}\\right)^2}',
+          },
+          {
+            label: 'گام ۲: تبدیل مجموع ریمان به انتگرال معین',
+            text: 'با قرار دادن $x = \\frac{k}{n}$ و $dx = \\frac{1}{n}$، وقتی $k$ از $1$ تا $n$ تغییر می‌کند، بازه انتگرال $[0,1]$ و تابع $f(x) = \\frac{1}{(1+x)^2}$ خواهد بود:',
+            latex: 'L = \\int_{0}^{1} \\frac{1}{(1+x)^2}\\,dx',
+          },
+          {
+            label: 'گام ۳: محاسبه انتگرال نهایی',
+            text: 'پادمشتق $(1+x)^{-2}$ برابر $-\\frac{1}{1+x}$ است؛ کران بالا منهای کران پایین را جایگذاری می‌کنیم:',
+            latex: 'L = \\left[-\\frac{1}{1+x}\\right]_{0}^{1} = -\\frac{1}{2} - (-1) = \\frac{1}{2}',
+          },
+        ],
+        answerLatex: '\\frac{1}{2}',
+      },
+      {
+        id: 'ch5-ex6-2',
+        number: '۶-۲',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\left(\\frac{n^3}{(n^2+1)^2}+\\frac{n^3}{(n^2+4)^2}+\\dots+\\frac{n^3}{4n^4}\\right)$ را بیابید.',
+        hint: 'از $n^4$ در مخرج فاکتور بگیرید: $\\int_0^1\\frac{dx}{(1+x^2)^2}$ با $x=\\tan\\theta$.',
+        steps: [
+          {
+            label: 'گام ۱: بازنویسی سیگما و فاکتورگیری $\\frac{1}{n}$',
+            text: 'جمله آخر برابر $\\frac{n^3}{(n^2+n^2)^2}$ است؛ پس جمله عمومی $\\frac{n^3}{(n^2+k^2)^2}$ می‌باشد. از $n^4$ در مخرج فاکتور می‌گیریم:',
+            latex: 'L = \\lim_{n\\to\\infty} \\sum_{k=1}^{n} \\frac{n^3}{(n^2+k^2)^2} = \\lim_{n\\to\\infty} \\frac{1}{n} \\sum_{k=1}^{n} \\frac{1}{\\left(1 + \\left(\\frac{k}{n}\\right)^2\\right)^2}',
+          },
+          {
+            label: 'گام ۲: تبدیل به انتگرال معین و تغییر متغیر مثلثاتی',
+            text: 'این مجموع ریمان روی $[0,1]$ به انتگرال $\\int_0^1 \\frac{dx}{(1+x^2)^2}$ تبدیل می‌شود. با تغییر متغیر $x = \\tan\\theta$ ($dx = \\sec^2\\theta\\,d\\theta$) کران‌ها به $0$ و $\\frac{\\pi}{4}$ تغییر می‌کنند:',
+            latex: 'L = \\int_{0}^{1} \\frac{dx}{(1+x^2)^2} = \\int_{0}^{\\pi/4} \\frac{\\sec^2\\theta}{\\sec^4\\theta}\\,d\\theta = \\int_{0}^{\\pi/4} \\cos^2\\theta\\,d\\theta',
+          },
+          {
+            label: 'گام ۳: کاهش توان و محاسبه انتگرال نهایی',
+            text: 'از اتحاد $\\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}$ استفاده کرده، پادمشتق می‌گیریم و کران‌ها را جایگذاری می‌کنیم:',
+            latex: 'L = \\frac{1}{2}\\int_{0}^{\\pi/4} (1 + \\cos 2\\theta)\\,d\\theta = \\left[\\frac{\\theta}{2} + \\frac{\\sin 2\\theta}{4}\\right]_{0}^{\\pi/4} = \\left(\\frac{\\pi}{8} + \\frac{1}{4}\\right) - 0 = \\frac{\\pi}{8} + \\frac{1}{4}',
+          },
+        ],
+        answerLatex: '\\frac{\\pi}{8} + \\frac{1}{4}',
+      },
+      {
+        id: 'ch5-ex6-3',
+        number: '۶-۳',
+        examTag: 'خواجه نصیر — دی ۹۷',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\frac{1}{n^2}\\left(e^{-1/n}+2e^{-2/n}+\\dots+ne^{-n/n}\\right)$ را بیابید.',
+        hint: '$\\frac{1}{n}\\sum\\frac{i}{n}e^{-i/n} = \\int_0^1 x e^{-x}dx$.',
+        steps: [
+          {
+            label: 'گام ۱: فاکتورگیری $\\frac{1}{n}$ و بازنویسی بر حسب $\\frac{k}{n}$',
+            text: 'ضریب $\\frac{1}{n^2}$ را به صورت $\\frac{1}{n} \\cdot \\frac{1}{n}$ تفکیک می‌کنیم و یک $\\frac{1}{n}$ را داخل سیگما می‌بریم تا ضریب $k$ به $\\frac{k}{n}$ تبدیل شود:',
+            latex: 'L = \\lim_{n\\to\\infty} \\frac{1}{n} \\sum_{k=1}^{n} \\frac{k}{n}\\, e^{-k/n}',
+          },
+          {
+            label: 'گام ۲: تبدیل به انتگرال معین و یافتن پادمشتق',
+            text: 'مجموع ریمان به انتگرال معین روی $[0,1]$ تبدیل می‌شود. با جزبه‌جز ($u=x$ و $dv=e^{-x}\\,dx$ که می‌دهد $v=-e^{-x}$) پادمشتق را به دست می‌آوریم:',
+            latex: 'L = \\int_{0}^{1} x e^{-x}\\,dx = \\left[-x e^{-x} - e^{-x}\\right]_{0}^{1}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌های بالا و پایین',
+            text: 'مقادیر $x=1$ و $x=0$ را در پادمشتق قرار داده و حاصل نهایی را ساده می‌کنیم:',
+            latex: 'L = \\left(-\\frac{1}{e} - \\frac{1}{e}\\right) - (0 - 1) = 1 - \\frac{2}{e}',
+          },
+        ],
+        answerLatex: '1 - \\frac{2}{e}',
+      },
+      {
+        id: 'ch5-ex6-4',
+        number: '۶-۴',
+        examTag: 'خواجه نصیر — دی ۹۶',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\frac{1}{n^2}\\left(\\sin\\frac{\\pi}{n}+2\\sin\\frac{2\\pi}{n}+\\dots+(n-1)\\sin\\frac{(n-1)\\pi}{n}\\right)$ را بیابید.',
+        hint: '$\\int_0^1 x\\sin(\\pi x)\\,dx$ با جزبه‌جز.',
+        steps: [
+          {
+            label: 'گام ۱: تکمیل سیگما و بازنویسی بر حسب $\\frac{k}{n}$',
+            text: 'چون به ازای $k=n$ جمله $n\\sin\\left(\\frac{n\\pi}{n}\\right) = n\\sin\\pi = 0$ است، می‌توانیم جمله $k=n$ را اضافه کرده و با تفکیک $\\frac{1}{n^2} = \\frac{1}{n}\\cdot\\frac{1}{n}$ فرم ریمان را بسازیم:',
+            latex: 'L = \\lim_{n\\to\\infty} \\frac{1}{n} \\sum_{k=1}^{n} \\frac{k}{n}\\sin\\left(\\pi\\cdot\\frac{k}{n}\\right)',
+          },
+          {
+            label: 'گام ۲: تبدیل به انتگرال معین و جزبه‌جز',
+            text: 'مجموع ریمان روی $[0,1]$ به انتگرال $\\int_0^1 x\\sin(\\pi x)\\,dx$ تبدیل می‌شود. با جزبه‌جز ($u=x$ و $dv=\\sin(\\pi x)\\,dx$ پس $v=-\\frac{1}{\\pi}\\cos(\\pi x)$) پادمشتق را محاسبه می‌کنیم:',
+            latex: 'L = \\int_{0}^{1} x\\sin(\\pi x)\\,dx = \\left[-\\frac{x}{\\pi}\\cos(\\pi x) + \\frac{1}{\\pi^2}\\sin(\\pi x)\\right]_{0}^{1}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌ها و محاسبه نهایی',
+            text: 'کران‌های $x=1$ و $x=0$ را با توجه به $\\cos\\pi = -1$ و $\\sin\\pi = 0$ جایگذاری می‌کنیم:',
+            latex: 'L = \\left(-\\frac{1}{\\pi}(-1) + 0\\right) - (0 + 0) = \\frac{1}{\\pi}',
+          },
+        ],
+        answerLatex: '\\frac{1}{\\pi}',
+      },
+      {
+        id: 'ch5-ex6-5',
+        number: '۶-۵',
+        examTag: 'خواجه نصیر — دی ۹۰',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\frac{1}{n}\\left((n+1)(n+2)\\dots(n+n)\\right)^{1/n}$ را بیابید.',
+        hint: '$\\ln A = \\int_0^1\\ln(1+x)\\,dx = 2\\ln 2 - 1 = \\ln(4/e)$.',
+        steps: [
+          {
+            label: 'گام ۱: ورود $\\frac{1}{n}$ به داخل ریشه و لگاریتم‌گیری',
+            text: 'حد را $A$ می‌نامیم. با نوشتن $\\frac{1}{n} = \\left(\\frac{1}{n^n}\\right)^{1/n}$ هر عامل را بر $n$ تقسیم کرده و از دو طرف $\\ln$ می‌گیریم تا ضرب به مجموع ریمان تبدیل شود:',
+            latex: 'A = \\lim_{n\\to\\infty}\\left(\\prod_{k=1}^{n}\\left(1 + \\frac{k}{n}\\right)\\right)^{1/n} \\implies \\ln A = \\lim_{n\\to\\infty} \\frac{1}{n}\\sum_{k=1}^{n} \\ln\\left(1 + \\frac{k}{n}\\right)',
+          },
+          {
+            label: 'گام ۲: تبدیل به انتگرال معین و محاسبه پادمشتق',
+            text: 'مجموع ریمان به انتگرال $\\int_0^1 \\ln(1+x)\\,dx$ تبدیل می‌شود. با استفاده از پادمشتق استاندارد $\\int \\ln u\\,du = u\\ln u - u$ برای $u=1+x$ داریم:',
+            latex: '\\ln A = \\int_{0}^{1} \\ln(1+x)\\,dx = \\left[(1+x)\\ln(1+x) - (1+x)\\right]_{0}^{1}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌ها و بازگشت از لگاریتم',
+            text: 'کران‌های $1$ و $0$ را قرار داده و در نهایت مقدار $A = e^{\\ln A}$ را محاسبه می‌کنیم:',
+            latex: '\\ln A = (2\\ln 2 - 2) - (1\\cdot\\ln 1 - 1) = \\ln 4 - 1 \\implies A = e^{\\ln 4 - 1} = \\frac{4}{e}',
+          },
+        ],
+        answerLatex: '\\frac{4}{e}',
+      },
     ],
     exercises: [
-      { id: 'ch5-pr2-1', number: '۲-۱', examTag: 'خواجه نصیر — دی ۹۲', difficulty: 'امتحانی', question: 'حاصل $\\lim_{n\\to\\infty}\\sum_{i=1}^n\\sqrt[3]{\\frac{2i+4n}{n^4}}$ را بیابید.', hint: 'از $n^3$ مخرج $\\frac{1}{n}$ بیرون می‌آید: $\\int_0^1(2x+4)^{1/3}dx$.', steps: [{ label: 'انتگرال ریمان', text: '$[\\frac{3}{8}(2x+4)^{4/3}]_0^1 = \\frac{3}{8}(6^{4/3} - 4^{4/3})$:' }], answerLatex: '\\frac{3}{8}\\left(6^{4/3} - 4^{4/3}\\right)' },
-      { id: 'ch5-pr2-2', number: '۲-۲', examTag: 'خواجه نصیر — دی ۸۴', difficulty: 'امتحانی', question: 'حاصل $\\lim_{n\\to\\infty}\\frac{\\sqrt[n]{n!}}{n}$ را بیابید.', hint: '$\\ln A = \\frac{1}{n}\\sum_{i=1}^n\\ln\\left(\\frac{i}{n}\\right) \\to \\int_0^1\\ln x\\,dx = -1$.', steps: [{ label: 'لگاریتم‌گیری', text: '$\\ln A = -1 \\implies A = e^{-1}$:' }], answerLatex: '\\frac{1}{e}' },
-      { id: 'ch5-pr2-3', number: '۲-۳', examTag: 'خواجه نصیر — دی ۸۴', difficulty: 'چالشی', question: 'حاصل $\\lim_{n\\to\\infty}\\prod_{i=1}^n\\left(1+\\frac{i}{n}\\right)^{\\frac{1}{n}\\sqrt{1+i/n}}$ را بیابید.', hint: '$\\ln A = \\int_0^1\\sqrt{1+x}\\ln(1+x)\\,dx$؛ تغییر متغیر $u=1+x$ و جزبه‌جز.', steps: [{ label: 'انتگرال‌گیری جزبه‌جز', text: '$[\\frac{2}{3}u^{3/2}\\ln u - \\frac{4}{9}u^{3/2}]_1^2 = \\frac{4\\sqrt{2}}{3}\\ln 2 - \\frac{8\\sqrt{2}-4}{9}$:' }], answerLatex: '\\exp\\left(\\frac{4\\sqrt{2}}{3}\\ln 2 - \\frac{8\\sqrt{2}-4}{9}\\right)' },
-      { id: 'ch5-pr2-4', number: '۲-۴', difficulty: 'پایه', question: 'حاصل $\\lim_{n\\to\\infty}\\frac{\\sum_{i=1}^n\\sinh(i/n)}{\\sum_{i=1}^n\\cosh(i/n)}$ را بیابید.', hint: 'صورت و مخرج را در $\\frac{1}{n}$ ضرب کنید تا نسبت دو انتگرال روی $[0,1]$ شود.', steps: [{ label: 'نسبت دو انتگرال', text: '$\\frac{\\int_0^1\\sinh x\\,dx}{\\int_0^1\\cosh x\\,dx} = \\frac{\\cosh 1 - 1}{\\sinh 1} = \\tanh\\left(\\frac{1}{2}\\right)$:' }], answerLatex: '\\frac{\\cosh 1 - 1}{\\sinh 1} = \\tanh\\left(\\frac{1}{2}\\right)' },
-      { id: 'ch5-pr2-5', number: '۲-۵', difficulty: 'امتحانی', question: 'حاصل $\\lim_{n\\to\\infty}\\sum_{i=1}^n\\frac{i}{n^2}\\tan^{-1}\\left(\\frac{i}{n}\\right)$ را بیابید.', hint: '$\\int_0^1 x\\tan^{-1}x\\,dx$ با جزبه‌جز ($u=\\tan^{-1}x, dv=xdx$).', steps: [{ label: 'جزبه‌جز', text: '$[\\frac{x^2+1}{2}\\tan^{-1}x - \\frac{x}{2}]_0^1 = \\frac{\\pi}{4} - \\frac{1}{2}$:' }], answerLatex: '\\frac{\\pi}{4} - \\frac{1}{2}' },
-      { id: 'ch5-pr2-6', number: '۲-۶', difficulty: 'امتحانی', question: 'حاصل $\\lim_{n\\to\\infty}\\sum_{k=1}^n\\sqrt{\\frac{\\sqrt{k}+\\sqrt{n}}{n^2\\sqrt{n}}}$ را بیابید.', hint: '$\\frac{1}{n}\\sum\\sqrt{\\sqrt{k/n}+1} \\to \\int_0^1\\sqrt{1+\\sqrt{x}}\\,dx$ با $u=\\sqrt{x}$.', steps: [{ label: 'تغییر متغیر u=√x و t=1+u', text: '$2\\int_1^2(t-1)\\sqrt{t}\\,dt = \\frac{8\\sqrt{2}+8}{15}$:' }], answerLatex: '\\frac{8\\sqrt{2}+8}{15}' },
-      { id: 'ch5-pr2-7', number: '۲-۷', difficulty: 'امتحانی', question: 'حاصل $\\lim_{n\\to\\infty}\\frac{2^{1/n}+2^{2/n}+\\dots+2^{n/n}}{3^{1/n}+3^{2/n}+\\dots+3^{n/n}}$ را بیابید.', hint: 'ضرب صورت و مخرج در $\\frac{1}{n}$: $\\frac{\\int_0^1 2^x dx}{\\int_0^1 3^x dx}$.', steps: [{ label: 'نسبت دو انتگرال نمایی', text: '$\\frac{1/\\ln 2}{2/\\ln 3} = \\frac{\\ln 3}{2\\ln 2}$:' }], answerLatex: '\\frac{\\ln 3}{2\\ln 2}' },
+      {
+        id: 'ch5-pr2-1',
+        number: '۲-۱',
+        examTag: 'خواجه نصیر — دی ۹۲',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\sum_{i=1}^n\\sqrt[3]{\\frac{2i+4n}{n^4}}$ را بیابید.',
+        hint: 'از $n^3$ مخرج $\\frac{1}{n}$ بیرون می‌آید: $\\int_0^1(2x+4)^{1/3}dx$.',
+        steps: [
+          {
+            label: 'گام ۱: فاکتورگیری $\\frac{1}{n}$ از زیر ریشه سوم',
+            text: 'مخرج $n^4$ را به شکل $n^3 \\cdot n$ می‌نویسیم؛ عامل $\\frac{1}{n^3}$ به صورت $\\frac{1}{n}$ از زیر ریشه سوم بیرون می‌آید و بقیه بر حسب $\\frac{i}{n}$ نوشته می‌شود:',
+            latex: 'L = \\lim_{n\\to\\infty} \\sum_{i=1}^{n} \\sqrt[3]{\\frac{2i+4n}{n^3 \\cdot n}} = \\lim_{n\\to\\infty} \\frac{1}{n}\\sum_{i=1}^{n} \\left(2\\cdot\\frac{i}{n} + 4\\right)^{1/3}',
+          },
+          {
+            label: 'گام ۲: تبدیل به انتگرال معین و محاسبه پادمشتق',
+            text: 'مجموع ریمان به انتگرال روی $[0,1]$ تبدیل می‌شود. با تغییر متغیر خطی $u = 2x+4$ ($dx = \\frac{du}{2}$) پادمشتق برابر $\\frac{1}{2} \\cdot \\frac{3}{4}(2x+4)^{4/3}$ است:',
+            latex: 'L = \\int_{0}^{1} (2x+4)^{1/3}\\,dx = \\left[\\frac{3}{8}(2x+4)^{4/3}\\right]_{0}^{1}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌های بالا و پایین',
+            text: 'مقادیر $x=1$ و $x=0$ را در پادمشتق جایگذاری می‌کنیم:',
+            latex: 'L = \\frac{3}{8}\\left(6^{4/3} - 4^{4/3}\\right)',
+          },
+        ],
+        answerLatex: '\\frac{3}{8}\\left(6^{4/3} - 4^{4/3}\\right)',
+      },
+      {
+        id: 'ch5-pr2-2',
+        number: '۲-۲',
+        examTag: 'خواجه نصیر — دی ۸۴',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\frac{\\sqrt[n]{n!}}{n}$ را بیابید.',
+        hint: '$\\ln A = \\frac{1}{n}\\sum_{i=1}^n\\ln\\left(\\frac{i}{n}\\right) \\to \\int_0^1\\ln x\\,dx = -1$.',
+        steps: [
+          {
+            label: 'گام ۱: بازنویسی به صورت حاصل‌ضرب و لگاریتم‌گیری',
+            text: 'حد را $A$ می‌نامیم و مخرج $n$ را به شکل $\\sqrt[n]{n^n}$ زیر رادیکال می‌بریم. سپس با گرفتن $\\ln$، حاصل‌ضرب به مجموع ریمان تبدیل می‌شود:',
+            latex: 'A = \\lim_{n\\to\\infty}\\left(\\prod_{i=1}^{n} \\frac{i}{n}\\right)^{1/n} \\implies \\ln A = \\lim_{n\\to\\infty} \\frac{1}{n}\\sum_{i=1}^{n} \\ln\\left(\\frac{i}{n}\\right)',
+          },
+          {
+            label: 'گام ۲: تبدیل به انتگرال معین و محاسبه پادمشتق',
+            text: 'این مجموع به انتگرال ناسره همگرای $\\int_0^1 \\ln x\\,dx$ تبدیل می‌شود که پادمشتق آن (با جزبه‌جز) برابر $x\\ln x - x$ است:',
+            latex: '\\ln A = \\int_{0}^{1} \\ln x\\,dx = \\lim_{\\varepsilon \\to 0^+} \\left[x\\ln x - x\\right]_{\\varepsilon}^{1}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌ها و بازگشت از لگاریتم',
+            text: 'با توجه به $\\lim_{\\varepsilon \\to 0^+} \\varepsilon\\ln\\varepsilon = 0$ مقدار $\\ln A = -1$ به دست می‌آید و در نتیجه $A = e^{-1}$ می‌شود:',
+            latex: '\\ln A = (1\\cdot\\ln 1 - 1) - (0 - 0) = -1 \\implies A = e^{-1} = \\frac{1}{e}',
+          },
+        ],
+        answerLatex: '\\frac{1}{e}',
+      },
+      {
+        id: 'ch5-pr2-3',
+        number: '۲-۳',
+        examTag: 'خواجه نصیر — دی ۸۴',
+        difficulty: 'چالشی',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\prod_{i=1}^n\\left(1+\\frac{i}{n}\\right)^{\\frac{1}{n}\\sqrt{1+i/n}}$ را بیابید.',
+        hint: '$\\ln A = \\int_0^1\\sqrt{1+x}\\ln(1+x)\\,dx$؛ تغییر متغیر $u=1+x$ و جزبه‌جز.',
+        steps: [
+          {
+            label: 'گام ۱: لگاریتم‌گیری برای تبدیل ضرب به مجموع ریمان',
+            text: 'حد را $A$ می‌نامیم. با گرفتن $\\ln$ از دو طرف، توان هر عامل به ضریب تبدیل شده و حاصل‌ضرب به سیگما تبدیل می‌شود:',
+            latex: '\\ln A = \\lim_{n\\to\\infty} \\frac{1}{n}\\sum_{i=1}^{n} \\sqrt{1 + \\frac{i}{n}}\\,\\ln\\left(1 + \\frac{i}{n}\\right)',
+          },
+          {
+            label: 'گام ۲: تبدیل به انتگرال معین و تغییر متغیر $u=1+x$',
+            text: 'مجموع ریمان روی $[0,1]$ به انتگرال معین تبدیل می‌شود. با قرار دادن $u = 1+x$ ($du=dx$) کران‌ها به $[1,2]$ انتقال می‌یابند:',
+            latex: '\\ln A = \\int_{0}^{1} \\sqrt{1+x}\\,\\ln(1+x)\\,dx = \\int_{1}^{2} u^{1/2}\\ln u\\,du',
+          },
+          {
+            label: 'گام ۳: محاسبه پادمشتق با جزبه‌جز',
+            text: 'از انتگرال‌گیری جزبه‌جز با انتخاب $w = \\ln u$ و $dv = u^{1/2}\\,du$ (که می‌دهد $dw = \\frac{du}{u}$ و $v = \\frac{2}{3}u^{3/2}$) استفاده می‌کنیم:',
+            latex: '\\int u^{1/2}\\ln u\\,du = \\frac{2}{3}u^{3/2}\\ln u - \\frac{2}{3}\\int u^{1/2}\\,du = \\frac{2}{3}u^{3/2}\\ln u - \\frac{4}{9}u^{3/2} + C',
+          },
+          {
+            label: 'گام ۴: جایگذاری کران‌ها و بازگشت از لگاریتم',
+            text: 'با قرار دادن $u=2$ (با $2^{3/2} = 2\\sqrt{2}$) منهای $u=1$ مقدار $\\ln A$ را یافته و سپس $A = \\exp(\\ln A)$ را می‌نویسیم:',
+            latex: '\\ln A = \\left(\\frac{4\\sqrt{2}}{3}\\ln 2 - \\frac{8\\sqrt{2}}{9}\\right) - \\left(0 - \\frac{4}{9}\\right) \\implies A = \\exp\\left(\\frac{4\\sqrt{2}}{3}\\ln 2 - \\frac{8\\sqrt{2}-4}{9}\\right)',
+          },
+        ],
+        answerLatex: '\\exp\\left(\\frac{4\\sqrt{2}}{3}\\ln 2 - \\frac{8\\sqrt{2}-4}{9}\\right)',
+      },
+      {
+        id: 'ch5-pr2-4',
+        number: '۲-۴',
+        difficulty: 'پایه',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\frac{\\sum_{i=1}^n\\sinh(i/n)}{\\sum_{i=1}^n\\cosh(i/n)}$ را بیابید.',
+        hint: 'صورت و مخرج را در $\\frac{1}{n}$ ضرب کنید تا نسبت دو انتگرال روی $[0,1]$ شود.',
+        steps: [
+          {
+            label: 'گام ۱: ضرب صورت و مخرج در $\\frac{1}{n}$',
+            text: 'برای ایجاد ساختار مجموع ریمان، هم صورت و هم مخرج کسر را در ضریب $\\frac{1}{n}$ ضرب می‌کنیم:',
+            latex: 'L = \\lim_{n\\to\\infty} \\frac{\\frac{1}{n}\\sum_{i=1}^{n} \\sinh\\left(\\frac{i}{n}\\right)}{\\frac{1}{n}\\sum_{i=1}^{n} \\cosh\\left(\\frac{i}{n}\\right)}',
+          },
+          {
+            label: 'گام ۲: تبدیل به نسبت دو انتگرال معین',
+            text: 'چون حد مخرج ناصفر است، حد کسر برابر نسبت دو انتگرال معین روی بازه $[0,1]$ خواهد بود و پادمشتق هر دو تابع هیپربولیک را می‌نویسیم:',
+            latex: 'L = \\frac{\\int_{0}^{1} \\sinh x\\,dx}{\\int_{0}^{1} \\cosh x\\,dx} = \\frac{\\left[\\cosh x\\right]_{0}^{1}}{\\left[\\sinh x\\right]_{0}^{1}}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌ها و ساده‌سازی با اتحاد نیم‌زاویه',
+            text: 'کران‌های $1$ و $0$ را جایگذاری کرده و با اتحادهای $\\cosh 1 - 1 = 2\\sinh^2\\left(\\frac{1}{2}\\right)$ و $\\sinh 1 = 2\\sinh\\left(\\frac{1}{2}\\right)\\cosh\\left(\\frac{1}{2}\\right)$ نتیجه را ساده می‌کنیم:',
+            latex: 'L = \\frac{\\cosh 1 - 1}{\\sinh 1} = \\frac{2\\sinh^2\\left(\\frac{1}{2}\\right)}{2\\sinh\\left(\\frac{1}{2}\\right)\\cosh\\left(\\frac{1}{2}\\right)} = \\tanh\\left(\\frac{1}{2}\\right)',
+          },
+        ],
+        answerLatex: '\\frac{\\cosh 1 - 1}{\\sinh 1} = \\tanh\\left(\\frac{1}{2}\\right)',
+      },
+      {
+        id: 'ch5-pr2-5',
+        number: '۲-۵',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\sum_{i=1}^n\\frac{i}{n^2}\\tan^{-1}\\left(\\frac{i}{n}\\right)$ را بیابید.',
+        hint: '$\\int_0^1 x\\tan^{-1}x\\,dx$ با جزبه‌جز ($u=\\tan^{-1}x, dv=xdx$).',
+        steps: [
+          {
+            label: 'گام ۱: فاکتورگیری $\\frac{1}{n}$ و تبدیل به انتگرال معین',
+            text: 'کسر $\\frac{i}{n^2}$ را به صورت $\\frac{1}{n}\\cdot\\frac{i}{n}$ می‌نویسیم تا مجموع ریمان روی بازه $[0,1]$ آشکار شود:',
+            latex: 'L = \\lim_{n\\to\\infty} \\frac{1}{n}\\sum_{i=1}^{n} \\frac{i}{n}\\tan^{-1}\\left(\\frac{i}{n}\\right) = \\int_{0}^{1} x\\tan^{-1}x\\,dx',
+          },
+          {
+            label: 'گام ۲: محاسبه پادمشتق با انتگرال‌گیری جزبه‌جز',
+            text: 'انتخاب می‌کنیم $u = \\tan^{-1}x$ و $dv = x\\,dx$؛ برای سادگی بیشتر پادمشتق $v$ را به صورت $v = \\frac{x^2+1}{2}$ برمی‌گزینیم تا با مخرج $du = \\frac{dx}{1+x^2}$ ساده شود:',
+            latex: '\\int x\\tan^{-1}x\\,dx = \\frac{x^2+1}{2}\\tan^{-1}x - \\int \\frac{x^2+1}{2}\\cdot\\frac{dx}{1+x^2} = \\frac{x^2+1}{2}\\tan^{-1}x - \\frac{x}{2} + C',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌های بالا و پایین',
+            text: 'کران‌های $x=1$ (با $\\tan^{-1}1 = \\frac{\\pi}{4}$) و $x=0$ را جایگذاری می‌کنیم:',
+            latex: 'L = \\left[\\frac{x^2+1}{2}\\tan^{-1}x - \\frac{x}{2}\\right]_{0}^{1} = \\left(1\\cdot\\frac{\\pi}{4} - \\frac{1}{2}\\right) - (0 - 0) = \\frac{\\pi}{4} - \\frac{1}{2}',
+          },
+        ],
+        answerLatex: '\\frac{\\pi}{4} - \\frac{1}{2}',
+      },
+      {
+        id: 'ch5-pr2-6',
+        number: '۲-۶',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\sum_{k=1}^n\\sqrt{\\frac{\\sqrt{k}+\\sqrt{n}}{n^2\\sqrt{n}}}$ را بیابید.',
+        hint: '$\\frac{1}{n}\\sum\\sqrt{\\sqrt{k/n}+1} \\to \\int_0^1\\sqrt{1+\\sqrt{x}}\\,dx$ با $u=\\sqrt{x}$.',
+        steps: [
+          {
+            label: 'گام ۱: فاکتورگیری $\\frac{1}{n}$ و تبدیل به انتگرال معین',
+            text: 'عامل $\\frac{1}{n^2}$ را به صورت $\\frac{1}{n}$ از زیر رادیکال بیرون می‌آوریم و صورت و مخرج زیر رادیکال را بر $\\sqrt{n}$ تقسیم می‌کنیم تا مجموع ریمان روی $[0,1]$ به دست آید:',
+            latex: 'L = \\lim_{n\\to\\infty} \\frac{1}{n}\\sum_{k=1}^{n} \\sqrt{1 + \\sqrt{\\frac{k}{n}}} = \\int_{0}^{1} \\sqrt{1 + \\sqrt{x}}\\,dx',
+          },
+          {
+            label: 'گام ۲: تغییر متغیرهای متوالی و یافتن پادمشتق',
+            text: 'ابتدا $u = \\sqrt{x}$ ($x=u^2, dx=2u\\,du$ روی $[0,1]$) و سپس $t = 1+u$ ($u=t-1, dt=du$ روی $[1,2]$) قرار داده و پادمشتق را محاسبه می‌کنیم:',
+            latex: 'L = 2\\int_{0}^{1} u\\sqrt{1+u}\\,du = 2\\int_{1}^{2} \\left(t^{3/2} - t^{1/2}\\right)dt = 2\\left[\\frac{2}{5}t^{5/2} - \\frac{2}{3}t^{3/2}\\right]_{1}^{2}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌ها و ساده‌سازی نهایی',
+            text: 'مقادیر $t=2$ و $t=1$ را در پادمشتق قرار داده و پس از مخرج‌مشترک در $2$ ضرب می‌کنیم:',
+            latex: 'L = 2\\left[\\left(\\frac{8\\sqrt{2}}{5} - \\frac{4\\sqrt{2}}{3}\\right) - \\left(\\frac{2}{5} - \\frac{2}{3}\\right)\\right] = 2\\left(\\frac{4\\sqrt{2}+4}{15}\\right) = \\frac{8\\sqrt{2}+8}{15}',
+          },
+        ],
+        answerLatex: '\\frac{8\\sqrt{2}+8}{15}',
+      },
+      {
+        id: 'ch5-pr2-7',
+        number: '۲-۷',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\lim_{n\\to\\infty}\\frac{2^{1/n}+2^{2/n}+\\dots+2^{n/n}}{3^{1/n}+3^{2/n}+\\dots+3^{n/n}}$ را بیابید.',
+        hint: 'ضرب صورت و مخرج در $\\frac{1}{n}$: $\\frac{\\int_0^1 2^x dx}{\\int_0^1 3^x dx}$.',
+        steps: [
+          {
+            label: 'گام ۱: بازنویسی سیگما و ضرب صورت و مخرج در $\\frac{1}{n}$',
+            text: 'مجموع‌های صورت و مخرج را با نماد سیگما نوشته و هر دو را در $\\frac{1}{n}$ ضرب می‌کنیم تا به فرم مجموع ریمان درآیند:',
+            latex: 'L = \\lim_{n\\to\\infty} \\frac{\\frac{1}{n}\\sum_{k=1}^{n} 2^{k/n}}{\\frac{1}{n}\\sum_{k=1}^{n} 3^{k/n}}',
+          },
+          {
+            label: 'گام ۲: تبدیل به نسبت دو انتگرال نمایی و یافتن پادمشتق',
+            text: 'هر دو مجموع ریمان به انتگرال معین روی $[0,1]$ همگرا می‌شوند؛ با استفاده از $\\int a^x\\,dx = \\frac{a^x}{\\ln a}$ پادمشتق‌ها را می‌نویسیم:',
+            latex: 'L = \\frac{\\int_{0}^{1} 2^x\\,dx}{\\int_{0}^{1} 3^x\\,dx} = \\frac{\\left[\\frac{2^x}{\\ln 2}\\right]_{0}^{1}}{\\left[\\frac{3^x}{\\ln 3}\\right]_{0}^{1}}',
+          },
+          {
+            label: 'گام ۳: جایگذاری کران‌ها و ساده‌سازی کسر',
+            text: 'کران‌های $1$ و $0$ را در صورت و مخرج قرار داده و کسر نهایی را ساده می‌کنیم:',
+            latex: 'L = \\frac{(2^1 - 2^0)/\\ln 2}{(3^1 - 3^0)/\\ln 3} = \\frac{1/\\ln 2}{2/\\ln 3} = \\frac{\\ln 3}{2\\ln 2}',
+          },
+        ],
+        answerLatex: '\\frac{\\ln 3}{2\\ln 2}',
+      },
     ],
   },
   {
@@ -81,20 +658,316 @@ export const ch05Part1Steps: LessonStep[] = [
       },
     ],
     examples: [
-      { id: 'ch5-ex7', number: '۷', examTag: 'خواجه نصیر — دی ۸۵', question: 'اولین قضیه اساسی حساب دیفرانسیل و انتگرال را بیان و اثبات کنید.', hint: 'از تعریف مشتق و قضیه مقدار میانگین انتگرال‌ها روی $[x, x+\\Delta x]$ استفاده کنید.', steps: [{ label: 'بیان و اثبات', text: 'اگر $f$ روی $[a,b]$ پیوسته و $F(x)=\\int_a^x f(t)dt$ باشد، آنگاه $F\'(x) = \\lim_{\\Delta x\\to 0}\\frac{1}{\\Delta x}\\int_x^{x+\\Delta x}f(t)dt = \\lim_{\\Delta x\\to 0}f(c) = f(x)$.' }], answerLatex: 'F\'(x) = f(x)' },
-      { id: 'ch5-ex8-1', number: '۸-۱', examTag: 'خواجه نصیر — دی ۹۷', question: 'حاصل $\\lim_{x\\to 0^+}\\frac{\\int_x^{\\sqrt{x}} e^{t^2}dt}{2\\sqrt{x}}$ را بیابید.', hint: 'ابهام $\\frac{0}{0}$؛ هوپیتال و لایب‌نیتس بزنید.', steps: [{ label: 'هوپیتال + لایب‌نیتس', text: '$\\lim_{x\\to 0^+}\\frac{\\frac{1}{2\\sqrt{x}}e^x - e^{x^2}}{1/\\sqrt{x}} = \\lim(\\frac{1}{2}e^x - \\sqrt{x}e^{x^2})$:' }], answerLatex: '\\frac{1}{2}' },
-      { id: 'ch5-ex8-2', number: '۸-۲', examTag: 'خواجه نصیر — دی ۸۸', question: 'حاصل $\\lim_{x\\to\\infty} x\\int_x^{x+1}\\frac{\\arctan t}{t^2}\\,dt$ را بیابید.', hint: '$x$ را به شکل $\\frac{1}{x}$ به مخرج ببرید و هوپیتال بزنید.', steps: [{ label: 'هوپیتال', text: '$\\lim_{x\\to\\infty}\\left(-\\frac{x^2}{(x+1)^2}\\arctan(x+1) + \\arctan x\\right) = -\\frac{\\pi}{2}+\\frac{\\pi}{2}$:' }], answerLatex: '0' },
-      { id: 'ch5-ex8-3', number: '۸-۳', examTag: 'خواجه نصیر — دی ۹۷', question: 'حاصل $\\lim_{x\\to 0}\\frac{\\int_x^{2x}(e - (1+t)^{1/t})dt}{x}$ را بیابید.', hint: 'هوپیتال بزنید و از $\\lim_{u\\to 0}(1+u)^{1/u} = e$ استفاده کنید.', steps: [{ label: 'هوپیتال', text: '$\\lim_{x\\to 0}[2(e-(1+2x)^{1/(2x)}) - (e-(1+x)^{1/x})] = 2(0)-0$:' }], answerLatex: '0' },
-      { id: 'ch5-ex9', number: '۹', examTag: 'خواجه نصیر — دی ۹۳', question: 'تابع پیوسته و ناصفر $f$ را بیابید که در $(f(x))^2 = \\int_0^x f(t)\\frac{e^t}{1+e^{2t}}\\,dt$ صدق کند.', hint: 'از دو طرف مشتق بگیرید و دو طرف را بر $f(x)$ تقسیم کنید.', steps: [{ label: 'مشتق و انتگرال‌گیری', text: '$2f(x)f\'(x) = f(x)\\frac{e^x}{1+e^{2x}} \\Rightarrow f\'(x)=\\frac{1}{2}\\frac{e^x}{1+e^{2x}}$ و از $f(0)=0$ داریم $C=-\\frac{\\pi}{8}$:' }], answerLatex: 'f(x) = \\frac{1}{2}\\tan^{-1}(e^x) - \\frac{\\pi}{8}' },
+      {
+        id: 'ch5-ex7',
+        number: '۷',
+        examTag: 'خواجه نصیر — دی ۸۵',
+        question: 'اولین قضیه اساسی حساب دیفرانسیل و انتگرال را بیان و اثبات کنید.',
+        hint: 'از تعریف مشتق و قضیه مقدار میانگین انتگرال‌ها روی $[x, x+\\Delta x]$ استفاده کنید.',
+        steps: [
+          {
+            label: 'گام ۱: بیان قضیه و تشکیل نسبت تفاضلی مشتق',
+            text: 'بیان قضیه: اگر تابع $f$ روی $[a,b]$ پیوسته و $F(x) = \\int_a^x f(t)\\,dt$ باشد، آنگاه $F$ روی $(a,b)$ مشتق‌پذیر است و $F\'(x) = f(x)$. برای اثبات، از تعریف مشتق و خاصیت جمع‌پذیری بازه انتگرال استفاده می‌کنیم:',
+            latex: 'F\'(x) = \\lim_{\\Delta x \\to 0} \\frac{F(x+\\Delta x) - F(x)}{\\Delta x} = \\lim_{\\Delta x \\to 0} \\frac{1}{\\Delta x}\\int_{x}^{x+\\Delta x} f(t)\\,dt',
+          },
+          {
+            label: 'گام ۲: اعمال قضیه مقدار میانگین انتگرال‌ها',
+            text: 'چون $f$ روی بازه بسته بین $x$ و $x+\\Delta x$ پیوسته است، بنابر قضیه مقدار میانگین انتگرال‌ها، نقطه‌ای مانند $c$ بین $x$ و $x+\\Delta x$ وجود دارد که مقدار انتگرال برابر $f(c)\\cdot\\Delta x$ می‌شود:',
+            latex: '\\frac{1}{\\Delta x}\\int_{x}^{x+\\Delta x} f(t)\\,dt = \\frac{f(c)\\cdot\\Delta x}{\\Delta x} = f(c), \\qquad c \\text{ بین } x \\text{ و } x+\\Delta x',
+          },
+          {
+            label: 'گام ۳: حدگیری و استفاده از پیوستگی $f$',
+            text: 'وقتی $\\Delta x \\to 0$، بنابر قضیه فشردگی داریم $c \\to x$. از آنجا که $f$ در نقطه $x$ پیوسته است، حد $f(c)$ برابر $f(x)$ شده و قضیه اثبات می‌شود:',
+            latex: 'F\'(x) = \\lim_{\\Delta x \\to 0} f(c) = \\lim_{c \\to x} f(c) = f(x)',
+          },
+        ],
+        answerLatex: 'F\'(x) = f(x)',
+      },
+      {
+        id: 'ch5-ex8-1',
+        number: '۸-۱',
+        examTag: 'خواجه نصیر — دی ۹۷',
+        question: 'حاصل $\\lim_{x\\to 0^+}\\frac{\\int_x^{\\sqrt{x}} e^{t^2}dt}{2\\sqrt{x}}$ را بیابید.',
+        hint: 'ابهام $\\frac{0}{0}$؛ هوپیتال و لایب‌نیتس بزنید.',
+        steps: [
+          {
+            label: 'گام ۱: بررسی شرط هوپیتال و نوع ابهام',
+            text: 'با میل کردن $x \\to 0^+$، هر دو کران $x$ و $\\sqrt{x}$ به صفر میل می‌کنند؛ بنابراین صورت به $\\int_0^0 e^{t^2}\\,dt = 0$ و مخرج به $0$ میل کرده و ابهام $\\frac{0}{0}$ داریم:',
+            latex: '\\lim_{x\\to 0^+} \\frac{\\int_{x}^{\\sqrt{x}} e^{t^2}\\,dt}{2\\sqrt{x}} \\;\\longrightarrow\\; \\frac{0}{0}',
+          },
+          {
+            label: 'گام ۲: اعمال هوپیتال و فرمول لایب‌نیتس',
+            text: 'از صورت با فرمول لایب‌نیتس ($v(x)=\\sqrt{x}$ با مشتق $\\frac{1}{2\\sqrt{x}}$ و $u(x)=x$ با مشتق $1$) و از مخرج به صورت $(2\\sqrt{x})\' = \\frac{1}{\\sqrt{x}}$ مشتق می‌گیریم:',
+            latex: 'L = \\lim_{x\\to 0^+} \\frac{e^{(\\sqrt{x})^2}\\cdot\\frac{1}{2\\sqrt{x}} - e^{x^2}\\cdot 1}{\\frac{1}{\\sqrt{x}}}',
+          },
+          {
+            label: 'گام ۳: ساده‌سازی و محاسبه حد نهایی',
+            text: 'صورت و مخرج را در $\\sqrt{x}$ ضرب کرده و سپس $x \\to 0^+$ را جایگذاری می‌کنیم:',
+            latex: 'L = \\lim_{x\\to 0^+} \\left(\\frac{1}{2}e^x - \\sqrt{x}\\,e^{x^2}\\right) = \\frac{1}{2}(1) - 0 = \\frac{1}{2}',
+          },
+        ],
+        answerLatex: '\\frac{1}{2}',
+      },
+      {
+        id: 'ch5-ex8-2',
+        number: '۸-۲',
+        examTag: 'خواجه نصیر — دی ۸۸',
+        question: 'حاصل $\\lim_{x\\to\\infty} x\\int_x^{x+1}\\frac{\\arctan t}{t^2}\\,dt$ را بیابید.',
+        hint: '$x$ را به شکل $\\frac{1}{x}$ به مخرج ببرید و هوپیتال بزنید.',
+        steps: [
+          {
+            label: 'گام ۱: تبدیل به کسر و بررسی شرط هوپیتال',
+            text: 'عامل $x$ را به صورت $\\frac{1}{x}$ به مخرج می‌بریم. در $x \\to \\infty$، روی بازه $[x,x+1]$ به طول $1$ تابع زیر انتگرال از $\\frac{\\pi/2}{x^2}$ کوچک‌تر است، پس صورت و مخرج هر دو به صفر میل می‌کنند (ابهام $\\frac{0}{0}$):',
+            latex: 'L = \\lim_{x\\to\\infty} \\frac{\\int_{x}^{x+1}\\frac{\\arctan t}{t^2}\\,dt}{\\frac{1}{x}} \\;\\longrightarrow\\; \\frac{0}{0}',
+          },
+          {
+            label: 'گام ۲: اعمال هوپیتال و قاعده لایب‌نیتس',
+            text: 'از صورت با لایب‌نیتس ($v(x)=x+1$ با $v\'=1$ و $u(x)=x$ با $u\'=1$) و از مخرج با $(\\frac{1}{x})\' = -\\frac{1}{x^2}$ مشتق می‌گیریم:',
+            latex: 'L = \\lim_{x\\to\\infty} \\frac{\\frac{\\arctan(x+1)}{(x+1)^2}\\cdot 1 - \\frac{\\arctan x}{x^2}\\cdot 1}{-\\frac{1}{x^2}}',
+          },
+          {
+            label: 'گام ۳: ساده‌سازی و محاسبه حد در بی‌نهایت',
+            text: 'صورت و مخرج را در $-x^2$ ضرب می‌کنیم. در $x \\to \\infty$ داریم $\\frac{x^2}{(x+1)^2} \\to 1$ و $\\arctan(\\cdot) \\to \\frac{\\pi}{2}$:',
+            latex: 'L = \\lim_{x\\to\\infty}\\left(-\\frac{x^2}{(x+1)^2}\\arctan(x+1) + \\arctan x\\right) = -1\\cdot\\frac{\\pi}{2} + \\frac{\\pi}{2} = 0',
+          },
+        ],
+        answerLatex: '0',
+      },
+      {
+        id: 'ch5-ex8-3',
+        number: '۸-۳',
+        examTag: 'خواجه نصیر — دی ۹۷',
+        question: 'حاصل $\\lim_{x\\to 0}\\frac{\\int_x^{2x}(e - (1+t)^{1/t})dt}{x}$ را بیابید.',
+        hint: 'هوپیتال بزنید و از $\\lim_{u\\to 0}(1+u)^{1/u} = e$ استفاده کنید.',
+        steps: [
+          {
+            label: 'گام ۱: بررسی پیوستگی و شرط هوپیتال',
+            text: 'با تعریف مقدار تابع زیر انتگرال در $t=0$ برابر $e - e = 0$، تابع پیوسته است و در $x \\to 0$ هر دو کران به صفر میل می‌کنند؛ پس با ابهام $\\frac{0}{0}$ مواجهیم:',
+            latex: '\\lim_{x\\to 0} \\frac{\\int_{x}^{2x}\\left(e - (1+t)^{1/t}\\right)dt}{x} \\;\\longrightarrow\\; \\frac{0}{0}',
+          },
+          {
+            label: 'گام ۲: اعمال هوپیتال و فرمول لایب‌نیتس',
+            text: 'از صورت با لایب‌نیتس ($v(x)=2x$ با $v\'=2$ و $u(x)=x$ با $u\'=1$) و از مخرج ($(x)\'=1$) مشتق می‌گیریم:',
+            latex: 'L = \\lim_{x\\to 0} \\left[2\\left(e - (1+2x)^{\\frac{1}{2x}}\\right) - 1\\cdot\\left(e - (1+x)^{\\frac{1}{x}}\\right)\\right]',
+          },
+          {
+            label: 'گام ۳: محاسبه حد با استفاده از حد عدد نپر',
+            text: 'چون $\\lim_{u\\to 0}(1+u)^{1/u} = e$ است، هر دو عبارت نمایی در $x \\to 0$ به $e$ میل کرده و حاصل حد برابر صفر می‌شود:',
+            latex: 'L = 2(e - e) - (e - e) = 0',
+          },
+        ],
+        answerLatex: '0',
+      },
+      {
+        id: 'ch5-ex9',
+        number: '۹',
+        examTag: 'خواجه نصیر — دی ۹۳',
+        question: 'تابع پیوسته و ناصفر $f$ را بیابید که در $(f(x))^2 = \\int_0^x f(t)\\frac{e^t}{1+e^{2t}}\\,dt$ صدق کند.',
+        hint: 'از دو طرف مشتق بگیرید و دو طرف را بر $f(x)$ تقسیم کنید.',
+        steps: [
+          {
+            label: 'گام ۱: یافتن شرط اولیه و مشتق‌گیری از دو طرف',
+            text: 'با قرار دادن $x=0$ در معادله داریم $(f(0))^2 = \\int_0^0 (\\cdots)\\,dt = 0 \\implies f(0) = 0$. سپس از دو طرف معادله نسبت به $x$ مشتق می‌گیریم (با قاعده زنجیره‌ای در چپ و قضیه اول حساب در راست):',
+            latex: '2f(x)f\'(x) = f(x)\\frac{e^x}{1+e^{2x}}, \\qquad f(0) = 0',
+          },
+          {
+            label: 'گام ۲: ساده‌سازی و انتگرال‌گیری برای یافتن $f(x)$',
+            text: 'چون $f$ پیوسته و ناصفر است، دو طرف را بر $2f(x)$ تقسیم کرده و با تغییر متغیر $u = e^x$ ($du = e^x\\,dx$) از دو طرف انتگرال می‌گیریم:',
+            latex: 'f\'(x) = \\frac{1}{2}\\cdot\\frac{e^x}{1+(e^x)^2} \\implies f(x) = \\frac{1}{2}\\int\\frac{du}{1+u^2} = \\frac{1}{2}\\tan^{-1}(e^x) + C',
+          },
+          {
+            label: 'گام ۳: تعیین ثابت $C$ با شرط اولیه $f(0)=0$',
+            text: 'مقدار $x=0$ را در ضابطه به‌دست‌آمده قرار می‌دهیم تا ثابت انتگرال‌گیری مشخص شود:',
+            latex: '0 = \\frac{1}{2}\\tan^{-1}(1) + C = \\frac{\\pi}{8} + C \\implies C = -\\frac{\\pi}{8} \\implies f(x) = \\frac{1}{2}\\tan^{-1}(e^x) - \\frac{\\pi}{8}',
+          },
+        ],
+        answerLatex: 'f(x) = \\frac{1}{2}\\tan^{-1}(e^x) - \\frac{\\pi}{8}',
+      },
     ],
     exercises: [
-      { id: 'ch5-pr3-1', number: '۳-۱', difficulty: 'پایه', question: 'حاصل $\\lim_{x\\to 0}\\frac{\\int_0^x z e^z\\,dz}{x^2}$ را بیابید.', hint: 'هوپیتال بزنید: $\\frac{xe^x}{2x}$.', steps: [{ label: 'هوپیتال', text: '$\\lim_{x\\to 0}\\frac{e^x}{2} = \\frac{1}{2}$:' }], answerLatex: '\\frac{1}{2}' },
-      { id: 'ch5-pr3-2', number: '۳-۲', difficulty: 'امتحانی', question: 'حاصل $\\lim_{x\\to 1}\\frac{\\int_{(x^2-1)^2}^{(x-1)^2}\\frac{dt}{1+\\sqrt{t}}}{x-1}$ را بیابید.', hint: 'هوپیتال بزنید؛ مشتق هر دو کران در $x=1$ برابر صفر است!', steps: [{ label: 'هوپیتال + لایب‌نیتس', text: 'صورت برابر $\\frac{2(x-1)}{1+|x-1|} - \\frac{4x(x^2-1)}{1+|x^2-1|}$ که در $x=1$ برابر صفر است:' }], answerLatex: '0' },
-      { id: 'ch5-pr3-3', number: '۳-۳', difficulty: 'امتحانی', question: 'حاصل $\\lim_{x\\to 0}\\frac{\\int_{x^3}^{x^2}\\sin(t^2)\\,dt}{x^6}$ را بیابید.', hint: 'هوپیتال و هم‌ارزی $\\sin(u)\\sim u$.', steps: [{ label: 'هوپیتال', text: '$\\lim_{x\\to 0}\\frac{2x\\sin(x^4) - 3x^2\\sin(x^6)}{6x^5} = \\lim\\frac{2x^5}{6x^5}$:' }], answerLatex: '\\frac{1}{3}' },
-      { id: 'ch5-pr3-4', number: '۳-۴', difficulty: 'امتحانی', question: 'حاصل $\\lim_{x\\to 1}\\frac{1}{\\ln x}\\int_{x^2}^{x^3}\\frac{e^t}{t}\\,dt$ را بیابید.', hint: 'هوپیتال روی صورت و مخرج.', steps: [{ label: 'هوپیتال', text: '$\\lim_{x\\to 1}\\frac{3x^2\\frac{e^{x^3}}{x^3} - 2x\\frac{e^{x^2}}{x^2}}{1/x} = 3e - 2e = e$:' }], answerLatex: 'e' },
-      { id: 'ch5-pr4', number: '۴', examTag: 'خواجه نصیر', difficulty: 'امتحانی', question: 'الف) اگر $\\int_0^x f(t)dt = x^2(1+x^2)$، حاصل $\\lim_{x\\to 2}\\frac{x}{x-2}\\int_2^x f(t)dt$ را بیابید. ب) اگر $x=\\int_0^y\\frac{dt}{\\sqrt{1+4t^2}}$، حاصل $\\frac{d^2y}{dx^2}$ را بر حسب $y$ بیابید.', hint: 'در الف هوپیتال می‌دهد $2f(2)$ و $f(x)=2x+4x^3$. در ب $\\frac{dx}{dy}=\\frac{1}{\\sqrt{1+4y^2}}$.', steps: [{ label: 'حل الف و ب', text: 'الف) $f(2)=4+32=36 \\Rightarrow \\text{حد} = 2(36)=72$. ب) $\\frac{dy}{dx}=\\sqrt{1+4y^2} \\Rightarrow \\frac{d^2y}{dx^2} = \\frac{4y}{\\sqrt{1+4y^2}}\\cdot\\frac{dy}{dx} = 4y$.' }], answerLatex: '\\text{الف) } 72, \\qquad \\text{ب) } \\frac{d^2y}{dx^2} = 4y' },
-      { id: 'ch5-pr5', number: '۵', examTag: 'خواجه نصیر', difficulty: 'امتحانی', question: 'نقاط اکسترمم تابع $F(x)=\\int_0^{x^2}\\frac{t^2-5t+4}{2+e^t}\\,dt$ را بیابید.', hint: '$F\'(x) = 2x\\frac{(x^2-1)(x^2-4)}{2+e^{x^2}} = 0$.', steps: [{ label: 'ریشه‌های مشتق و تعیین علامت', text: 'ریشه‌ها $x = 0, \\pm 1, \\pm 2$: مینیمم در $x = \\pm 2, 0$ و ماکزیمم در $x = \\pm 1$.' }], answerLatex: '\\text{مینیمم: } x=0,\\pm 2, \\quad \\text{ماکزیمم: } x=\\pm 1' },
-      { id: 'ch5-pr6', number: '۶', examTag: 'خواجه نصیر — دی ۹۲', difficulty: 'امتحانی', question: 'اگر $f:[0,1]\\to(0,1)$ پیوسته باشد، نشان دهید $2x - \\int_0^x f(t)dt = 1$ در $[0,1]$ دقیقاً یک جواب دارد.', hint: '$g(x)=2x-\\int_0^x f(t)dt - 1$؛ داریم $g(0)=-1<0$ و $g(1)>0$ (چون $f<1$) و $g\'(x)=2-f(x)>0$.', steps: [{ label: 'بولتزانو + یکنوایی صعودی', text: '$g(0)=-1 < 0$، $g(1)=1-\\int_0^1 f(t)dt > 0$ و $g\'(x)=2-f(x) > 1 > 0$:' }], answerLatex: '\\text{دقیقاً یک جواب در } (0,1)' },
+      {
+        id: 'ch5-pr3-1',
+        number: '۳-۱',
+        difficulty: 'پایه',
+        question: 'حاصل $\\lim_{x\\to 0}\\frac{\\int_0^x z e^z\\,dz}{x^2}$ را بیابید.',
+        hint: 'هوپیتال بزنید: $\\frac{xe^x}{2x}$.',
+        steps: [
+          {
+            label: 'گام ۱: بررسی شرط هوپیتال',
+            text: 'در $x \\to 0$ هم صورت $\\int_0^0 z e^z\\,dz = 0$ و هم مخرج $x^2 = 0$ است؛ بنابراین ابهام $\\frac{0}{0}$ داریم و قاعده هوپیتال قابل اجراست:',
+            latex: '\\lim_{x\\to 0} \\frac{\\int_{0}^{x} z e^z\\,dz}{x^2} \\;\\longrightarrow\\; \\frac{0}{0}',
+          },
+          {
+            label: 'گام ۲: اعمال هوپیتال و قضیه اول حساب',
+            text: 'مشتق صورت نسبت به $x$ برابر $x e^x$ و مشتق مخرج برابر $2x$ است:',
+            latex: 'L = \\lim_{x\\to 0} \\frac{x e^x}{2x}',
+          },
+          {
+            label: 'گام ۳: ساده‌سازی و محاسبه حد نهایی',
+            text: 'عامل مشترک $x$ را از صورت و مخرج ساده کرده و سپس $x=0$ را جایگذاری می‌کنیم:',
+            latex: 'L = \\lim_{x\\to 0} \\frac{e^x}{2} = \\frac{e^0}{2} = \\frac{1}{2}',
+          },
+        ],
+        answerLatex: '\\frac{1}{2}',
+      },
+      {
+        id: 'ch5-pr3-2',
+        number: '۳-۲',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\lim_{x\\to 1}\\frac{\\int_{(x^2-1)^2}^{(x-1)^2}\\frac{dt}{1+\\sqrt{t}}}{x-1}$ را بیابید.',
+        hint: 'هوپیتال بزنید؛ مشتق هر دو کران در $x=1$ برابر صفر است!',
+        steps: [
+          {
+            label: 'گام ۱: بررسی ابهام در $x=1$',
+            text: 'به ازای $x=1$ هر دو کران $(x-1)^2$ و $(x^2-1)^2$ برابر صفر می‌شوند؛ پس صورت و مخرج هر دو صفر شده و ابهام $\\frac{0}{0}$ داریم:',
+            latex: '\\lim_{x\\to 1} \\frac{\\int_{(x^2-1)^2}^{(x-1)^2}\\frac{dt}{1+\\sqrt{t}}}{x-1} \\;\\longrightarrow\\; \\frac{0}{0}',
+          },
+          {
+            label: 'گام ۲: اعمال هوپیتال و قاعده لایب‌نیتس',
+            text: 'مشتق کران بالا $2(x-1)$ و مشتق کران پایین $4x(x^2-1)$ است؛ همچنین $\\sqrt{(x-1)^2} = |x-1|$ و $\\sqrt{(x^2-1)^2} = |x^2-1|$ و مشتق مخرج برابر $1$ است:',
+            latex: 'L = \\lim_{x\\to 1} \\left(\\frac{2(x-1)}{1+|x-1|} - \\frac{4x(x^2-1)}{1+|x^2-1|}\\right)',
+          },
+          {
+            label: 'گام ۳: جایگذاری مستقیم و محاسبه حد نهایی',
+            text: 'در نقطه $x=1$ مخرج هر دو کسر برابر $1$ (ناصفر) و صورت هر دو برابر صفر است؛ پس حد مستقیماً برابر صفر می‌شود:',
+            latex: 'L = \\frac{0}{1+0} - \\frac{0}{1+0} = 0',
+          },
+        ],
+        answerLatex: '0',
+      },
+      {
+        id: 'ch5-pr3-3',
+        number: '۳-۳',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\lim_{x\\to 0}\\frac{\\int_{x^3}^{x^2}\\sin(t^2)\\,dt}{x^6}$ را بیابید.',
+        hint: 'هوپیتال و هم‌ارزی $\\sin(u)\\sim u$.',
+        steps: [
+          {
+            label: 'گام ۱: بررسی ابهام و شرط هوپیتال',
+            text: 'در $x \\to 0$ هر دو کران $x^3$ و $x^2$ به صفر میل می‌کنند؛ بنابراین صورت و مخرج صفر شده و ابهام $\\frac{0}{0}$ داریم:',
+            latex: '\\lim_{x\\to 0} \\frac{\\int_{x^3}^{x^2}\\sin(t^2)\\,dt}{x^6} \\;\\longrightarrow\\; \\frac{0}{0}',
+          },
+          {
+            label: 'گام ۲: اعمال هوپیتال و فرمول لایب‌نیتس',
+            text: 'با کران بالای $v(x)=x^2$ ($v\'=2x$) و کران پایین $u(x)=x^3$ ($u\'=3x^2$) از صورت و از مخرج ($6x^5$) مشتق می‌گیریم:',
+            latex: 'L = \\lim_{x\\to 0} \\frac{2x\\sin(x^4) - 3x^2\\sin(x^6)}{6x^5}',
+          },
+          {
+            label: 'گام ۳: استفاده از هم‌ارزی $\\sin u \\sim u$ و محاسبه حد',
+            text: 'در $x \\to 0$ داریم $\\sin(x^4) \\sim x^4$ و $\\sin(x^6) \\sim x^6$؛ با تفکیک کسر و ساده کردن توان‌های $x$ حد نهایی به دست می‌آید:',
+            latex: 'L = \\lim_{x\\to 0}\\left(\\frac{2x^5}{6x^5}\\cdot\\frac{\\sin(x^4)}{x^4} - \\frac{3x^8}{6x^5}\\cdot\\frac{\\sin(x^6)}{x^6}\\right) = \\frac{2}{6}(1) - 0 = \\frac{1}{3}',
+          },
+        ],
+        answerLatex: '\\frac{1}{3}',
+      },
+      {
+        id: 'ch5-pr3-4',
+        number: '۳-۴',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\lim_{x\\to 1}\\frac{1}{\\ln x}\\int_{x^2}^{x^3}\\frac{e^t}{t}\\,dt$ را بیابید.',
+        hint: 'هوپیتال روی صورت و مخرج.',
+        steps: [
+          {
+            label: 'گام ۱: بررسی ابهام در $x=1$',
+            text: 'در $x \\to 1$ هر دو کران $x^2$ و $x^3$ برابر $1$ شده پس انتگرال صفر است و $\\ln 1 = 0$؛ بنابراین ابهام $\\frac{0}{0}$ داریم:',
+            latex: '\\lim_{x\\to 1} \\frac{\\int_{x^2}^{x^3}\\frac{e^t}{t}\\,dt}{\\ln x} \\;\\longrightarrow\\; \\frac{0}{0}',
+          },
+          {
+            label: 'گام ۲: اعمال هوپیتال و فرمول لایب‌نیتس',
+            text: 'از صورت با لایب‌نیتس ($v(x)=x^3$ با $v\'=3x^2$ و $u(x)=x^2$ با $u\'=2x$) و از مخرج ($(\\ln x)\' = \\frac{1}{x}$) مشتق می‌گیریم:',
+            latex: 'L = \\lim_{x\\to 1} \\frac{3x^2\\cdot\\frac{e^{x^3}}{x^3} - 2x\\cdot\\frac{e^{x^2}}{x^2}}{\\frac{1}{x}}',
+          },
+          {
+            label: 'گام ۳: ساده‌سازی و محاسبه حد نهایی',
+            text: 'ابتدا کسرهای صورت را ساده کرده، سپس در $x$ ضرب می‌کنیم و $x=1$ را جایگذاری می‌کنیم:',
+            latex: 'L = \\lim_{x\\to 1} \\left(3e^{x^3} - 2e^{x^2}\\right) = 3e - 2e = e',
+          },
+        ],
+        answerLatex: 'e',
+      },
+      {
+        id: 'ch5-pr4',
+        number: '۴',
+        examTag: 'خواجه نصیر',
+        difficulty: 'امتحانی',
+        question: 'الف) اگر $\\int_0^x f(t)dt = x^2(1+x^2)$، حاصل $\\lim_{x\\to 2}\\frac{x}{x-2}\\int_2^x f(t)dt$ را بیابید. ب) اگر $x=\\int_0^y\\frac{dt}{\\sqrt{1+4t^2}}$، حاصل $\\frac{d^2y}{dx^2}$ را بر حسب $y$ بیابید.',
+        hint: 'در الف هوپیتال می‌دهد $2f(2)$ و $f(x)=2x+4x^3$. در ب $\\frac{dx}{dy}=\\frac{1}{\\sqrt{1+4y^2}}$.',
+        steps: [
+          {
+            label: 'گام ۱: قسمت الف — یافتن $f(x)$ و $f(2)$ با قضیه اول حساب',
+            text: 'از دو طرف رابطه $\\int_0^x f(t)\\,dt = x^2 + x^4$ نسبت به $x$ مشتق می‌گیریم تا ضابطه $f(x)$ و مقدار $f(2)$ به دست آید:',
+            latex: 'f(x) = \\frac{d}{dx}\\left(x^2 + x^4\\right) = 2x + 4x^3 \\implies f(2) = 2(2) + 4(8) = 36',
+          },
+          {
+            label: 'گام ۲: قسمت الف — محاسبه حد با هوپیتال و لایب‌نیتس',
+            text: 'در حد خواسته‌شده کسر $\\frac{\\int_2^x f(t)\\,dt}{x-2}$ ابهام $\\frac{0}{0}$ دارد. با اعمال هوپیتال و قضیه اول حساب مقدار حد را می‌یابیم:',
+            latex: '\\lim_{x\\to 2} x \\cdot \\lim_{x\\to 2}\\frac{\\int_{2}^{x} f(t)\\,dt}{x-2} = 2 \\cdot \\lim_{x\\to 2}\\frac{f(x)}{1} = 2f(2) = 2(36) = 72',
+          },
+          {
+            label: 'گام ۳: قسمت ب — یافتن $\\frac{dy}{dx}$ از مشتق انتگرال',
+            text: 'از رابطه $x = \\int_0^y \\frac{dt}{\\sqrt{1+4t^2}}$ نسبت به $y$ مشتق می‌گیریم و با معکوس کردن آن، $\\frac{dy}{dx}$ را بر حسب $y$ به دست می‌آوریم:',
+            latex: '\\frac{dx}{dy} = \\frac{1}{\\sqrt{1+4y^2}} \\implies \\frac{dy}{dx} = \\sqrt{1+4y^2}',
+          },
+          {
+            label: 'گام ۴: قسمت ب — مشتق‌گیری مجدد نسبت به $x$ با قاعده زنجیره‌ای',
+            text: 'از $\\frac{dy}{dx} = \\sqrt{1+4y^2}$ دوباره نسبت به $x$ مشتق می‌گیریم و در نهایت خود $\\frac{dy}{dx}$ را جایگذاری می‌کنیم:',
+            latex: '\\frac{d^2y}{dx^2} = \\frac{d}{dy}\\left(\\sqrt{1+4y^2}\\right)\\cdot\\frac{dy}{dx} = \\frac{4y}{\\sqrt{1+4y^2}}\\cdot\\sqrt{1+4y^2} = 4y',
+          },
+        ],
+        answerLatex: '\\text{الف) } 72, \\qquad \\text{ب) } \\frac{d^2y}{dx^2} = 4y',
+      },
+      {
+        id: 'ch5-pr5',
+        number: '۵',
+        examTag: 'خواجه نصیر',
+        difficulty: 'امتحانی',
+        question: 'نقاط اکسترمم تابع $F(x)=\\int_0^{x^2}\\frac{t^2-5t+4}{2+e^t}\\,dt$ را بیابید.',
+        hint: '$F\'(x) = 2x\\frac{(x^2-1)(x^2-4)}{2+e^{x^2}} = 0$.',
+        steps: [
+          {
+            label: 'گام ۱: مشتق‌گیری با قاعده لایب‌نیتس و تجزیه صورت',
+            text: 'با کران بالای $v(x)=x^2$ ($v\'(x)=2x$) و کران پایین ثابت $0$، از $F(x)$ مشتق می‌گیریم و سه‌جمله‌ای صورت را تجزیه می‌کنیم:',
+            latex: 'F\'(x) = 2x\\cdot\\frac{(x^2)^2 - 5x^2 + 4}{2 + e^{x^2}} = \\frac{2x(x^2-1)(x^2-4)}{2 + e^{x^2}}',
+          },
+          {
+            label: 'گام ۲: یافتن نقاط بحرانی',
+            text: 'مخرج $2 + e^{x^2}$ همواره مثبت است، پس $F\'(x)$ در تمام $\\mathbb{R}$ تعریف شده و ریشه‌های آن دقیقاً ریشه‌های ساده صورت هستند:',
+            latex: 'F\'(x) = 0 \\implies 2x(x-1)(x+1)(x-2)(x+2) = 0 \\implies x \\in \\{-2, -1, 0, 1, 2\\}',
+          },
+          {
+            label: 'گام ۳: تعیین علامت $F\'(x)$ و تشخیص ماکزیمم و مینیمم‌ها',
+            text: 'چون مخرج مثبت و همه ریشه‌ها ساده با ضریب پیشرو مثبت‌اند، علامت $F\'(x)$ از چپ به راست به‌ترتیب روی بازه‌ها $-, +, -, +, -, +$ تغییر می‌کند؛ تغییر $- \\to +$ مینیمم نسبی و تغییر $+ \\to -$ ماکزیمم نسبی می‌دهد:',
+            latex: '\\text{مینیمم نسبی } (- \\to +): x = -2, 0, 2 \\qquad \\text{ماکزیمم نسبی } (+ \\to -): x = -1, 1',
+          },
+        ],
+        answerLatex: '\\text{مینیمم: } x=0,\\pm 2, \\quad \\text{ماکزیمم: } x=\\pm 1',
+      },
+      {
+        id: 'ch5-pr6',
+        number: '۶',
+        examTag: 'خواجه نصیر — دی ۹۲',
+        difficulty: 'امتحانی',
+        question: 'اگر $f:[0,1]\\to(0,1)$ پیوسته باشد، نشان دهید $2x - \\int_0^x f(t)dt = 1$ در $[0,1]$ دقیقاً یک جواب دارد.',
+        hint: '$g(x)=2x-\\int_0^x f(t)dt - 1$؛ داریم $g(0)=-1<0$ و $g(1)>0$ (چون $f<1$) و $g\'(x)=2-f(x)>0$.',
+        steps: [
+          {
+            label: 'گام ۱: تعریف تابع کمکی و بررسی پیوستگی',
+            text: 'تابع کمکی $g(x)$ را روی $[0,1]$ تعریف می‌کنیم تا ریشه‌های آن همان جواب‌های معادله باشند. چون $f$ روی $[0,1]$ پیوسته است، $g$ روی $[0,1]$ پیوسته و روی $(0,1)$ مشتق‌پذیر است:',
+            latex: 'g(x) = 2x - \\int_{0}^{x} f(t)\\,dt - 1, \\qquad x \\in [0, 1]',
+          },
+          {
+            label: 'گام ۲: اثبات وجود حداقل یک ریشه با قضیه بولتزانو',
+            text: 'مقدار $g$ را در دو سر بازه حساب می‌کنیم. چون $f(t) < 1$ و پیوسته است، داریم $\\int_0^1 f(t)\\,dt < \\int_0^1 1\\,dt = 1$؛ پس $g(0)$ منفی و $g(1)$ مثبت بوده و بنابر بولتزانو حداقل یک ریشه در $(0,1)$ وجود دارد:',
+            latex: 'g(0) = -1 < 0, \\qquad g(1) = 1 - \\int_{0}^{1} f(t)\\,dt > 1 - 1 = 0 \\implies \\exists c \\in (0,1): g(c) = 0',
+          },
+          {
+            label: 'گام ۳: اثبات یکتایی ریشه با قضیه اول حساب و یکنوایی',
+            text: 'با قضیه اول حساب مشتق $g$ را می‌گیریم. چون $f(x) < 1$ است، همواره $g\'(x) > 1 > 0$ بوده و $g$ اکیداً صعودی است؛ بنابراین معادله حداکثر یک و در نتیجه دقیقاً یک جواب در $(0,1)$ دارد:',
+            latex: 'g\'(x) = 2 - f(x) > 2 - 1 = 1 > 0 \\implies g \\text{ اکیداً صعودی است} \\implies \\text{دقیقاً یک جواب در } (0,1)',
+          },
+        ],
+        answerLatex: '\\text{دقیقاً یک جواب در } (0,1)',
+      },
     ],
   },
 ];

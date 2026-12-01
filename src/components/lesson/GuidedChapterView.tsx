@@ -13,6 +13,7 @@ import {
 import type { ChapterData, LessonStep, StudyProgress, ThemeMode } from '../../types';
 import { computeChapterMastery, computeStepMastery } from '../../utils/mastery';
 import { getChapterPalette } from '../../utils/themePalette';
+import { getThomasByStep } from '../../data/thomas';
 import { ConfirmResetButton } from '../ui/ConfirmResetButton';
 import { StepCard } from './StepCard';
 
@@ -30,6 +31,7 @@ interface GuidedChapterViewProps {
   onResetStep: (step: LessonStep) => void;
   onResetChapter: (chapter: ChapterData) => void;
   onNavigateChapter: (chapterId: string, stepIndex?: number) => void;
+  onOpenThomas?: (chapterId: string, stepId?: string) => void;
   onBackHome: () => void;
 }
 
@@ -47,6 +49,7 @@ export function GuidedChapterView({
   onResetStep,
   onResetChapter,
   onNavigateChapter,
+  onOpenThomas,
   onBackHome,
 }: GuidedChapterViewProps) {
   const [stepIndex, setStepIndex] = useState(() =>
@@ -282,6 +285,8 @@ export function GuidedChapterView({
                 onExampleViewed={onExampleViewed}
                 onToggleExercise={onToggleExercise}
                 onResetStep={onResetStep}
+                thomasCount={getThomasByStep(currentStep.id).length}
+                onOpenThomas={onOpenThomas ? () => onOpenThomas(chapter.id, currentStep.id) : undefined}
               />
             </motion.div>
           </AnimatePresence>

@@ -1,7 +1,7 @@
 {
-  "name": "riazi1-darsnameh",
+  "name": "riazi1-v7",
   "private": true,
-  "version": "2.0.0",
+  "version": "7.0.0",
   "type": "module",
   "description": "سایت استاتیک و تعاملی درسنامه ریاضی عمومی ۱ با فونت ایران‌یکان، انیمیشن‌های Framer Motion و اصول روانشناسی UX",
   "scripts": {

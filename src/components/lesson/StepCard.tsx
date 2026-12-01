@@ -35,6 +35,8 @@ interface StepCardProps {
   onExampleViewed: (exampleId: string) => void;
   onToggleExercise: (exerciseId: string) => void;
   onResetStep: (step: LessonStep) => void;
+  thomasCount?: number;
+  onOpenThomas?: () => void;
 }
 
 type StepStage = 'lesson' | 'examples' | 'exercises';
@@ -331,6 +333,8 @@ export function StepCard({
   onExampleViewed,
   onToggleExercise,
   onResetStep,
+  thomasCount = 0,
+  onOpenThomas,
 }: StepCardProps) {
   const [stage, setStage] = useState<StepStage>('lesson');
   const [exampleIdx, setExampleIdx] = useState(0);
@@ -1120,6 +1124,29 @@ export function StepCard({
                     )}
                   </div>
                 </>
+              )}
+
+              {thomasCount > 0 && onOpenThomas && (
+                <div
+                  className="no-print rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <span className="text-xs sm:text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
+                    مسائل بیشتر این مبحث در <strong>بانک توماس</strong> ({thomasCount} سوال منتخب با حل کامل)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onOpenThomas}
+                    className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"
+                    style={{ color: accent }}
+                  >
+                    مشاهده سوالات توماس
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               )}
             </motion.section>
           )}

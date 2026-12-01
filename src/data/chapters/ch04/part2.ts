@@ -25,7 +25,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۱',
         question: 'حاصل $\\int\\frac{x^4+9x^2+x+2}{x^2+9}\\,dx$ را بیابید.',
         hint: 'تقسیم صورت بر مخرج می‌دهد $x^2 + \\frac{x+2}{x^2+9}$.',
-        steps: [{ label: 'تقسیم و تفکیک', text: '$\\int(x^2 + \\frac{x}{x^2+9} + \\frac{2}{x^2+9})dx$:', latex: '\\frac{1}{3}x^3 + \\frac{1}{2}\\ln(x^2+9) + \\frac{2}{3}\\tan^{-1}\\frac{x}{3} + C' }],
+        steps: [
+          {
+            label: 'تقسیم چندجمله‌ای',
+            text: 'چون درجه صورت ($4$) بزرگ‌تر از درجه مخرج ($2$) است، ابتدا صورت را بر مخرج تقسیم می‌کنیم و از $x^4+9x^2 = x^2(x^2+9)$ بهره می‌گیریم:',
+            latex: '\\frac{x^4+9x^2+x+2}{x^2+9} = \\frac{x^2(x^2+9) + x + 2}{x^2+9} = x^2 + \\frac{x+2}{x^2+9}',
+          },
+          {
+            label: 'تفکیک کسر باقیمانده',
+            text: 'کسر $\\frac{x+2}{x^2+9}$ را به دو کسر جدا می‌شکنیم تا در کسر اول مشتق مخرج ($2x$) ساخته شود و کسر دوم به فرم $\\tan^{-1}$ درآید:',
+            latex: '\\int\\left(x^2 + \\frac{1}{2}\\cdot\\frac{2x}{x^2+9} + 2\\cdot\\frac{1}{x^2+3^2}\\right)dx',
+          },
+          {
+            label: 'انتگرال‌گیری جمله به جمله',
+            text: 'با انتگرال‌گیری مستقیم از هر سه جمله حاصل نهایی به دست می‌آید:',
+            latex: '\\frac{1}{3}x^3 + \\frac{1}{2}\\ln(x^2+9) + \\frac{2}{3}\\tan^{-1}\\frac{x}{3} + C',
+          },
+        ],
         answerLatex: '\\frac{1}{3}x^3 + \\frac{1}{2}\\ln(x^2+9) + \\frac{2}{3}\\tan^{-1}\\frac{x}{3} + C',
       },
       {
@@ -33,7 +49,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۲',
         question: 'حاصل $\\int\\frac{x^5+x-1}{x^3+1}\\,dx$ را بیابید.',
         hint: 'تقسیم کنید؛ باقی‌مانده $-x^2+x-1$ دقیقاً با عامل $(x^2-x+1)$ از $x^3+1$ ساده می‌شود!',
-        steps: [{ label: 'تقسیم و ساده‌سازی', text: '$\\int(x^2 - \\frac{1}{x+1})dx$:', latex: '\\frac{1}{3}x^3 - \\ln|x+1| + C' }],
+        steps: [
+          {
+            label: 'تقسیم چندجمله‌ای',
+            text: 'صورت را بر $x^3+1$ تقسیم می‌کنیم؛ خارج‌قسمت $x^2$ و باقی‌مانده $-x^2+x-1$ به دست می‌آید:',
+            latex: '\\frac{x^5+x-1}{x^3+1} = \\frac{x^2(x^3+1) - x^2 + x - 1}{x^3+1} = x^2 - \\frac{x^2-x+1}{x^3+1}',
+          },
+          {
+            label: 'تجزیه مخرج و ساده‌سازی',
+            text: 'مخرج را با اتحاد مجموع مکعب‌ها به شکل $x^3+1=(x+1)(x^2-x+1)$ تجزیه کرده و عامل مشترک $(x^2-x+1)$ را ساده می‌کنیم:',
+            latex: 'x^2 - \\frac{x^2-x+1}{(x+1)(x^2-x+1)} = x^2 - \\frac{1}{x+1}',
+          },
+          {
+            label: 'انتگرال‌گیری نهایی',
+            text: 'اکنون از هر دو جمله به‌طور مستقیم انتگرال می‌گیریم:',
+            latex: '\\int\\left(x^2 - \\frac{1}{x+1}\\right)dx = \\frac{1}{3}x^3 - \\ln|x+1| + C',
+          },
+        ],
         answerLatex: '\\frac{1}{3}x^3 - \\ln|x+1| + C',
       },
       {
@@ -41,7 +73,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۳',
         question: 'حاصل $\\int\\frac{x^4}{x-1}\\,dx$ را بیابید.',
         hint: 'تقسیم بر $x-1$: $x^3+x^2+x+1+\\frac{1}{x-1}$.',
-        steps: [{ label: 'تقسیم چندجمله‌ای', text: 'انتگرال جمله به جمله:', latex: '\\frac{x^4}{4}+\\frac{x^3}{3}+\\frac{x^2}{2}+x+\\ln|x-1|+C' }],
+        steps: [
+          {
+            label: 'ایجاد اتحاد در صورت',
+            text: 'برای تقسیم سریع $x^4$ بر $x-1$، عدد $1$ را از صورت کم و به آن اضافه می‌کنیم تا $x^4-1$ تجزیه شود:',
+            latex: 'x^4 = (x^4-1) + 1 = (x-1)(x^3+x^2+x+1) + 1',
+          },
+          {
+            label: 'تفکیک به چندجمله‌ای و کسر ساده',
+            text: 'با تقسیم هر دو بخش صورت بر $x-1$، انتگرالده به مجموع چندجمله‌ای و یک کسر ساده تبدیل می‌شود:',
+            latex: '\\frac{x^4}{x-1} = x^3 + x^2 + x + 1 + \\frac{1}{x-1}',
+          },
+          {
+            label: 'انتگرال‌گیری جمله به جمله',
+            text: 'از هر جمله به‌صورت جداگانه انتگرال می‌گیریم:',
+            latex: '\\frac{x^4}{4}+\\frac{x^3}{3}+\\frac{x^2}{2}+x+\\ln|x-1|+C',
+          },
+        ],
         answerLatex: '\\frac{x^4}{4}+\\frac{x^3}{3}+\\frac{x^2}{2}+x+\\ln|x-1|+C',
       },
       {
@@ -49,7 +97,28 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۴',
         question: 'حاصل $\\int\\frac{x^2}{x^2+x+6}\\,dx$ را بیابید.',
         hint: 'ایجاد مخرج در صورت: $1 - \\frac{x+6}{x^2+x+6}$، سپس ساخت مشتق مخرج $2x+1$ و مربع کامل $(x+\\frac{1}{2})^2 + \\frac{23}{4}$.',
-        steps: [{ label: 'تفکیک و مربع کامل', text: '$x - \\frac{1}{2}\\ln(x^2+x+6) - \\frac{11}{\\sqrt{23}}\\tan^{-1}\\frac{2x+1}{\\sqrt{23}} + C$' }],
+        steps: [
+          {
+            label: 'جداسازی عدد ثابت',
+            text: 'چون درجه صورت و مخرج برابر است، عبارت مخرج را در صورت می‌سازیم تا بخش صحیح جدا شود:',
+            latex: '\\frac{x^2}{x^2+x+6} = \\frac{(x^2+x+6)-(x+6)}{x^2+x+6} = 1 - \\frac{x+6}{x^2+x+6}',
+          },
+          {
+            label: 'ساخت مشتق مخرج در صورت',
+            text: 'مشتق مخرج $2x+1$ است؛ صورت کسر را بر حسب $2x+1$ می‌نویسیم: $x+6 = \\frac{1}{2}(2x+1) + \\frac{11}{2}$:',
+            latex: '\\int\\frac{x^2}{x^2+x+6}\\,dx = \\int 1\\,dx - \\frac{1}{2}\\int\\frac{2x+1}{x^2+x+6}\\,dx - \\frac{11}{2}\\int\\frac{dx}{x^2+x+6}',
+          },
+          {
+            label: 'مربع کامل کردن مخرج کسر سوم',
+            text: 'برای انتگرال سوم مخرج تجزیه‌ناپذیر را مربع کامل می‌کنیم تا به فرم $u^2+a^2$ درآید:',
+            latex: 'x^2+x+6 = \\left(x+\\frac{1}{2}\\right)^2 + \\frac{23}{4} = \\left(x+\\frac{1}{2}\\right)^2 + \\left(\\frac{\\sqrt{23}}{2}\\right)^2',
+          },
+          {
+            label: 'انتگرال‌گیری و ساده‌سازی',
+            text: 'از هر سه انتگرال با فرمول‌های پایه و $\\tan^{-1}$ نتیجه می‌گیریم:',
+            latex: 'x - \\frac{1}{2}\\ln(x^2+x+6) - \\frac{11}{2}\\cdot\\frac{2}{\\sqrt{23}}\\tan^{-1}\\frac{2x+1}{\\sqrt{23}} + C = x - \\frac{1}{2}\\ln(x^2+x+6) - \\frac{11}{\\sqrt{23}}\\tan^{-1}\\frac{2x+1}{\\sqrt{23}} + C',
+          },
+        ],
         answerLatex: 'x - \\frac{1}{2}\\ln(x^2+x+6) - \\frac{11}{\\sqrt{23}}\\tan^{-1}\\frac{2x+1}{\\sqrt{23}} + C',
       },
       {
@@ -57,7 +126,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۵',
         question: 'حاصل $\\int\\frac{x-6}{x^2+x-6}\\,dx$ را بیابید.',
         hint: 'مخرج $(x+3)(x-2)$ است؛ ضرایب $A=\\frac{9}{5}$ و $B=-\\frac{4}{5}$.',
-        steps: [{ label: 'تجزیه کسری', text: '$\\int(\\frac{9/5}{x+3} - \\frac{4/5}{x-2})dx$:' }],
+        steps: [
+          {
+            label: 'تجزیه مخرج و شکل کسرهای جزئی',
+            text: 'ابتدا مخرج را به دو عامل خطی متمایز تجزیه کرده و فرم کسرهای جزئی را می‌نویسیم:',
+            latex: '\\frac{x-6}{x^2+x-6} = \\frac{x-6}{(x+3)(x-2)} = \\frac{A}{x+3} + \\frac{B}{x-2}',
+          },
+          {
+            label: 'محاسبه ضرایب $A$ و $B$',
+            text: 'طرفین را در $(x+3)(x-2)$ ضرب می‌کنیم: $x-6 = A(x-2) + B(x+3)$. با جایگذاری ریشه‌ها ($x=-3$ و $x=2$) داریم:',
+            latex: 'x=-3 \\Rightarrow -9 = -5A \\Rightarrow A = \\frac{9}{5}, \\qquad x=2 \\Rightarrow -4 = 5B \\Rightarrow B = -\\frac{4}{5}',
+          },
+          {
+            label: 'انتگرال‌گیری از تک‌تک کسرها',
+            text: 'ضرایب را جایگذاری کرده و از هر کسر به‌صورت لگاریتمی انتگرال می‌گیریم:',
+            latex: '\\int\\left(\\frac{9/5}{x+3} - \\frac{4/5}{x-2}\\right)dx = \\frac{9}{5}\\ln|x+3| - \\frac{4}{5}\\ln|x-2| + C',
+          },
+        ],
         answerLatex: '\\frac{9}{5}\\ln|x+3| - \\frac{4}{5}\\ln|x-2| + C',
       },
       {
@@ -65,7 +150,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۶',
         question: 'حاصل $\\int\\frac{1-x}{x^3+x^4}\\,dx$ را بیابید.',
         hint: 'تجزیه $\\frac{A}{x}+\\frac{B}{x^2}+\\frac{C}{x^3}+\\frac{D}{1+x}$ با $A=2, B=-2, C=1, D=-2$.',
-        steps: [{ label: 'تجزیه و انتگرال', text: '$2\\ln|x| + \\frac{2}{x} - \\frac{1}{2x^2} - 2\\ln|x+1| + C$' }],
+        steps: [
+          {
+            label: 'تجزیه مخرج و شکل کسرهای جزئی',
+            text: 'با فاکتورگیری $x^3$ از مخرج، ریشه $x=0$ با تکرار $3$ و ریشه ساده $x=-1$ به دست می‌آید:',
+            latex: '\\frac{1-x}{x^3(1+x)} = \\frac{A}{x} + \\frac{B}{x^2} + \\frac{C}{x^3} + \\frac{D}{1+x}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C, D$',
+            text: 'از تساوی $1-x = Ax^2(1+x) + Bx(1+x) + C(1+x) + Dx^3$، ابتدا ریشه‌های $x=0$ و $x=-1$ را جایگذاری کرده و سپس ضرایب $x^3$ و $x$ را مقایسه می‌کنیم:',
+            latex: 'C=1 \\;(x=0), \\quad D=-2 \\;(x=-1), \\quad A+D=0 \\Rightarrow A=2, \\quad B+C=-1 \\Rightarrow B=-2',
+          },
+          {
+            label: 'انتگرال‌گیری از تک‌تک کسرها',
+            text: 'با جایگذاری ضرایب، از هر چهار کسر انتگرال می‌گیریم و دو جمله لگاریتمی را ترکیب می‌کنیم:',
+            latex: '\\int\\left(\\frac{2}{x} - \\frac{2}{x^2} + \\frac{1}{x^3} - \\frac{2}{x+1}\\right)dx = 2\\ln\\left|\\frac{x}{x+1}\\right| + \\frac{2}{x} - \\frac{1}{2x^2} + C',
+          },
+        ],
         answerLatex: '2\\ln\\left|\\frac{x}{x+1}\\right| + \\frac{2}{x} - \\frac{1}{2x^2} + C',
       },
       {
@@ -73,7 +174,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۷',
         question: 'حاصل $\\int\\frac{dx}{x^2+x^4}$ را بیابید.',
         hint: '$\\frac{1}{x^2(1+x^2)} = \\frac{1}{x^2} - \\frac{1}{1+x^2}$.',
-        steps: [{ label: 'تفکیک سریع', text: 'انتگرال مستقیم هر دو کسر:' }],
+        steps: [
+          {
+            label: 'تجزیه مخرج و فرم کسرهای جزئی',
+            text: 'از $x^2$ در مخرج فاکتور می‌گیریم و شکل تجزیه کسری را برای عامل تکراری $x^2$ و عامل درجه ۲ تجزیه‌ناپذیر $1+x^2$ می‌نویسیم:',
+            latex: '\\frac{1}{x^2(1+x^2)} = \\frac{A}{x} + \\frac{B}{x^2} + \\frac{Cx+D}{1+x^2}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C, D$',
+            text: 'با مخرج مشترک داریم $1 = (A+C)x^3 + (B+D)x^2 + Ax + B$. از مقایسه ضرایب توان‌های $x$ به دست می‌آید:',
+            latex: 'B=1, \\quad A=0, \\quad A+C=0 \\Rightarrow C=0, \\quad B+D=0 \\Rightarrow D=-1 \\implies \\frac{1}{x^2} - \\frac{1}{1+x^2}',
+          },
+          {
+            label: 'انتگرال‌گیری از هر دو کسر',
+            text: 'اکنون از هر دو کسر به‌صورت مستقیم انتگرال می‌گیریم:',
+            latex: '\\int\\left(x^{-2} - \\frac{1}{1+x^2}\\right)dx = -\\frac{1}{x} - \\tan^{-1}x + C',
+          },
+        ],
         answerLatex: '-\\frac{1}{x} - \\tan^{-1}x + C',
       },
       {
@@ -81,7 +198,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۸',
         question: 'حاصل $\\int\\frac{x^3+1}{x^3-3x^2+2x}\\,dx$ را بیابید.',
         hint: 'ابتدا ۱ جدا کنید: $1 + \\frac{3x^2-2x+1}{x(x-1)(x-2)}$، سپس $A=\\frac{1}{2}, B=-2, C=\\frac{9}{2}$.',
-        steps: [{ label: 'تقسیم و تجزیه', text: '$x + \\frac{1}{2}\\ln|x| - 2\\ln|x-1| + \\frac{9}{2}\\ln|x-2| + C$' }],
+        steps: [
+          {
+            label: 'تقسیم چندجمله‌ای و تجزیه مخرج',
+            text: 'چون درجه صورت و مخرج هر دو $3$ است، ابتدا تقسیم انجام داده و سپس مخرج را به سه عامل خطی تجزیه می‌کنیم:',
+            latex: '\\frac{x^3+1}{x^3-3x^2+2x} = 1 + \\frac{3x^2-2x+1}{x(x-1)(x-2)} = 1 + \\frac{A}{x} + \\frac{B}{x-1} + \\frac{C}{x-2}',
+          },
+          {
+            label: 'محاسبه ضرایب با روش پوشاندن',
+            text: 'از تساوی $3x^2-2x+1 = A(x-1)(x-2) + Bx(x-2) + Cx(x-1)$ ریشه‌های $x=0, 1, 2$ را جایگذاری می‌کنیم:',
+            latex: 'A = \\frac{1}{(-1)(-2)} = \\frac{1}{2}, \\qquad B = \\frac{3-2+1}{1(-1)} = -2, \\qquad C = \\frac{12-4+1}{2(1)} = \\frac{9}{2}',
+          },
+          {
+            label: 'انتگرال‌گیری از تک‌تک جملات',
+            text: 'با جایگذاری ضرایب، از عدد ثابت و هر سه کسر انتگرال می‌گیریم:',
+            latex: '\\int\\left(1 + \\frac{1/2}{x} - \\frac{2}{x-1} + \\frac{9/2}{x-2}\\right)dx = x + \\frac{1}{2}\\ln|x| - 2\\ln|x-1| + \\frac{9}{2}\\ln|x-2| + C',
+          },
+        ],
         answerLatex: 'x + \\frac{1}{2}\\ln|x| - 2\\ln|x-1| + \\frac{9}{2}\\ln|x-2| + C',
       },
       {
@@ -89,7 +222,28 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۹',
         question: 'فرم تجزیه کسری $\\int\\frac{t^6+1}{t^6+t^3}\\,dt$ را بنویسید و حل کنید.',
         hint: '$1 + \\frac{1-t^3}{t^3(t^3+1)} = 1 + \\frac{1}{t^3} - \\frac{2}{t^3+1}$ (بسیار سریع‌تر با $u=t^3$!).',
-        steps: [{ label: 'تفکیک و تجزیه t^3+1', text: '$\\frac{-2}{t^3+1} = \\frac{-2/3}{t+1} + \\frac{\\frac{2}{3}t-\\frac{4}{3}}{t^2-t+1}$:' }],
+        steps: [
+          {
+            label: 'تقسیم و تفکیک اولیه بر حسب $t^3$',
+            text: 'ابتدا عدد $1$ را جدا کرده و سپس با نوشتن $1-t^3 = (t^3+1)-2t^3$ کسر را به شکل ساده‌تر می‌شکنیم:',
+            latex: '\\frac{t^6+1}{t^6+t^3} = 1 + \\frac{1-t^3}{t^3(t^3+1)} = 1 + \\frac{1}{t^3} - \\frac{2}{t^3+1}',
+          },
+          {
+            label: 'تجزیه کسر $\\frac{-2}{t^3+1}$ و محاسبه ضرایب',
+            text: 'مخرج را به $(t+1)(t^2-t+1)$ تجزیه کرده و فرم $\\frac{A}{t+1} + \\frac{Bt+C}{t^2-t+1}$ را می‌نویسیم. از $-2 = A(t^2-t+1)+(Bt+C)(t+1)$ با $t=-1$ و مقایسه ضرایب داریم:',
+            latex: 'A = -\\frac{2}{3}, \\qquad A+B=0 \\Rightarrow B=\\frac{2}{3}, \\qquad A+C=-2 \\Rightarrow C=-\\frac{4}{3}',
+          },
+          {
+            label: 'تفکیک مشتق مخرج و مربع کامل در کسر درجه ۲',
+            text: 'در کسر $\\frac{\\frac{2}{3}t-\\frac{4}{3}}{t^2-t+1}$ مشتق مخرج ($2t-1$) را می‌سازیم و باقیمانده را مربع کامل می‌کنیم:',
+            latex: '\\frac{\\frac{2}{3}t-\\frac{4}{3}}{t^2-t+1} = \\frac{1}{3}\\cdot\\frac{2t-1}{t^2-t+1} - \\frac{1}{\\left(t-\\frac{1}{2}\\right)^2 + \\left(\\frac{\\sqrt{3}}{2}\\right)^2}',
+          },
+          {
+            label: 'انتگرال‌گیری از تمام جملات',
+            text: 'اکنون از تک‌تک جملات به دست آمده انتگرال می‌گیریم:',
+            latex: 't - \\frac{1}{2t^2} - \\frac{2}{3}\\ln|t+1| + \\frac{1}{3}\\ln(t^2-t+1) - \\frac{2}{\\sqrt{3}}\\tan^{-1}\\frac{2t-1}{\\sqrt{3}} + C',
+          },
+        ],
         answerLatex: 't - \\frac{1}{2t^2} - \\frac{2}{3}\\ln|t+1| + \\frac{1}{3}\\ln(t^2-t+1) - \\frac{2}{\\sqrt{3}}\\tan^{-1}\\frac{2t-1}{\\sqrt{3}} + C',
       },
       {
@@ -99,7 +253,26 @@ export const ch04Part2Steps: LessonStep[] = [
         question: 'حاصل $\\int\\frac{dx}{(x^3+3x^2+2x)(x^2-1)}$ را بیابید.',
         hint: 'مخرج برابر $x(x-1)(x+1)^2(x+2)$ است؛ ضرایب $A=-\\frac{1}{2}, B=\\frac{1}{12}, C=\\frac{1}{2}, D=\\frac{1}{4}, E=\\frac{1}{6}$.',
         steps: [
-          { label: 'یافتن ضرایب با روش پوشاندن و حد در بی‌نهایت', text: '$A=-\\frac{1}{2}$ ($x=0$)، $B=\\frac{1}{12}$ ($x=1$)، $C=\\frac{1}{2}$ ($x=-1$)، $E=\\frac{1}{6}$ ($x=-2$) و از $A+B+D+E=0$ داریم $D=\\frac{1}{4}$.' },
+          {
+            label: 'تجزیه کامل مخرج و شکل تجزیه کسری',
+            text: 'مخرج را کاملاً تجزیه می‌کنیم: $x(x+1)(x+2)(x-1)(x+1) = x(x-1)(x+1)^2(x+2)$. شکل تجزیه کسری چنین است:',
+            latex: '\\frac{1}{x(x-1)(x+1)^2(x+2)} = \\frac{A}{x} + \\frac{B}{x-1} + \\frac{C}{(x+1)^2} + \\frac{D}{x+1} + \\frac{E}{x+2}',
+          },
+          {
+            label: 'یافتن ضرایب $A, B, C, E$ با روش پوشاندن',
+            text: 'با ضرب در عامل متناظر و جایگذاری ریشه‌های $x=0, 1, -1, -2$ چهار ضریب اول بلافاصله به دست می‌آیند:',
+            latex: 'A=-\\frac{1}{2}, \\qquad B=\\frac{1}{12}, \\qquad C=\\frac{1}{2}, \\qquad E=\\frac{1}{6}',
+          },
+          {
+            label: 'یافتن ضریب $D$ با مقایسه ضریب $x^4$',
+            text: 'با ضرب طرفین در $x$ و حدگیری در $x\\to\\infty$ (یا برابر قرار دادن ضریب $x^4$ در صورت با صفر) ضریب $D$ را می‌یابیم:',
+            latex: 'A + B + D + E = 0 \\implies -\\frac{1}{2} + \\frac{1}{12} + D + \\frac{1}{6} = 0 \\implies D = \\frac{1}{4}',
+          },
+          {
+            label: 'انتگرال‌گیری از تک‌تک کسرها',
+            text: 'هر پنج کسر را جایگذاری کرده و به‌طور مستقیم انتگرال می‌گیریم:',
+            latex: '-\\frac{1}{2}\\ln|x| + \\frac{1}{12}\\ln|x-1| - \\frac{1}{2(x+1)} + \\frac{1}{4}\\ln|x+1| + \\frac{1}{6}\\ln|x+2| + C',
+          },
         ],
         answerLatex: '-\\frac{1}{2}\\ln|x| + \\frac{1}{12}\\ln|x-1| - \\frac{1}{2(x+1)} + \\frac{1}{4}\\ln|x+1| + \\frac{1}{6}\\ln|x+2| + C',
       },
@@ -108,7 +281,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۱۱',
         question: 'حاصل $\\int\\frac{x^4-3x^2-3x-2}{x^3-x^2-2x}\\,dx$ را بیابید.',
         hint: 'تقسیم می‌دهد $(x+1) - \\frac{x+2}{x(x-2)(x+1)}$؛ ضرایب کسر دوم $A=-1, B=\\frac{2}{3}, C=\\frac{1}{3}$.',
-        steps: [{ label: 'تقسیم و تجزیه', text: '$\\frac{1}{2}x^2 + x - \\left(-\\ln|x| + \\frac{2}{3}\\ln|x-2| + \\frac{1}{3}\\ln|x+1|\\right) + C$' }],
+        steps: [
+          {
+            label: 'تقسیم چندجمله‌ای و تجزیه مخرج',
+            text: 'صورت را بر مخرج تقسیم می‌کنیم و مخرج را به $x(x-2)(x+1)$ تجزیه می‌کنیم:',
+            latex: '\\frac{x^4-3x^2-3x-2}{x^3-x^2-2x} = (x+1) - \\frac{x+2}{x(x-2)(x+1)}',
+          },
+          {
+            label: 'تجزیه کسر دوم و محاسبه ضرایب $A, B, C$',
+            text: 'برای $\\frac{x+2}{x(x-2)(x+1)} = \\frac{A}{x} + \\frac{B}{x-2} + \\frac{C}{x+1}$ با جایگذاری ریشه‌های $x=0, 2, -1$ داریم:',
+            latex: 'A = \\frac{2}{(-2)(1)} = -1, \\qquad B = \\frac{4}{2(3)} = \\frac{2}{3}, \\qquad C = \\frac{1}{(-1)(-3)} = \\frac{1}{3}',
+          },
+          {
+            label: 'انتگرال‌گیری و اعمال علامت منفی',
+            text: 'از بخش چندجمله‌ای و هر سه کسر جزئی انتگرال می‌گیریم و علامت منفی پشت کسر را اعمال می‌کنیم:',
+            latex: '\\int(x+1)\\,dx - \\int\\left(\\frac{-1}{x} + \\frac{2/3}{x-2} + \\frac{1/3}{x+1}\\right)dx = \\frac{1}{2}x^2 + x + \\ln|x| - \\frac{2}{3}\\ln|x-2| - \\frac{1}{3}\\ln|x+1| + C',
+          },
+        ],
         answerLatex: '\\frac{1}{2}x^2 + x + \\ln|x| - \\frac{2}{3}\\ln|x-2| - \\frac{1}{3}\\ln|x+1| + C',
       },
       {
@@ -116,7 +305,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۱۲',
         question: 'حاصل $\\int\\frac{dx}{x^2+2x+3}$ را بیابید.',
         hint: 'مربع کامل: $(x+1)^2 + (\\sqrt{2})^2$.',
-        steps: [{ label: 'قانون ۷', text: 'با $a=\\sqrt{2}$:' }],
+        steps: [
+          {
+            label: 'بررسی مخرج و مربع کامل کردن',
+            text: 'دلتای مخرج منفی است ($\\Delta = 4 - 12 = -8 < 0$)؛ بنابراین مخرج را به روش مربع کامل می‌نویسیم:',
+            latex: 'x^2+2x+3 = (x^2+2x+1) + 2 = (x+1)^2 + (\\sqrt{2})^2',
+          },
+          {
+            label: 'تغییر متغیر خطی ساده',
+            text: 'با انتخاب $u = x+1$ و $du = dx$، انتگرال به الگوی استاندارد $\\int\\frac{du}{u^2+a^2}$ با $a=\\sqrt{2}$ تبدیل می‌شود:',
+            latex: '\\int\\frac{dx}{(x+1)^2 + (\\sqrt{2})^2} = \\int\\frac{du}{u^2 + (\\sqrt{2})^2}',
+          },
+          {
+            label: 'انتگرال‌گیری و بازگشت به $x$',
+            text: 'با استفاده از فرمول $\\frac{1}{a}\\tan^{-1}\\frac{u}{a}$ و جایگذاری $u=x+1$ داریم:',
+            latex: '\\frac{1}{\\sqrt{2}}\\tan^{-1}\\left(\\frac{x+1}{\\sqrt{2}}\\right) + C',
+          },
+        ],
         answerLatex: '\\frac{1}{\\sqrt{2}}\\tan^{-1}\\left(\\frac{x+1}{\\sqrt{2}}\\right) + C',
       },
       {
@@ -124,7 +329,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۱۳',
         question: 'حاصل $\\int\\frac{x+8}{x^3+4x}\\,dx$ را بیابید.',
         hint: 'تجزیه $\\frac{2}{x} + \\frac{-2x+1}{x^2+4}$.',
-        steps: [{ label: 'تفکیک و انتگرال', text: '$2\\ln|x| - \\ln(x^2+4) + \\frac{1}{2}\\tan^{-1}\\frac{x}{2} + C$' }],
+        steps: [
+          {
+            label: 'تجزیه مخرج و شکل کسرهای جزئی',
+            text: 'مخرج را به شکل $x(x^2+4)$ تجزیه کرده و فرم تجزیه کسری را می‌نویسیم:',
+            latex: '\\frac{x+8}{x(x^2+4)} = \\frac{A}{x} + \\frac{Bx+C}{x^2+4}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C$',
+            text: 'با مخرج مشترک داریم $x+8 = A(x^2+4) + (Bx+C)x = (A+B)x^2 + Cx + 4A$. با مقایسه ضرایب:',
+            latex: '4A=8 \\Rightarrow A=2, \\qquad A+B=0 \\Rightarrow B=-2, \\qquad C=1',
+          },
+          {
+            label: 'تفکیک و انتگرال‌گیری از هر کسر',
+            text: 'کسر دوم را به دو بخش $\\frac{-2x}{x^2+4}$ و $\\frac{1}{x^2+2^2}$ شکسته و از هر سه کسر انتگرال می‌گیریم:',
+            latex: '\\int\\left(\\frac{2}{x} - \\frac{2x}{x^2+4} + \\frac{1}{x^2+2^2}\\right)dx = 2\\ln|x| - \\ln(x^2+4) + \\frac{1}{2}\\tan^{-1}\\left(\\frac{x}{2}\\right) + C',
+          },
+        ],
         answerLatex: '2\\ln|x| - \\ln(x^2+4) + \\frac{1}{2}\\tan^{-1}\\left(\\frac{x}{2}\\right) + C',
       },
       {
@@ -132,7 +353,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۱۴',
         question: 'حاصل $\\int\\frac{10}{(x-1)(x^2+9)}\\,dx$ را بیابید.',
         hint: '$A=1, B=-1, C=-1$.',
-        steps: [{ label: 'تجزیه کسری', text: '$\\int(\\frac{1}{x-1} - \\frac{x}{x^2+9} - \\frac{1}{x^2+9})dx$:' }],
+        steps: [
+          {
+            label: 'شکل تجزیه کسری',
+            text: 'مخرج شامل یک عامل خطی و یک عامل درجه ۲ تجزیه‌ناپذیر است؛ فرم تجزیه را می‌نویسیم:',
+            latex: '\\frac{10}{(x-1)(x^2+9)} = \\frac{A}{x-1} + \\frac{Bx+C}{x^2+9}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C$',
+            text: 'از $10 = A(x^2+9) + (Bx+C)(x-1)$، با قرار دادن $x=1$ و سپس مقایسه ضریب $x^2$ و جمله ثابت داریم:',
+            latex: 'x=1 \\Rightarrow 10A=10 \\Rightarrow A=1, \\qquad A+B=0 \\Rightarrow B=-1, \\qquad 9A-C=10 \\Rightarrow C=-1',
+          },
+          {
+            label: 'تفکیک و انتگرال‌گیری از تک‌تک کسرها',
+            text: 'کسر دوم را جدا کرده و از هر سه بخش انتگرال می‌گیریم:',
+            latex: '\\int\\left(\\frac{1}{x-1} - \\frac{1}{2}\\cdot\\frac{2x}{x^2+9} - \\frac{1}{x^2+3^2}\\right)dx = \\ln|x-1| - \\frac{1}{2}\\ln(x^2+9) - \\frac{1}{3}\\tan^{-1}\\left(\\frac{x}{3}\\right) + C',
+          },
+        ],
         answerLatex: '\\ln|x-1| - \\frac{1}{2}\\ln(x^2+9) - \\frac{1}{3}\\tan^{-1}\\left(\\frac{x}{3}\\right) + C',
       },
       {
@@ -140,7 +377,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۱۵',
         question: 'حاصل $\\int\\frac{x^2-x+6}{x^3+3x}\\,dx$ را بیابید.',
         hint: '$A=2, B=-1, C=-1$.',
-        steps: [{ label: 'تجزیه کسری', text: '$\\int(\\frac{2}{x} - \\frac{x}{x^2+3} - \\frac{1}{x^2+3})dx$:' }],
+        steps: [
+          {
+            label: 'تجزیه مخرج و شکل تجزیه کسری',
+            text: 'از $x$ در مخرج فاکتور می‌گیریم تا $x(x^2+3)$ ایجاد شود و فرم کسرهای جزئی را می‌نویسیم:',
+            latex: '\\frac{x^2-x+6}{x(x^2+3)} = \\frac{A}{x} + \\frac{Bx+C}{x^2+3}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C$',
+            text: 'با مخرج مشترک داریم $x^2-x+6 = A(x^2+3)+(Bx+C)x = (A+B)x^2 + Cx + 3A$. از مقایسه ضرایب:',
+            latex: '3A=6 \\Rightarrow A=2, \\qquad A+B=1 \\Rightarrow B=-1, \\qquad C=-1',
+          },
+          {
+            label: 'تفکیک و انتگرال‌گیری از تک‌تک کسرها',
+            text: 'کسر دوم را به دو جمله شکسته و از هر سه کسر انتگرال می‌گیریم:',
+            latex: '\\int\\left(\\frac{2}{x} - \\frac{1}{2}\\cdot\\frac{2x}{x^2+3} - \\frac{1}{x^2+(\\sqrt{3})^2}\\right)dx = 2\\ln|x| - \\frac{1}{2}\\ln(x^2+3) - \\frac{1}{\\sqrt{3}}\\tan^{-1}\\left(\\frac{x}{\\sqrt{3}}\\right) + C',
+          },
+        ],
         answerLatex: '2\\ln|x| - \\frac{1}{2}\\ln(x^2+3) - \\frac{1}{\\sqrt{3}}\\tan^{-1}\\left(\\frac{x}{\\sqrt{3}}\\right) + C',
       },
       {
@@ -148,7 +401,28 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۱۶',
         question: 'حاصل $\\int\\frac{dx}{x^3-1}$ را بیابید.',
         hint: '$A=\\frac{1}{3}, B=-\\frac{1}{3}, C=-\\frac{2}{3}$.',
-        steps: [{ label: 'تجزیه و مربع کامل مخرج درجه ۲', text: '$\\frac{1}{3}\\ln|x-1| - \\frac{1}{6}\\ln(x^2+x+1) - \\frac{1}{\\sqrt{3}}\\tan^{-1}\\frac{2x+1}{\\sqrt{3}} + C$' }],
+        steps: [
+          {
+            label: 'تجزیه مخرج و شکل کسرهای جزئی',
+            text: 'مخرج را با اتحاد تفاضل مکعب‌ها به $(x-1)(x^2+x+1)$ تجزیه کرده و فرم تجزیه کسری را می‌نویسیم:',
+            latex: '\\frac{1}{(x-1)(x^2+x+1)} = \\frac{A}{x-1} + \\frac{Bx+C}{x^2+x+1}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C$',
+            text: 'از تساوی $1 = A(x^2+x+1) + (Bx+C)(x-1)$، با جایگذاری $x=1$ و مقایسه ضریب $x^2$ و جمله ثابت داریم:',
+            latex: 'x=1 \\Rightarrow 3A=1 \\Rightarrow A=\\frac{1}{3}, \\qquad A+B=0 \\Rightarrow B=-\\frac{1}{3}, \\qquad A-C=1 \\Rightarrow C=-\\frac{2}{3}',
+          },
+          {
+            label: 'ساخت مشتق مخرج و مربع کامل در کسر درجه ۲',
+            text: 'در کسر دوم مشتق مخرج ($2x+1$) را جدا کرده و مخرج باقیمانده را مربع کامل می‌کنیم:',
+            latex: '\\frac{-\\frac{1}{3}x-\\frac{2}{3}}{x^2+x+1} = -\\frac{1}{6}\\cdot\\frac{2x+1}{x^2+x+1} - \\frac{1}{2}\\cdot\\frac{1}{\\left(x+\\frac{1}{2}\\right)^2 + \\left(\\frac{\\sqrt{3}}{2}\\right)^2}',
+          },
+          {
+            label: 'انتگرال‌گیری از تمام کسرها',
+            text: 'با انتگرال‌گیری مستقیم از هر سه جمله به جواب نهایی می‌رسیم:',
+            latex: '\\frac{1}{3}\\ln|x-1| - \\frac{1}{6}\\ln(x^2+x+1) - \\frac{1}{\\sqrt{3}}\\tan^{-1}\\left(\\frac{2x+1}{\\sqrt{3}}\\right) + C',
+          },
+        ],
         answerLatex: '\\frac{1}{3}\\ln|x-1| - \\frac{1}{6}\\ln(x^2+x+1) - \\frac{1}{\\sqrt{3}}\\tan^{-1}\\left(\\frac{2x+1}{\\sqrt{3}}\\right) + C',
       },
       {
@@ -156,21 +430,290 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۵-۱۷',
         question: 'حاصل $\\int\\frac{x+1}{x^2+4x+8}\\,dx$ را بیابید.',
         hint: 'صورت را به شکل $\\frac{1}{2}(2x+4) - 1$ بنویسید و برای کسر دوم $(x+2)^2+4$ بسازید.',
-        steps: [{ label: 'ایجاد مشتق مخرج + مربع کامل', text: '$\\frac{1}{2}\\ln(x^2+4x+8) - \\frac{1}{2}\\tan^{-1}\\frac{x+2}{2} + C$' }],
+        steps: [
+          {
+            label: 'ساخت مشتق مخرج در صورت',
+            text: 'چون دلتای مخرج منفی است ($\\Delta = 16-32<0$)، مشتق مخرج ($2x+4$) را در صورت می‌سازیم:',
+            latex: 'x+1 = \\frac{1}{2}(2x+4) - 1',
+          },
+          {
+            label: 'تفکیک به دو انتگرال و مربع کامل',
+            text: 'کسر را به دو بخش جدا کرده و در بخش دوم مخرج را به شکل $(x+2)^2+2^2$ مربع کامل می‌کنیم:',
+            latex: '\\int\\frac{x+1}{x^2+4x+8}\\,dx = \\frac{1}{2}\\int\\frac{2x+4}{x^2+4x+8}\\,dx - \\int\\frac{dx}{(x+2)^2+2^2}',
+          },
+          {
+            label: 'انتگرال‌گیری از هر دو بخش',
+            text: 'بخش اول لگاریتمی و بخش دوم به فرم $\\tan^{-1}$ است:',
+            latex: '\\frac{1}{2}\\ln(x^2+4x+8) - \\frac{1}{2}\\tan^{-1}\\left(\\frac{x+2}{2}\\right) + C',
+          },
+        ],
         answerLatex: '\\frac{1}{2}\\ln(x^2+4x+8) - \\frac{1}{2}\\tan^{-1}\\left(\\frac{x+2}{2}\\right) + C',
       },
     ],
     exercises: [
-      { id: 'ch4-pr3-1', number: '۳-۱', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{x^3}{x^2+2x+5}\\,dx$ را بیابید.', hint: 'تقسیم: $(x-2) + \\frac{-x+10}{x^2+2x+5}$.', steps: [{ label: 'تقسیم و تفکیک', text: '$-x+10 = -\\frac{1}{2}(2x+2)+11$ و $(x+1)^2+4$.' }], answerLatex: '\\frac{x^2}{2}-2x-\\frac{1}{2}\\ln(x^2+2x+5)+\\frac{11}{2}\\tan^{-1}\\frac{x+1}{2}+C' },
-      { id: 'ch4-pr3-2', number: '۳-۲', difficulty: 'پایه', question: 'حاصل $\\int\\frac{2}{2x^2+3x+1}\\,dx$ را بیابید.', hint: 'مخرج $(2x+1)(x+1)$ است: $\\frac{4}{2x+1}-\\frac{2}{x+1}$.', steps: [{ label: 'تجزیه کسری', text: '$2\\ln|2x+1| - 2\\ln|x+1| + C$.' }], answerLatex: '2\\ln\\left|\\frac{2x+1}{x+1}\\right|+C' },
-      { id: 'ch4-pr3-3', number: '۳-۳', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{x^3-4x+1}{x^2-3x+2}\\,dx$ را بیابید.', hint: 'تقسیم: $(x+3) + \\frac{3x-5}{(x-1)(x-2)}$.', steps: [{ label: 'تقسیم و تجزیه', text: '$\\frac{3x-5}{(x-1)(x-2)} = \\frac{2}{x-1}+\\frac{1}{x-2}$.' }], answerLatex: '\\frac{x^2}{2}+3x+2\\ln|x-1|+\\ln|x-2|+C' },
-      { id: 'ch4-pr3-4', number: '۳-۴', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{x^3+6x-2}{x^4+6x^2}\\,dx$ را بیابید.', hint: 'تجزیه به $\\frac{1}{x} - \\frac{1/3}{x^2} + \\frac{1/3}{x^2+6}$.', steps: [{ label: 'تفکیک کسر', text: 'انتگرال مستقیم سه جمله:' }], answerLatex: '\\ln|x| + \\frac{1}{3x} + \\frac{1}{3\\sqrt{6}}\\tan^{-1}\\frac{x}{\\sqrt{6}} + C' },
-      { id: 'ch4-pr3-5', number: '۳-۵', examTag: 'خواجه نصیر — دی ۹۲', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{x^4-2x^2+6}{x^2-3x+2}\\,dx$ را بیابید.', hint: 'تقسیم: $(x^2+3x+5) + \\frac{9x-4}{(x-1)(x-2)}$.', steps: [{ label: 'تقسیم و تجزیه', text: '$\\frac{9x-4}{(x-1)(x-2)} = \\frac{-5}{x-1} + \\frac{14}{x-2}$.' }], answerLatex: '\\frac{x^3}{3}+\\frac{3x^2}{2}+5x-5\\ln|x-1|+14\\ln|x-2|+C' },
-      { id: 'ch4-pr3-6', number: '۳-۶', examTag: 'خواجه نصیر — دی ۹۱', difficulty: 'چالشی', question: 'حاصل $\\int\\frac{dx}{\\tan x(2+\\tan x)}$ را بیابید.', hint: '$u=\\tan x \\Rightarrow dx=\\frac{du}{1+u^2}$ و سپس تجزیه $\\frac{1}{u(u+2)(u^2+1)}$.', steps: [{ label: 'تغییر متغیر و تجزیه کسری', text: '$\\frac{1}{2u} - \\frac{1}{10(u+2)} + \\frac{-\\frac{2}{5}u+\\frac{1}{5}}{u^2+1}$:' }], answerLatex: '\\frac{1}{2}\\ln|\\tan x| - \\frac{1}{10}\\ln|2+\\tan x| - \\frac{1}{5}\\ln(\\sec^2 x) + \\frac{1}{5}x + C' },
-      { id: 'ch4-pr3-7', number: '۳-۷', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{dx}{\\sqrt{x^2+2x-3}}$ را بیابید.', hint: 'مربع کامل زیر رادیکال: $\\sqrt{(x+1)^2 - 4}$ و تغییر متغیر $x+1=2\\sec\\theta$.', steps: [{ label: 'مربع کامل و مثلثاتی', text: '$\\int\\sec\\theta\\,d\\theta = \\ln|\\sec\\theta+\\tan\\theta|+C$.' }], answerLatex: '\\ln\\left|x+1+\\sqrt{x^2+2x-3}\\right|+C' },
-      { id: 'ch4-pr3-8', number: '۳-۸', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{x^3+1}{x(x-1)^3}\\,dx$ را بیابید.', hint: 'تجزیه $\\frac{-1}{x} + \\frac{2}{x-1} + \\frac{2}{(x-1)^2} + \\frac{2}{(x-1)^3}$.', steps: [{ label: 'تجزیه و انتگرال', text: 'انتگرال هر ۴ جمله:' }], answerLatex: '-\\ln|x| + 2\\ln|x-1| - \\frac{2}{x-1} - \\frac{1}{(x-1)^2} + C' },
-      { id: 'ch4-pr3-9', number: '۳-۹', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{x^4}{x^3-x^2-2x}\\,dx$ را بیابید.', hint: 'تقسیم: $(x+1) + \\frac{3x^2+2x}{x(x-2)(x+1)} = (x+1) + \\frac{3x+2}{(x-2)(x+1)}$.', steps: [{ label: 'ساده‌سازی و تجزیه', text: '$\\frac{3x+2}{(x-2)(x+1)} = \\frac{8/3}{x-2}+\\frac{1/3}{x+1}$.' }], answerLatex: '\\frac{x^2}{2}+x+\\frac{8}{3}\\ln|x-2|+\\frac{1}{3}\\ln|x+1|+C' },
-      { id: 'ch4-pr3-10', number: '۳-۱۰', examTag: 'خواجه نصیر — دی ۹۴', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{dx}{x+x^3}$ را بیابید.', hint: '$\\frac{1}{x(1+x^2)} = \\frac{1}{x} - \\frac{x}{1+x^2}$.', steps: [{ label: 'تفکیک سریع', text: '$\\ln|x| - \\frac{1}{2}\\ln(1+x^2) + C$.' }], answerLatex: '\\ln\\left|\\frac{x}{\\sqrt{1+x^2}}\\right|+C' },
+      {
+        id: 'ch4-pr3-1',
+        number: '۳-۱',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{x^3}{x^2+2x+5}\\,dx$ را بیابید.',
+        hint: 'تقسیم: $(x-2) + \\frac{-x+10}{x^2+2x+5}$.',
+        steps: [
+          {
+            label: 'تقسیم چندجمله‌ای',
+            text: 'ابتدا $x^3$ را بر $x^2+2x+5$ تقسیم می‌کنیم تا درجه صورت کمتر از مخرج شود:',
+            latex: '\\frac{x^3}{x^2+2x+5} = (x-2) + \\frac{-x+10}{x^2+2x+5}',
+          },
+          {
+            label: 'ساخت مشتق مخرج و مربع کامل',
+            text: 'مشتق مخرج $2x+2$ است؛ پس $-x+10 = -\\frac{1}{2}(2x+2) + 11$ و مخرج به صورت $(x+1)^2+2^2$ مربع کامل می‌شود:',
+            latex: '\\int(x-2)\\,dx - \\frac{1}{2}\\int\\frac{2x+2}{x^2+2x+5}\\,dx + 11\\int\\frac{dx}{(x+1)^2+2^2}',
+          },
+          {
+            label: 'انتگرال‌گیری از تمام جملات',
+            text: 'از هر سه بخش به‌طور مستقیم انتگرال می‌گیریم:',
+            latex: '\\frac{x^2}{2}-2x-\\frac{1}{2}\\ln(x^2+2x+5)+\\frac{11}{2}\\tan^{-1}\\frac{x+1}{2}+C',
+          },
+        ],
+        answerLatex: '\\frac{x^2}{2}-2x-\\frac{1}{2}\\ln(x^2+2x+5)+\\frac{11}{2}\\tan^{-1}\\frac{x+1}{2}+C',
+      },
+      {
+        id: 'ch4-pr3-2',
+        number: '۳-۲',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int\\frac{2}{2x^2+3x+1}\\,dx$ را بیابید.',
+        hint: 'مخرج $(2x+1)(x+1)$ است: $\\frac{4}{2x+1}-\\frac{2}{x+1}$.',
+        steps: [
+          {
+            label: 'تجزیه مخرج و شکل کسرهای جزئی',
+            text: 'مخرج را به دو عامل خطی $(2x+1)(x+1)$ تجزیه کرده و فرم کسرهای جزئی را می‌نویسیم:',
+            latex: '\\frac{2}{2x^2+3x+1} = \\frac{2}{(2x+1)(x+1)} = \\frac{A}{2x+1} + \\frac{B}{x+1}',
+          },
+          {
+            label: 'محاسبه ضرایب $A$ و $B$',
+            text: 'از $2 = A(x+1) + B(2x+1)$ ریشه‌های $x=-\\frac{1}{2}$ و $x=-1$ را جایگذاری می‌کنیم:',
+            latex: 'x=-\\frac{1}{2} \\Rightarrow \\frac{1}{2}A=2 \\Rightarrow A=4, \\qquad x=-1 \\Rightarrow -B=2 \\Rightarrow B=-2',
+          },
+          {
+            label: 'انتگرال‌گیری و ترکیب لگاریتم‌ها',
+            text: 'با توجه به ضریب $2$ در $2x+1$، از هر دو کسر انتگرال گرفته و حاصل را ساده می‌کنیم:',
+            latex: '\\int\\left(\\frac{4}{2x+1} - \\frac{2}{x+1}\\right)dx = 2\\ln|2x+1| - 2\\ln|x+1| + C = 2\\ln\\left|\\frac{2x+1}{x+1}\\right|+C',
+          },
+        ],
+        answerLatex: '2\\ln\\left|\\frac{2x+1}{x+1}\\right|+C',
+      },
+      {
+        id: 'ch4-pr3-3',
+        number: '۳-۳',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{x^3-4x+1}{x^2-3x+2}\\,dx$ را بیابید.',
+        hint: 'تقسیم: $(x+3) + \\frac{3x-5}{(x-1)(x-2)}$.',
+        steps: [
+          {
+            label: 'تقسیم چندجمله‌ای و تجزیه مخرج',
+            text: 'ابتدا تقسیم انجام می‌دهیم و مخرج را به $(x-1)(x-2)$ تجزیه می‌کنیم:',
+            latex: '\\frac{x^3-4x+1}{x^2-3x+2} = (x+3) + \\frac{3x-5}{(x-1)(x-2)}',
+          },
+          {
+            label: 'تجزیه کسری و محاسبه ضرایب $A$ و $B$',
+            text: 'برای $\\frac{3x-5}{(x-1)(x-2)} = \\frac{A}{x-1} + \\frac{B}{x-2}$، ریشه‌های $x=1$ و $x=2$ را در تساوی $3x-5 = A(x-2)+B(x-1)$ می‌گذاریم:',
+            latex: 'x=1 \\Rightarrow -2 = -A \\Rightarrow A=2, \\qquad x=2 \\Rightarrow 1 = B \\Rightarrow B=1',
+          },
+          {
+            label: 'انتگرال‌گیری از تمام جملات',
+            text: 'از چندجمله‌ای و دو کسر به دست آمده انتگرال می‌گیریم:',
+            latex: '\\int\\left(x+3 + \\frac{2}{x-1} + \\frac{1}{x-2}\\right)dx = \\frac{x^2}{2}+3x+2\\ln|x-1|+\\ln|x-2|+C',
+          },
+        ],
+        answerLatex: '\\frac{x^2}{2}+3x+2\\ln|x-1|+\\ln|x-2|+C',
+      },
+      {
+        id: 'ch4-pr3-4',
+        number: '۳-۴',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{x^3+6x-2}{x^4+6x^2}\\,dx$ را بیابید.',
+        hint: 'تجزیه به $\\frac{1}{x} - \\frac{1/3}{x^2} + \\frac{1/3}{x^2+6}$.',
+        steps: [
+          {
+            label: 'تجزیه مخرج و شکل کسرهای جزئی',
+            text: 'با فاکتورگیری $x^2$ از مخرج، فرم تجزیه کسری را می‌نویسیم:',
+            latex: '\\frac{x^3+6x-2}{x^2(x^2+6)} = \\frac{A}{x} + \\frac{B}{x^2} + \\frac{Cx+D}{x^2+6}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C, D$',
+            text: 'از $x^3+6x-2 = (A+C)x^3 + (B+D)x^2 + 6Ax + 6B$ با مقایسه ضرایب توان‌های $x$ داریم:',
+            latex: '6B=-2 \\Rightarrow B=-\\frac{1}{3}, \\quad D=-B=\\frac{1}{3}, \\quad 6A=6 \\Rightarrow A=1, \\quad C=1-A=0',
+          },
+          {
+            label: 'انتگرال‌گیری از تک‌تک کسرها',
+            text: 'ضرایب را جایگذاری کرده و از هر سه کسر انتگرال می‌گیریم:',
+            latex: '\\int\\left(\\frac{1}{x} - \\frac{1}{3x^2} + \\frac{1}{3}\\cdot\\frac{1}{x^2+(\\sqrt{6})^2}\\right)dx = \\ln|x| + \\frac{1}{3x} + \\frac{1}{3\\sqrt{6}}\\tan^{-1}\\frac{x}{\\sqrt{6}} + C',
+          },
+        ],
+        answerLatex: '\\ln|x| + \\frac{1}{3x} + \\frac{1}{3\\sqrt{6}}\\tan^{-1}\\frac{x}{\\sqrt{6}} + C',
+      },
+      {
+        id: 'ch4-pr3-5',
+        number: '۳-۵',
+        examTag: 'خواجه نصیر — دی ۹۲',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{x^4-2x^2+6}{x^2-3x+2}\\,dx$ را بیابید.',
+        hint: 'تقسیم: $(x^2+3x+5) + \\frac{9x-4}{(x-1)(x-2)}$.',
+        steps: [
+          {
+            label: 'تقسیم چندجمله‌ای و تجزیه مخرج',
+            text: 'چون درجه صورت $4$ و مخرج $2$ است، ابتدا تقسیم چندجمله‌ای انجام داده و مخرج را به $(x-1)(x-2)$ تجزیه می‌کنیم:',
+            latex: '\\frac{x^4-2x^2+6}{x^2-3x+2} = (x^2+3x+5) + \\frac{9x-4}{(x-1)(x-2)}',
+          },
+          {
+            label: 'تجزیه کسری و محاسبه ضرایب $A$ و $B$',
+            text: 'برای $\\frac{9x-4}{(x-1)(x-2)} = \\frac{A}{x-1} + \\frac{B}{x-2}$ ریشه‌های $x=1$ و $x=2$ را جایگذاری می‌کنیم:',
+            latex: 'x=1 \\Rightarrow A = \\frac{9-4}{1-2} = -5, \\qquad x=2 \\Rightarrow B = \\frac{18-4}{2-1} = 14',
+          },
+          {
+            label: 'انتگرال‌گیری جمله به جمله',
+            text: 'از چندجمله‌ای و هر دو کسر جزئی انتگرال می‌گیریم:',
+            latex: '\\int\\left(x^2+3x+5 - \\frac{5}{x-1} + \\frac{14}{x-2}\\right)dx = \\frac{x^3}{3}+\\frac{3x^2}{2}+5x-5\\ln|x-1|+14\\ln|x-2|+C',
+          },
+        ],
+        answerLatex: '\\frac{x^3}{3}+\\frac{3x^2}{2}+5x-5\\ln|x-1|+14\\ln|x-2|+C',
+      },
+      {
+        id: 'ch4-pr3-6',
+        number: '۳-۶',
+        examTag: 'خواجه نصیر — دی ۹۱',
+        difficulty: 'چالشی',
+        question: 'حاصل $\\int\\frac{dx}{\\tan x(2+\\tan x)}$ را بیابید.',
+        hint: '$u=\\tan x \\Rightarrow dx=\\frac{du}{1+u^2}$ و سپس تجزیه $\\frac{1}{u(u+2)(u^2+1)}$.',
+        steps: [
+          {
+            label: 'تغییر متغیر گویاساز',
+            text: 'تغییر متغیر $u = \\tan x$ را انتخاب می‌کنیم؛ از $du = (1+\\tan^2 x)\\,dx$ داریم $dx = \\frac{du}{1+u^2}$:',
+            latex: '\\int\\frac{dx}{\\tan x(2+\\tan x)} = \\int\\frac{du}{u(u+2)(u^2+1)}',
+          },
+          {
+            label: 'شکل تجزیه کسری و یافتن ضرایب',
+            text: 'کسر را به فرم $\\frac{A}{u} + \\frac{B}{u+2} + \\frac{Cu+D}{u^2+1}$ می‌نویسیم. با جایگذاری $u=0, -2$ و مقایسه ضرایب $u^3$ و $u^2$ در صورت:',
+            latex: 'A=\\frac{1}{2}, \\quad B=-\\frac{1}{10}, \\quad A+B+C=0 \\Rightarrow C=-\\frac{2}{5}, \\quad 2A+2C+D=0 \\Rightarrow D=-\\frac{1}{5}',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $u$',
+            text: 'کسر درجه ۲ را تفکیک کرده و از تک‌تک کسرها بر حسب $u$ انتگرال می‌گیریم:',
+            latex: '\\int\\left(\\frac{1}{2u} - \\frac{1}{10(u+2)} - \\frac{1}{5}\\cdot\\frac{2u}{u^2+1} - \\frac{1}{5}\\cdot\\frac{1}{u^2+1}\\right)du = \\frac{1}{2}\\ln|u| - \\frac{1}{10}\\ln|u+2| - \\frac{1}{5}\\ln(u^2+1) - \\frac{1}{5}\\tan^{-1}u + C',
+          },
+          {
+            label: 'بازگشت به متغیر $x$',
+            text: 'با جایگذاری $u=\\tan x$، $1+\\tan^2 x = \\sec^2 x$ و $\\tan^{-1}(\\tan x) = x$ حاصل بر حسب $x$ به دست می‌آید:',
+            latex: '\\frac{1}{2}\\ln|\\tan x| - \\frac{1}{10}\\ln|2+\\tan x| - \\frac{1}{5}\\ln(\\sec^2 x) - \\frac{1}{5}x + C',
+          },
+        ],
+        answerLatex: '\\frac{1}{2}\\ln|\\tan x| - \\frac{1}{10}\\ln|2+\\tan x| - \\frac{1}{5}\\ln(\\sec^2 x) + \\frac{1}{5}x + C',
+      },
+      {
+        id: 'ch4-pr3-7',
+        number: '۳-۷',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{dx}{\\sqrt{x^2+2x-3}}$ را بیابید.',
+        hint: 'مربع کامل زیر رادیکال: $\\sqrt{(x+1)^2 - 4}$ و تغییر متغیر $x+1=2\\sec\\theta$.',
+        steps: [
+          {
+            label: 'مربع کامل زیر رادیکال',
+            text: 'ابتدا عبارت زیر رادیکال را به شکل تفاضل دو مربع می‌نویسیم:',
+            latex: 'x^2+2x-3 = (x+1)^2 - 4 = (x+1)^2 - 2^2',
+          },
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'با انتخاب $x+1 = 2\\sec\\theta$ داریم $dx = 2\\sec\\theta\\tan\\theta\\,d\\theta$ و رادیکال به $2\\tan\\theta$ تبدیل می‌شود:',
+            latex: '\\sqrt{(x+1)^2-4} = \\sqrt{4\\sec^2\\theta-4} = 2\\tan\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از جایگذاری و ساده‌سازی، به انتگرال استاندارد $\\sec\\theta$ می‌رسیم:',
+            latex: '\\int\\frac{2\\sec\\theta\\tan\\theta}{2\\tan\\theta}\\,d\\theta = \\int\\sec\\theta\\,d\\theta = \\ln|\\sec\\theta + \\tan\\theta| + C_1',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'در مثلثی با $\\sec\\theta = \\frac{x+1}{2}$، ضلع مقابل $\\sqrt{x^2+2x-3}$ و $\\tan\\theta = \\frac{\\sqrt{x^2+2x-3}}{2}$ است؛ با جذب $-\\ln 2$ در ثابت انتگرال داریم:',
+            latex: '\\ln\\left|\\frac{x+1+\\sqrt{x^2+2x-3}}{2}\\right| + C_1 = \\ln\\left|x+1+\\sqrt{x^2+2x-3}\\right|+C',
+          },
+        ],
+        answerLatex: '\\ln\\left|x+1+\\sqrt{x^2+2x-3}\\right|+C',
+      },
+      {
+        id: 'ch4-pr3-8',
+        number: '۳-۸',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{x^3+1}{x(x-1)^3}\\,dx$ را بیابید.',
+        hint: 'تجزیه $\\frac{-1}{x} + \\frac{2}{x-1} + \\frac{2}{(x-1)^2} + \\frac{2}{(x-1)^3}$.',
+        steps: [
+          {
+            label: 'شکل تجزیه کسری',
+            text: 'مخرج شامل ریشه ساده $x=0$ و ریشه $x=1$ با تکرار $3$ است؛ فرم تجزیه کسری را می‌نویسیم:',
+            latex: '\\frac{x^3+1}{x(x-1)^3} = \\frac{A}{x} + \\frac{B}{x-1} + \\frac{C}{(x-1)^2} + \\frac{D}{(x-1)^3}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C, D$',
+            text: 'از $x^3+1 = A(x-1)^3 + Bx(x-1)^2 + Cx(x-1) + Dx$، ریشه‌های $x=0$ و $x=1$ را جایگذاری کرده و ضرایب $x^3$ و $x^2$ را مقایسه می‌کنیم:',
+            latex: 'A=-1 \\;(x=0), \\quad D=2 \\;(x=1), \\quad A+B=1 \\Rightarrow B=2, \\quad -3A-2B+C=0 \\Rightarrow C=1',
+          },
+          {
+            label: 'انتگرال‌گیری از تک‌تک کسرها',
+            text: 'با جایگذاری ضرایب به دست آمده، از هر چهار کسر به‌صورت مستقیم انتگرال می‌گیریم:',
+            latex: '\\int\\left(-\\frac{1}{x} + \\frac{2}{x-1} + \\frac{1}{(x-1)^2} + \\frac{2}{(x-1)^3}\\right)dx = -\\ln|x| + 2\\ln|x-1| - \\frac{1}{x-1} - \\frac{1}{(x-1)^2} + C',
+          },
+        ],
+        answerLatex: '-\\ln|x| + 2\\ln|x-1| - \\frac{2}{x-1} - \\frac{1}{(x-1)^2} + C',
+      },
+      {
+        id: 'ch4-pr3-9',
+        number: '۳-۹',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{x^4}{x^3-x^2-2x}\\,dx$ را بیابید.',
+        hint: 'تقسیم: $(x+1) + \\frac{3x^2+2x}{x(x-2)(x+1)} = (x+1) + \\frac{3x+2}{(x-2)(x+1)}$.',
+        steps: [
+          {
+            label: 'تقسیم چندجمله‌ای و ساده‌سازی عامل $x$',
+            text: 'ابتدا صورت را بر مخرج تقسیم می‌کنیم، سپس با فاکتورگیری $x$ از صورت و مخرج کسر باقیمانده را ساده می‌کنیم:',
+            latex: '\\frac{x^4}{x^3-x^2-2x} = (x+1) + \\frac{x(3x+2)}{x(x-2)(x+1)} = (x+1) + \\frac{3x+2}{(x-2)(x+1)}',
+          },
+          {
+            label: 'تجزیه کسری و محاسبه ضرایب $A$ و $B$',
+            text: 'برای $\\frac{3x+2}{(x-2)(x+1)} = \\frac{A}{x-2} + \\frac{B}{x+1}$ با جایگذاری $x=2$ و $x=-1$ داریم:',
+            latex: 'x=2 \\Rightarrow A = \\frac{6+2}{3} = \\frac{8}{3}, \\qquad x=-1 \\Rightarrow B = \\frac{-3+2}{-3} = \\frac{1}{3}',
+          },
+          {
+            label: 'انتگرال‌گیری جمله به جمله',
+            text: 'از بخش چندجمله‌ای و هر دو کسر جزئی انتگرال می‌گیریم:',
+            latex: '\\int\\left(x+1 + \\frac{8/3}{x-2} + \\frac{1/3}{x+1}\\right)dx = \\frac{x^2}{2}+x+\\frac{8}{3}\\ln|x-2|+\\frac{1}{3}\\ln|x+1|+C',
+          },
+        ],
+        answerLatex: '\\frac{x^2}{2}+x+\\frac{8}{3}\\ln|x-2|+\\frac{1}{3}\\ln|x+1|+C',
+      },
+      {
+        id: 'ch4-pr3-10',
+        number: '۳-۱۰',
+        examTag: 'خواجه نصیر — دی ۹۴',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{dx}{x+x^3}$ را بیابید.',
+        hint: '$\\frac{1}{x(1+x^2)} = \\frac{1}{x} - \\frac{x}{1+x^2}$.',
+        steps: [
+          {
+            label: 'تجزیه مخرج و شکل کسرهای جزئی',
+            text: 'مخرج را به $x(1+x^2)$ تجزیه کرده و شکل تجزیه کسری را می‌نویسیم:',
+            latex: '\\frac{1}{x(1+x^2)} = \\frac{A}{x} + \\frac{Bx+C}{1+x^2}',
+          },
+          {
+            label: 'محاسبه ضرایب $A, B, C$',
+            text: 'با مخرج مشترک داریم $1 = A(1+x^2) + (Bx+C)x = (A+B)x^2 + Cx + A$. از مقایسه ضرایب:',
+            latex: 'A=1, \\qquad A+B=0 \\Rightarrow B=-1, \\qquad C=0 \\implies \\frac{1}{x} - \\frac{x}{1+x^2}',
+          },
+          {
+            label: 'انتگرال‌گیری و ترکیب لگاریتم‌ها',
+            text: 'از هر دو کسر انتگرال می‌گیریم و با خواص لگاریتم جواب را یکپارچه می‌کنیم:',
+            latex: '\\int\\left(\\frac{1}{x} - \\frac{1}{2}\\cdot\\frac{2x}{1+x^2}\\right)dx = \\ln|x| - \\frac{1}{2}\\ln(1+x^2) + C = \\ln\\left|\\frac{x}{\\sqrt{1+x^2}}\\right|+C',
+          },
+        ],
+        answerLatex: '\\ln\\left|\\frac{x}{\\sqrt{1+x^2}}\\right|+C',
+      },
     ],
   },
   {
@@ -192,7 +735,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۶الف-۱',
         question: 'حاصل $\\int\\frac{dx}{x^2\\sqrt{4-x^2}}$ را بیابید.',
         hint: '$x=2\\sin\\theta \\Rightarrow \\frac{1}{4}\\int\\csc^2\\theta\\,d\\theta = -\\frac{1}{4}\\cot\\theta + C$.',
-        steps: [{ label: 'تغییر متغیر و بازگشت با مثلث', text: 'در مثلث با $\\sin\\theta=\\frac{x}{2}$ داریم $\\cot\\theta = \\frac{\\sqrt{4-x^2}}{x}$:' }],
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'چون زیر رادیکال به فرم $a^2-x^2$ با $a=2$ است، $x=2\\sin\\theta$ انتخاب می‌کنیم و دیفرانسیل و رادیکال را می‌یابیم:',
+            latex: 'x = 2\\sin\\theta, \\qquad dx = 2\\cos\\theta\\,d\\theta, \\qquad \\sqrt{4-x^2} = \\sqrt{4-4\\sin^2\\theta} = 2\\cos\\theta',
+          },
+          {
+            label: 'جایگذاری و انتگرال‌گیری بر حسب $\\theta$',
+            text: 'عبارات را در انتگرال قرار داده، ساده می‌کنیم و بر حسب $\\theta$ انتگرال می‌گیریم:',
+            latex: '\\int\\frac{2\\cos\\theta\\,d\\theta}{(4\\sin^2\\theta)(2\\cos\\theta)} = \\frac{1}{4}\\int\\csc^2\\theta\\,d\\theta = -\\frac{1}{4}\\cot\\theta + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sin\\theta = \\frac{x}{2}$ مثلثی با ضلع مقابل $x$، وتر $2$ و ضلع مجاور $\\sqrt{4-x^2}$ می‌کشیم؛ پس $\\cot\\theta = \\frac{\\sqrt{4-x^2}}{x}$:',
+            latex: '-\\frac{1}{4}\\cdot\\frac{\\sqrt{4-x^2}}{x} + C = -\\frac{\\sqrt{4-x^2}}{4x} + C',
+          },
+        ],
         answerLatex: '-\\frac{\\sqrt{4-x^2}}{4x} + C',
       },
       {
@@ -200,7 +759,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۶الف-۲',
         question: 'حاصل $\\int\\frac{x^2}{\\sqrt{9-x^2}}\\,dx$ را بیابید.',
         hint: '$x=3\\sin\\theta \\Rightarrow 9\\int\\sin^2\\theta\\,d\\theta = \\frac{9}{2}(\\theta - \\sin\\theta\\cos\\theta)+C$.',
-        steps: [{ label: 'انتگرال‌گیری و بازگشت به x', text: '$\\cos\\theta = \\frac{\\sqrt{9-x^2}}{3}$:' }],
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای رادیکال $\\sqrt{3^2-x^2}$ تغییر متغیر $x=3\\sin\\theta$ را قرار می‌دهیم:',
+            latex: 'x = 3\\sin\\theta, \\qquad dx = 3\\cos\\theta\\,d\\theta, \\qquad \\sqrt{9-x^2} = 3\\cos\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'با جایگذاری و استفاده از اتحاد کاهش توان $\\sin^2\\theta = \\frac{1-\\cos 2\\theta}{2}$ انتگرال را حل می‌کنیم:',
+            latex: '\\int\\frac{9\\sin^2\\theta\\cdot 3\\cos\\theta}{3\\cos\\theta}\\,d\\theta = 9\\int\\frac{1-\\cos 2\\theta}{2}\\,d\\theta = \\frac{9}{2}(\\theta - \\sin\\theta\\cos\\theta) + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sin\\theta = \\frac{x}{3}$ داریم $\\theta = \\sin^{-1}\\left(\\frac{x}{3}\\right)$ و ضلع مجاور $\\sqrt{9-x^2}$ است، پس $\\cos\\theta = \\frac{\\sqrt{9-x^2}}{3}$:',
+            latex: '\\frac{9}{2}\\sin^{-1}\\left(\\frac{x}{3}\\right) - \\frac{9}{2}\\cdot\\frac{x}{3}\\cdot\\frac{\\sqrt{9-x^2}}{3} + C = \\frac{9}{2}\\sin^{-1}\\left(\\frac{x}{3}\\right) - \\frac{1}{2}x\\sqrt{9-x^2} + C',
+          },
+        ],
         answerLatex: '\\frac{9}{2}\\sin^{-1}\\left(\\frac{x}{3}\\right) - \\frac{1}{2}x\\sqrt{9-x^2} + C',
       },
       {
@@ -208,7 +783,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۶الف-۳',
         question: 'حاصل $\\int\\frac{\\sqrt{1+x^2}}{x}\\,dx$ را بیابید.',
         hint: '$x=\\tan\\theta \\Rightarrow \\int(\\csc\\theta + \\sec\\theta\\tan\\theta)d\\theta$.',
-        steps: [{ label: 'بازگشت با مثلث', text: '$\\ln|\\csc\\theta-\\cot\\theta| + \\sec\\theta + C$:' }],
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'به دلیل وجود $\\sqrt{1+x^2}$ تغییر متغیر $x=\\tan\\theta$ را انتخاب می‌کنیم:',
+            latex: 'x = \\tan\\theta, \\qquad dx = \\sec^2\\theta\\,d\\theta, \\qquad \\sqrt{1+x^2} = \\sec\\theta',
+          },
+          {
+            label: 'ساده‌سازی و انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از جایگذاری، $\\sec^2\\theta$ را به $1+\\tan^2\\theta$ تبدیل کرده و انتگرال می‌گیریم:',
+            latex: '\\int\\frac{\\sec^3\\theta}{\\tan\\theta}\\,d\\theta = \\int\\frac{1+\\tan^2\\theta}{\\tan\\theta}\\sec\\theta\\,d\\theta = \\int(\\csc\\theta + \\sec\\theta\\tan\\theta)\\,d\\theta = \\ln|\\csc\\theta - \\cot\\theta| + \\sec\\theta + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'در مثلثی با $\\tan\\theta = \\frac{x}{1}$، وتر $\\sqrt{1+x^2}$ است؛ پس $\\sec\\theta=\\sqrt{1+x^2}$، $\\csc\\theta=\\frac{\\sqrt{1+x^2}}{x}$ و $\\cot\\theta=\\frac{1}{x}$:',
+            latex: '\\ln\\left|\\frac{\\sqrt{1+x^2}-1}{x}\\right| + \\sqrt{1+x^2} + C',
+          },
+        ],
         answerLatex: '\\ln\\left|\\frac{\\sqrt{1+x^2}-1}{x}\\right| + \\sqrt{1+x^2} + C',
       },
       {
@@ -216,7 +807,28 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۶الف-۴',
         question: 'حاصل $\\int\\frac{dx}{\\sqrt{x^2+2x+5}}$ را بیابید.',
         hint: 'مربع کامل $(x+1)^2+4$ و $x+1=2\\tan\\theta \\Rightarrow \\int\\sec\\theta\\,d\\theta$.',
-        steps: [{ label: 'تغییر متغیر و بازگشت', text: '$\\ln|\\sec\\theta+\\tan\\theta|+C$:' }],
+        steps: [
+          {
+            label: 'مربع کامل زیر رادیکال',
+            text: 'ابتدا عبارت درجه دوم زیر رادیکال را مربع کامل می‌کنیم تا جمله $2x$ حذف شود:',
+            latex: 'x^2+2x+5 = (x+1)^2 + 4 = (x+1)^2 + 2^2',
+          },
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای فرم $\\sqrt{u^2+2^2}$ تغییر متغیر $x+1=2\\tan\\theta$ را انتخاب می‌کنیم:',
+            latex: 'x+1 = 2\\tan\\theta, \\qquad dx = 2\\sec^2\\theta\\,d\\theta, \\qquad \\sqrt{(x+1)^2+4} = 2\\sec\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'عبارات را جایگذاری کرده و انتگرال $\\sec\\theta$ را می‌نویسیم:',
+            latex: '\\int\\frac{2\\sec^2\\theta\\,d\\theta}{2\\sec\\theta} = \\int\\sec\\theta\\,d\\theta = \\ln|\\sec\\theta + \\tan\\theta| + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\tan\\theta = \\frac{x+1}{2}$، وتر برابر $\\sqrt{x^2+2x+5}$ و $\\sec\\theta = \\frac{\\sqrt{x^2+2x+5}}{2}$ است:',
+            latex: '\\ln\\left|\\frac{\\sqrt{x^2+2x+5}+x+1}{2}\\right| + C',
+          },
+        ],
         answerLatex: '\\ln\\left|\\frac{\\sqrt{x^2+2x+5}+x+1}{2}\\right| + C',
       },
       {
@@ -224,7 +836,23 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۶الف-۵',
         question: 'حاصل $\\int\\frac{dx}{x^4\\sqrt{x^2-2}}$ را بیابید.',
         hint: '$x=\\sqrt{2}\\sec\\theta \\Rightarrow \\frac{1}{4}\\int\\cos^3\\theta\\,d\\theta = \\frac{1}{4}(\\sin\\theta - \\frac{1}{3}\\sin^3\\theta)+C$.',
-        steps: [{ label: 'بازگشت به x', text: '$\\sin\\theta = \\frac{\\sqrt{x^2-2}}{x}$:' }],
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای $\\sqrt{x^2-(\\sqrt{2})^2}$ تغییر متغیر $x=\\sqrt{2}\\sec\\theta$ را قرار می‌دهیم:',
+            latex: 'x = \\sqrt{2}\\sec\\theta, \\qquad dx = \\sqrt{2}\\sec\\theta\\tan\\theta\\,d\\theta, \\qquad \\sqrt{x^2-2} = \\sqrt{2}\\tan\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از ساده‌سازی به انتگرال $\\cos^3\\theta$ می‌رسیم و با جدا کردن $\\cos\\theta\\,d\\theta$ آن را حل می‌کنیم:',
+            latex: '\\int\\frac{\\sqrt{2}\\sec\\theta\\tan\\theta\\,d\\theta}{4\\sec^4\\theta\\cdot\\sqrt{2}\\tan\\theta} = \\frac{1}{4}\\int(1-\\sin^2\\theta)\\cos\\theta\\,d\\theta = \\frac{1}{4}\\left(\\sin\\theta - \\frac{1}{3}\\sin^3\\theta\\right) + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sec\\theta = \\frac{x}{\\sqrt{2}}$، وتر $x$، ضلع مجاور $\\sqrt{2}$ و ضلع مقابل $\\sqrt{x^2-2}$ است؛ پس $\\sin\\theta = \\frac{\\sqrt{x^2-2}}{x}$:',
+            latex: '\\frac{1}{4}\\left[\\frac{\\sqrt{x^2-2}}{x} - \\frac{(x^2-2)^{3/2}}{3x^3}\\right] + C',
+          },
+        ],
         answerLatex: '\\frac{1}{4}\\left[\\frac{\\sqrt{x^2-2}}{x} - \\frac{(x^2-2)^{3/2}}{3x^3}\\right] + C',
       },
       {
@@ -232,21 +860,287 @@ export const ch04Part2Steps: LessonStep[] = [
         number: '۶الف-۶',
         question: 'حاصل $\\int\\frac{\\sqrt{x^2-4}}{x}\\,dx$ را بیابید.',
         hint: '$x=2\\sec\\theta \\Rightarrow 2\\int\\tan^2\\theta\\,d\\theta = 2(\\tan\\theta - \\theta) + C$.',
-        steps: [{ label: 'بازگشت به x', text: '$\\tan\\theta = \\frac{\\sqrt{x^2-4}}{2}$:' }],
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای $\\sqrt{x^2-2^2}$ تغییر متغیر $x=2\\sec\\theta$ را انتخاب می‌کنیم:',
+            latex: 'x = 2\\sec\\theta, \\qquad dx = 2\\sec\\theta\\tan\\theta\\,d\\theta, \\qquad \\sqrt{x^2-4} = 2\\tan\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از جایگذاری، از اتحاد $\\tan^2\\theta = \\sec^2\\theta - 1$ استفاده می‌کنیم:',
+            latex: '\\int\\frac{2\\tan\\theta\\cdot 2\\sec\\theta\\tan\\theta}{2\\sec\\theta}\\,d\\theta = 2\\int(\\sec^2\\theta - 1)\\,d\\theta = 2(\\tan\\theta - \\theta) + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sec\\theta = \\frac{x}{2}$ داریم $\\theta = \\sec^{-1}\\left(\\frac{x}{2}\\right)$ و در مثلث قائم‌الزاویه $\\tan\\theta = \\frac{\\sqrt{x^2-4}}{2}$ است:',
+            latex: '2\\left(\\frac{\\sqrt{x^2-4}}{2} - \\sec^{-1}\\left(\\frac{x}{2}\\right)\\right) + C = \\sqrt{x^2-4} - 2\\sec^{-1}\\left(\\frac{x}{2}\\right) + C',
+          },
+        ],
         answerLatex: '\\sqrt{x^2-4} - 2\\sec^{-1}\\left(\\frac{x}{2}\\right) + C',
       },
     ],
     exercises: [
-      { id: 'ch4-pr4-1', number: '۴-۱', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{\\sqrt{x^2-1}}{x^4}\\,dx$ را بیابید.', hint: '$x=\\sec\\theta \\Rightarrow \\int\\sin^2\\theta\\cos\\theta\\,d\\theta = \\frac{1}{3}\\sin^3\\theta+C$.', steps: [{ label: 'تغییر متغیر sec', text: '$\\sin\\theta = \\frac{\\sqrt{x^2-1}}{x}$:' }], answerLatex: '\\frac{(x^2-1)^{3/2}}{3x^3} + C' },
-      { id: 'ch4-pr4-2', number: '۴-۲', difficulty: 'پایه', question: 'حاصل $\\int\\frac{dx}{(a^2+x^2)^{3/2}}$ را بیابید.', hint: '$x=a\\tan\\theta \\Rightarrow \\frac{1}{a^2}\\int\\cos\\theta\\,d\\theta$.', steps: [{ label: 'تغییر متغیر tan', text: '$\\frac{1}{a^2}\\sin\\theta + C$:' }], answerLatex: '\\frac{x}{a^2\\sqrt{a^2+x^2}} + C' },
-      { id: 'ch4-pr4-3', number: '۴-۳', difficulty: 'پایه', question: 'حاصل $\\int\\frac{dt}{t^2\\sqrt{t^2-16}}$ را بیابید.', hint: '$t=4\\sec\\theta \\Rightarrow \\frac{1}{16}\\int\\cos\\theta\\,d\\theta$.', steps: [{ label: 'تغییر متغیر sec', text: '$\\frac{1}{16}\\sin\\theta + C$:' }], answerLatex: '\\frac{\\sqrt{t^2-16}}{16t} + C' },
-      { id: 'ch4-pr4-4', number: '۴-۴', difficulty: 'پایه', question: 'حاصل $\\int\\frac{dx}{(x^2-1)^{3/2}}$ را بیابید.', hint: '$x=\\sec\\theta \\Rightarrow \\int\\cot\\theta\\csc\\theta\\,d\\theta = -\\csc\\theta + C$.', steps: [{ label: 'تغییر متغیر sec', text: '$-\\csc\\theta = -\\frac{x}{\\sqrt{x^2-1}}$:' }], answerLatex: '-\\frac{x}{\\sqrt{x^2-1}} + C' },
-      { id: 'ch4-pr4-5', number: '۴-۵', difficulty: 'امتحانی', question: 'حاصل $\\int\\sqrt{4-9x^2}\\,dx$ را بیابید.', hint: '$3x=2\\sin\\theta \\Rightarrow \\frac{4}{3}\\int\\cos^2\\theta\\,d\\theta$.', steps: [{ label: 'تغییر متغیر sin', text: '$\\frac{2}{3}(\\theta + \\sin\\theta\\cos\\theta) + C$:' }], answerLatex: '\\frac{2}{3}\\sin^{-1}\\left(\\frac{3x}{2}\\right) + \\frac{1}{2}x\\sqrt{4-9x^2} + C' },
-      { id: 'ch4-pr4-6', number: '۴-۶', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{\\sqrt{x^2-9}}{x^3}\\,dx$ را بیابید.', hint: '$x=3\\sec\\theta \\Rightarrow \\frac{1}{3}\\int\\sin^2\\theta\\,d\\theta$.', steps: [{ label: 'تغییر متغیر sec', text: '$\\frac{1}{6}(\\theta - \\sin\\theta\\cos\\theta) + C$:' }], answerLatex: '\\frac{1}{6}\\sec^{-1}\\left(\\frac{x}{3}\\right) - \\frac{\\sqrt{x^2-9}}{2x^2} + C' },
-      { id: 'ch4-pr4-7', number: '۴-۷', difficulty: 'امتحانی', question: 'حاصل $\\int\\frac{dx}{(x^2+1)^2}$ را بیابید.', hint: '$x=\\tan\\theta \\Rightarrow \\int\\cos^2\\theta\\,d\\theta = \\frac{1}{2}(\\theta + \\sin\\theta\\cos\\theta)+C$.', steps: [{ label: 'تغییر متغیر tan', text: 'بازگشت به $x$:' }], answerLatex: '\\frac{1}{2}\\tan^{-1}x + \\frac{x}{2(x^2+1)} + C' },
-      { id: 'ch4-pr4-8', number: '۴-۸', difficulty: 'پایه', question: 'حاصل $\\int\\frac{dx}{\\sqrt{9x^2-1}}$ را بیابید.', hint: '$3x=\\sec\\theta \\Rightarrow \\frac{1}{3}\\int\\sec\\theta\\,d\\theta$.', steps: [{ label: 'تغییر متغیر sec', text: '$\\frac{1}{3}\\ln|\\sec\\theta+\\tan\\theta|+C$:' }], answerLatex: '\\frac{1}{3}\\ln\\left|3x+\\sqrt{9x^2-1}\\right| + C' },
-      { id: 'ch4-pr4-9', number: '۴-۹', difficulty: 'امتحانی', question: 'حاصل $\\int\\sqrt{x-x^2}\\,dx$ را بیابید.', hint: 'مربع کامل: $\\sqrt{\\frac{1}{4} - (x-\\frac{1}{2})^2}$ و $x-\\frac{1}{2}=\\frac{1}{2}\\sin\\theta$.', steps: [{ label: 'مربع کامل و sin', text: '$\\frac{1}{4}\\int\\cos^2\\theta\\,d\\theta = \\frac{1}{8}(\\theta+\\sin\\theta\\cos\\theta)+C$:' }], answerLatex: '\\frac{1}{8}\\sin^{-1}(2x-1) + \\frac{2x-1}{4}\\sqrt{x-x^2} + C' },
-      { id: 'ch4-pr4-10', number: '۴-۱۰', difficulty: 'چالشی', question: 'حاصل $\\int\\frac{2-x}{(x^2-2x-3)^{3/2}}\\,dx$ را بیابید.', hint: 'صورت را به شکل $-\\frac{1}{2}(2x-2) + 1$ بشکنید: بخش اول تغییر متغیر و بخش دوم $(x-1)^2-4$ مثلثاتی.', steps: [{ label: 'تفکیک به دو انتگرال', text: 'انتگرال اول $\\frac{1}{\\sqrt{x^2-2x-3}}$ و دومی با $x-1=2\\sec\\theta$ برابر $-\\frac{x-1}{4\\sqrt{x^2-2x-3}}$:' }], answerLatex: '\\frac{5-x}{4\\sqrt{x^2-2x-3}} + C' },
+      {
+        id: 'ch4-pr4-1',
+        number: '۴-۱',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{\\sqrt{x^2-1}}{x^4}\\,dx$ را بیابید.',
+        hint: '$x=\\sec\\theta \\Rightarrow \\int\\sin^2\\theta\\cos\\theta\\,d\\theta = \\frac{1}{3}\\sin^3\\theta+C$.',
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای $\\sqrt{x^2-1}$ تغییر متغیر $x=\\sec\\theta$ را قرار می‌دهیم:',
+            latex: 'x = \\sec\\theta, \\qquad dx = \\sec\\theta\\tan\\theta\\,d\\theta, \\qquad \\sqrt{x^2-1} = \\tan\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از جایگذاری، کسر را بر حسب $\\sin\\theta$ و $\\cos\\theta$ ساده کرده و با $u=\\sin\\theta$ انتگرال می‌گیریم:',
+            latex: '\\int\\frac{\\tan\\theta\\cdot\\sec\\theta\\tan\\theta}{\\sec^4\\theta}\\,d\\theta = \\int\\frac{\\tan^2\\theta}{\\sec^3\\theta}\\,d\\theta = \\int\\sin^2\\theta\\cos\\theta\\,d\\theta = \\frac{1}{3}\\sin^3\\theta + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sec\\theta = \\frac{x}{1}$، وتر $x$، مجاور $1$ و مقابل $\\sqrt{x^2-1}$ است؛ پس $\\sin\\theta = \\frac{\\sqrt{x^2-1}}{x}$:',
+            latex: '\\frac{1}{3}\\left(\\frac{\\sqrt{x^2-1}}{x}\\right)^3 + C = \\frac{(x^2-1)^{3/2}}{3x^3} + C',
+          },
+        ],
+        answerLatex: '\\frac{(x^2-1)^{3/2}}{3x^3} + C',
+      },
+      {
+        id: 'ch4-pr4-2',
+        number: '۴-۲',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int\\frac{dx}{(a^2+x^2)^{3/2}}$ را بیابید.',
+        hint: '$x=a\\tan\\theta \\Rightarrow \\frac{1}{a^2}\\int\\cos\\theta\\,d\\theta$.',
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای فرم $a^2+x^2$ تغییر متغیر $x=a\\tan\\theta$ را انتخاب می‌کنیم:',
+            latex: 'x = a\\tan\\theta, \\qquad dx = a\\sec^2\\theta\\,d\\theta, \\qquad (a^2+x^2)^{3/2} = a^3\\sec^3\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'با جایگذاری در انتگرال و ساده کردن $\\sec\\theta$ داریم:',
+            latex: '\\int\\frac{a\\sec^2\\theta\\,d\\theta}{a^3\\sec^3\\theta} = \\frac{1}{a^2}\\int\\cos\\theta\\,d\\theta = \\frac{1}{a^2}\\sin\\theta + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\tan\\theta = \\frac{x}{a}$، ضلع مقابل $x$، مجاور $a$ و وتر $\\sqrt{a^2+x^2}$ است؛ پس $\\sin\\theta = \\frac{x}{\\sqrt{a^2+x^2}}$:',
+            latex: '\\frac{1}{a^2}\\cdot\\frac{x}{\\sqrt{a^2+x^2}} + C = \\frac{x}{a^2\\sqrt{a^2+x^2}} + C',
+          },
+        ],
+        answerLatex: '\\frac{x}{a^2\\sqrt{a^2+x^2}} + C',
+      },
+      {
+        id: 'ch4-pr4-3',
+        number: '۴-۳',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int\\frac{dt}{t^2\\sqrt{t^2-16}}$ را بیابید.',
+        hint: '$t=4\\sec\\theta \\Rightarrow \\frac{1}{16}\\int\\cos\\theta\\,d\\theta$.',
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای $\\sqrt{t^2-4^2}$ تغییر متغیر $t=4\\sec\\theta$ را قرار می‌دهیم:',
+            latex: 't = 4\\sec\\theta, \\qquad dt = 4\\sec\\theta\\tan\\theta\\,d\\theta, \\qquad \\sqrt{t^2-16} = 4\\tan\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از جایگذاری و ساده‌سازی، انتگرال ساده $\\cos\\theta$ به دست می‌آید:',
+            latex: '\\int\\frac{4\\sec\\theta\\tan\\theta\\,d\\theta}{16\\sec^2\\theta\\cdot 4\\tan\\theta} = \\frac{1}{16}\\int\\cos\\theta\\,d\\theta = \\frac{1}{16}\\sin\\theta + C',
+          },
+          {
+            label: 'بازگشت به $t$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sec\\theta = \\frac{t}{4}$، وتر $t$، مجاور $4$ و ضلع مقابل $\\sqrt{t^2-16}$ است؛ پس $\\sin\\theta = \\frac{\\sqrt{t^2-16}}{t}$:',
+            latex: '\\frac{\\sqrt{t^2-16}}{16t} + C',
+          },
+        ],
+        answerLatex: '\\frac{\\sqrt{t^2-16}}{16t} + C',
+      },
+      {
+        id: 'ch4-pr4-4',
+        number: '۴-۴',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int\\frac{dx}{(x^2-1)^{3/2}}$ را بیابید.',
+        hint: '$x=\\sec\\theta \\Rightarrow \\int\\cot\\theta\\csc\\theta\\,d\\theta = -\\csc\\theta + C$.',
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای $(x^2-1)^{3/2}$ تغییر متغیر $x=\\sec\\theta$ را انتخاب می‌کنیم:',
+            latex: 'x = \\sec\\theta, \\qquad dx = \\sec\\theta\\tan\\theta\\,d\\theta, \\qquad (x^2-1)^{3/2} = \\tan^3\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'عبارات را جایگذاری کرده و به فرم استاندارد $\\csc\\theta\\cot\\theta$ ساده می‌کنیم:',
+            latex: '\\int\\frac{\\sec\\theta\\tan\\theta\\,d\\theta}{\\tan^3\\theta} = \\int\\frac{\\sec\\theta}{\\tan^2\\theta}\\,d\\theta = \\int\\csc\\theta\\cot\\theta\\,d\\theta = -\\csc\\theta + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sec\\theta = \\frac{x}{1}$، ضلع مقابل $\\sqrt{x^2-1}$ و $\\sin\\theta = \\frac{\\sqrt{x^2-1}}{x}$ است؛ پس $\\csc\\theta = \\frac{x}{\\sqrt{x^2-1}}$:',
+            latex: '-\\frac{x}{\\sqrt{x^2-1}} + C',
+          },
+        ],
+        answerLatex: '-\\frac{x}{\\sqrt{x^2-1}} + C',
+      },
+      {
+        id: 'ch4-pr4-5',
+        number: '۴-۵',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\sqrt{4-9x^2}\\,dx$ را بیابید.',
+        hint: '$3x=2\\sin\\theta \\Rightarrow \\frac{4}{3}\\int\\cos^2\\theta\\,d\\theta$.',
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'زیر رادیکال به شکل $2^2-(3x)^2$ است؛ بنابراین $3x=2\\sin\\theta$ انتخاب می‌کنیم:',
+            latex: 'x = \\frac{2}{3}\\sin\\theta, \\qquad dx = \\frac{2}{3}\\cos\\theta\\,d\\theta, \\qquad \\sqrt{4-9x^2} = 2\\cos\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'با استفاده از اتحاد $\\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}$ انتگرال را محاسبه می‌کنیم:',
+            latex: '\\int 2\\cos\\theta\\cdot\\frac{2}{3}\\cos\\theta\\,d\\theta = \\frac{4}{3}\\int\\cos^2\\theta\\,d\\theta = \\frac{2}{3}(\\theta + \\sin\\theta\\cos\\theta) + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sin\\theta = \\frac{3x}{2}$ داریم $\\theta = \\sin^{-1}\\left(\\frac{3x}{2}\\right)$ و $\\cos\\theta = \\frac{\\sqrt{4-9x^2}}{2}$:',
+            latex: '\\frac{2}{3}\\sin^{-1}\\left(\\frac{3x}{2}\\right) + \\frac{2}{3}\\cdot\\frac{3x}{2}\\cdot\\frac{\\sqrt{4-9x^2}}{2} + C = \\frac{2}{3}\\sin^{-1}\\left(\\frac{3x}{2}\\right) + \\frac{1}{2}x\\sqrt{4-9x^2} + C',
+          },
+        ],
+        answerLatex: '\\frac{2}{3}\\sin^{-1}\\left(\\frac{3x}{2}\\right) + \\frac{1}{2}x\\sqrt{4-9x^2} + C',
+      },
+      {
+        id: 'ch4-pr4-6',
+        number: '۴-۶',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{\\sqrt{x^2-9}}{x^3}\\,dx$ را بیابید.',
+        hint: '$x=3\\sec\\theta \\Rightarrow \\frac{1}{3}\\int\\sin^2\\theta\\,d\\theta$.',
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'برای $\\sqrt{x^2-3^2}$ تغییر متغیر $x=3\\sec\\theta$ را قرار می‌دهیم:',
+            latex: 'x = 3\\sec\\theta, \\qquad dx = 3\\sec\\theta\\tan\\theta\\,d\\theta, \\qquad \\sqrt{x^2-9} = 3\\tan\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از جایگذاری و ساده‌سازی، با اتحاد کاهش توان $\\sin^2\\theta$ انتگرال می‌گیریم:',
+            latex: '\\int\\frac{3\\tan\\theta\\cdot 3\\sec\\theta\\tan\\theta}{27\\sec^3\\theta}\\,d\\theta = \\frac{1}{3}\\int\\sin^2\\theta\\,d\\theta = \\frac{1}{6}(\\theta - \\sin\\theta\\cos\\theta) + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sec\\theta = \\frac{x}{3}$ داریم $\\theta = \\sec^{-1}\\left(\\frac{x}{3}\\right)$، $\\cos\\theta = \\frac{3}{x}$ و $\\sin\\theta = \\frac{\\sqrt{x^2-9}}{x}$:',
+            latex: '\\frac{1}{6}\\sec^{-1}\\left(\\frac{x}{3}\\right) - \\frac{1}{6}\\cdot\\frac{\\sqrt{x^2-9}}{x}\\cdot\\frac{3}{x} + C = \\frac{1}{6}\\sec^{-1}\\left(\\frac{x}{3}\\right) - \\frac{\\sqrt{x^2-9}}{2x^2} + C',
+          },
+        ],
+        answerLatex: '\\frac{1}{6}\\sec^{-1}\\left(\\frac{x}{3}\\right) - \\frac{\\sqrt{x^2-9}}{2x^2} + C',
+      },
+      {
+        id: 'ch4-pr4-7',
+        number: '۴-۷',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\frac{dx}{(x^2+1)^2}$ را بیابید.',
+        hint: '$x=\\tan\\theta \\Rightarrow \\int\\cos^2\\theta\\,d\\theta = \\frac{1}{2}(\\theta + \\sin\\theta\\cos\\theta)+C$.',
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و ساده‌سازی مخرج',
+            text: 'به دلیل وجود $x^2+1$ در مخرج، تغییر متغیر $x=\\tan\\theta$ را انتخاب می‌کنیم:',
+            latex: 'x = \\tan\\theta, \\qquad dx = \\sec^2\\theta\\,d\\theta, \\qquad (x^2+1)^2 = \\sec^4\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'با ساده‌سازی و استفاده از اتحاد $\\cos^2\\theta = \\frac{1+\\cos 2\\theta}{2}$ داریم:',
+            latex: '\\int\\frac{\\sec^2\\theta\\,d\\theta}{\\sec^4\\theta} = \\int\\cos^2\\theta\\,d\\theta = \\frac{1}{2}(\\theta + \\sin\\theta\\cos\\theta) + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\tan\\theta = \\frac{x}{1}$، وتر $\\sqrt{x^2+1}$ است؛ پس $\\theta=\\tan^{-1}x$، $\\sin\\theta=\\frac{x}{\\sqrt{x^2+1}}$ و $\\cos\\theta=\\frac{1}{\\sqrt{x^2+1}}$:',
+            latex: '\\frac{1}{2}\\tan^{-1}x + \\frac{1}{2}\\cdot\\frac{x}{\\sqrt{x^2+1}}\\cdot\\frac{1}{\\sqrt{x^2+1}} + C = \\frac{1}{2}\\tan^{-1}x + \\frac{x}{2(x^2+1)} + C',
+          },
+        ],
+        answerLatex: '\\frac{1}{2}\\tan^{-1}x + \\frac{x}{2(x^2+1)} + C',
+      },
+      {
+        id: 'ch4-pr4-8',
+        number: '۴-۸',
+        difficulty: 'پایه',
+        question: 'حاصل $\\int\\frac{dx}{\\sqrt{9x^2-1}}$ را بیابید.',
+        hint: '$3x=\\sec\\theta \\Rightarrow \\frac{1}{3}\\int\\sec\\theta\\,d\\theta$.',
+        steps: [
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'زیر رادیکال به شکل $(3x)^2-1^2$ است؛ پس $3x=\\sec\\theta$ را قرار می‌دهیم:',
+            latex: 'x = \\frac{1}{3}\\sec\\theta, \\qquad dx = \\frac{1}{3}\\sec\\theta\\tan\\theta\\,d\\theta, \\qquad \\sqrt{9x^2-1} = \\tan\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از جایگذاری و ساده‌سازی $\\tan\\theta$، انتگرال استاندارد $\\sec\\theta$ به دست می‌آید:',
+            latex: '\\int\\frac{\\frac{1}{3}\\sec\\theta\\tan\\theta\\,d\\theta}{\\tan\\theta} = \\frac{1}{3}\\int\\sec\\theta\\,d\\theta = \\frac{1}{3}\\ln|\\sec\\theta + \\tan\\theta| + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'در مثلثی با $\\sec\\theta = \\frac{3x}{1}$، ضلع مقابل برابر $\\sqrt{9x^2-1}$ است؛ پس $\\tan\\theta = \\sqrt{9x^2-1}$:',
+            latex: '\\frac{1}{3}\\ln\\left|3x+\\sqrt{9x^2-1}\\right| + C',
+          },
+        ],
+        answerLatex: '\\frac{1}{3}\\ln\\left|3x+\\sqrt{9x^2-1}\\right| + C',
+      },
+      {
+        id: 'ch4-pr4-9',
+        number: '۴-۹',
+        difficulty: 'امتحانی',
+        question: 'حاصل $\\int\\sqrt{x-x^2}\\,dx$ را بیابید.',
+        hint: 'مربع کامل: $\\sqrt{\\frac{1}{4} - (x-\\frac{1}{2})^2}$ و $x-\\frac{1}{2}=\\frac{1}{2}\\sin\\theta$.',
+        steps: [
+          {
+            label: 'مربع کامل زیر رادیکال',
+            text: 'ابتدا عبارت زیر رادیکال را مربع کامل می‌کنیم تا به فرم $a^2-u^2$ درآید:',
+            latex: 'x - x^2 = -(x^2 - x) = \\frac{1}{4} - \\left(x - \\frac{1}{2}\\right)^2',
+          },
+          {
+            label: 'تغییر متغیر مثلثاتی و حذف رادیکال',
+            text: 'با $a=\\frac{1}{2}$، تغییر متغیر $x-\\frac{1}{2} = \\frac{1}{2}\\sin\\theta$ را انتخاب می‌کنیم:',
+            latex: 'x - \\frac{1}{2} = \\frac{1}{2}\\sin\\theta, \\qquad dx = \\frac{1}{2}\\cos\\theta\\,d\\theta, \\qquad \\sqrt{x-x^2} = \\frac{1}{2}\\cos\\theta',
+          },
+          {
+            label: 'انتگرال‌گیری بر حسب $\\theta$',
+            text: 'پس از جایگذاری، از اتحاد کاهش توان $\\cos^2\\theta$ استفاده می‌کنیم:',
+            latex: '\\int\\frac{1}{2}\\cos\\theta\\cdot\\frac{1}{2}\\cos\\theta\\,d\\theta = \\frac{1}{4}\\int\\cos^2\\theta\\,d\\theta = \\frac{1}{8}(\\theta + \\sin\\theta\\cos\\theta) + C',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث قائم‌الزاویه',
+            text: 'از $\\sin\\theta = 2x-1$ داریم $\\theta = \\sin^{-1}(2x-1)$ و $\\cos\\theta = 2\\sqrt{x-x^2}$:',
+            latex: '\\frac{1}{8}\\sin^{-1}(2x-1) + \\frac{1}{8}(2x-1)(2\\sqrt{x-x^2}) + C = \\frac{1}{8}\\sin^{-1}(2x-1) + \\frac{2x-1}{4}\\sqrt{x-x^2} + C',
+          },
+        ],
+        answerLatex: '\\frac{1}{8}\\sin^{-1}(2x-1) + \\frac{2x-1}{4}\\sqrt{x-x^2} + C',
+      },
+      {
+        id: 'ch4-pr4-10',
+        number: '۴-۱۰',
+        difficulty: 'چالشی',
+        question: 'حاصل $\\int\\frac{2-x}{(x^2-2x-3)^{3/2}}\\,dx$ را بیابید.',
+        hint: 'صورت را به شکل $-\\frac{1}{2}(2x-2) + 1$ بشکنید: بخش اول تغییر متغیر و بخش دوم $(x-1)^2-4$ مثلثاتی.',
+        steps: [
+          {
+            label: 'تفکیک صورت به مشتق زیر رادیکال و عدد ثابت',
+            text: 'مشتق $x^2-2x-3$ برابر $2x-2$ است؛ صورت را به شکل $2-x = -\\frac{1}{2}(2x-2) + 1$ می‌نویسیم و انتگرال را به دو بخش $I_1 + I_2$ تفکیک می‌کنیم:',
+            latex: 'I = -\\frac{1}{2}\\int\\frac{2x-2}{(x^2-2x-3)^{3/2}}\\,dx + \\int\\frac{dx}{\\left((x-1)^2-4\\right)^{3/2}}',
+          },
+          {
+            label: 'حل انتگرال اول با تغییر متغیر ساده',
+            text: 'در $I_1$ قرار می‌دهیم $u = x^2-2x-3 \\Rightarrow du = (2x-2)\\,dx$:',
+            latex: 'I_1 = -\\frac{1}{2}\\int u^{-3/2}\\,du = u^{-1/2} = \\frac{1}{\\sqrt{x^2-2x-3}}',
+          },
+          {
+            label: 'حل انتگرال دوم با تغییر متغیر مثلثاتی',
+            text: 'در $I_2$ قرار می‌دهیم $x-1=2\\sec\\theta$، پس $dx=2\\sec\\theta\\tan\\theta\\,d\\theta$ و $((x-1)^2-4)^{3/2}=8\\tan^3\\theta$:',
+            latex: 'I_2 = \\int\\frac{2\\sec\\theta\\tan\\theta\\,d\\theta}{8\\tan^3\\theta} = \\frac{1}{4}\\int\\csc\\theta\\cot\\theta\\,d\\theta = -\\frac{1}{4}\\csc\\theta',
+          },
+          {
+            label: 'بازگشت به $x$ با مثلث و جمع دو بخش',
+            text: 'از $\\sec\\theta = \\frac{x-1}{2}$ داریم $\\csc\\theta = \\frac{x-1}{\\sqrt{x^2-2x-3}}$، پس با جمع $I_1$ و $I_2$ حاصل نهایی به دست می‌آید:',
+            latex: '\\frac{1}{\\sqrt{x^2-2x-3}} - \\frac{x-1}{4\\sqrt{x^2-2x-3}} + C = \\frac{5-x}{4\\sqrt{x^2-2x-3}} + C',
+          },
+        ],
+        answerLatex: '\\frac{5-x}{4\\sqrt{x^2-2x-3}} + C',
+      },
     ],
   },
 ];

@@ -68,9 +68,19 @@ export const ch03: ChapterData = {
           hint: 'از دو طرف $\\ln$ بگیرید: $\\ln y = x\\ln x$.',
           steps: [
             {
-              label: 'لگاریتم‌گیری و مشتق‌گیری',
-              text: 'مشتق ضرب در سمت راست:',
-              latex: '\\frac{y\'}{y} = 1\\cdot\\ln x + x\\cdot\\frac{1}{x} = \\ln x + 1',
+              label: 'لگاریتم‌گیری از دو طرف',
+              text: 'چون پایه و توان هر دو متغیرند، برای $x>0$ از دو طرف $\\ln$ می‌گیریم تا توان به ضریب تبدیل شود:',
+              latex: '\\ln y = \\ln(x^x) = x\\ln x',
+            },
+            {
+              label: 'مشتق‌گیری ضمنی با قاعده ضرب',
+              text: 'از دو طرف نسبت به $x$ مشتق می‌گیریم:',
+              latex: '\\frac{y\'}{y} = (x)\'\\ln x + x(\\ln x)\' = 1\\cdot\\ln x + x\\cdot\\frac{1}{x} = \\ln x + 1',
+            },
+            {
+              label: 'به دست آوردن y\' بر حسب x',
+              text: 'طرفین را در $y = x^x$ ضرب می‌کنیم:',
+              latex: 'y\' = y(\\ln x + 1) = x^x(\\ln x + 1)',
             },
           ],
           answerLatex: 'y\' = x^x(\\ln x + 1)',
@@ -82,14 +92,24 @@ export const ch03: ChapterData = {
           hint: 'نمی‌توان از مجموع مستقیماً $\\ln$ گرفت؛ قرار دهید $A = x^{\\sin x}$ و $B = (\\sin x)^x$.',
           steps: [
             {
-              label: 'مشتق A',
-              text: '$\\ln A = \\sin x\\ln x$:',
-              latex: 'A\' = x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right)',
+              label: 'تفکیک مجموع به دو تابع کمکی',
+              text: 'چون $\\ln(A+B)\\ne\\ln A + \\ln B$ است، دو جمله را جداگانه نام‌گذاری می‌کنیم:',
+              latex: 'A = x^{\\sin x}, \\qquad B = (\\sin x)^x \\implies y\' = A\' + B\'',
             },
             {
-              label: 'مشتق B و جمع',
-              text: '$\\ln B = x\\ln(\\sin x)$:',
-              latex: 'B\' = (\\sin x)^x(\\ln(\\sin x) + x\\cot x) \\implies y\' = A\' + B\'',
+              label: 'مشتق لگاریتمی جمله اول (A)',
+              text: 'از $\\ln A = \\sin x\\ln x$ نسبت به $x$ مشتق می‌گیریم و در $A$ ضرب می‌کنیم:',
+              latex: '\\frac{A\'}{A} = \\cos x\\ln x + \\frac{\\sin x}{x} \\implies A\' = x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right)',
+            },
+            {
+              label: 'مشتق لگاریتمی جمله دوم (B)',
+              text: 'از $\\ln B = x\\ln(\\sin x)$ نسبت به $x$ مشتق می‌گیریم و در $B$ ضرب می‌کنیم:',
+              latex: '\\frac{B\'}{B} = \\ln(\\sin x) + x\\frac{\\cos x}{\\sin x} \\implies B\' = (\\sin x)^x\\left(\\ln(\\sin x) + x\\cot x\\right)',
+            },
+            {
+              label: 'جمع کردن دو مشتق',
+              text: 'با جمع $A\'$ و $B\'$ مشتق کل تابع حاصل می‌شود:',
+              latex: 'y\' = x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right) + (\\sin x)^x\\left(\\ln(\\sin x) + x\\cot x\\right)',
             },
           ],
           answerLatex: 'y\' = x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right) + (\\sin x)^x(\\ln(\\sin x) + x\\cot x)',
@@ -101,14 +121,24 @@ export const ch03: ChapterData = {
           hint: 'هر جمله را به صورت $e^{x\\ln y} + e^{y\\ln x} = 2$ بنویسید و مشتق ضمنی بگیرید.',
           steps: [
             {
-              label: 'تبدیل نمایی و مشتق ضمنی',
-              text: 'مشتق‌گیری نسبت به $x$:',
+              label: 'تبدیل جملات به فرم نمایی',
+              text: 'برای جلوگیری از خطای لگاریتم‌گیری از مجموع، هر جمله را به پایه $e$ می‌بریم:',
+              latex: 'e^{x\\ln y} + e^{y\\ln x} = 2',
+            },
+            {
+              label: 'مشتق‌گیری ضمنی نسبت به x',
+              text: 'با اعمال قاعده زنجیره‌ای $(e^u)\' = u\'e^u$ بر هر دو جمله:',
               latex: '\\left(\\ln y + \\frac{xy\'}{y}\\right)e^{x\\ln y} + \\left(y\'\\ln x + \\frac{y}{x}\\right)e^{y\\ln x} = 0',
             },
             {
-              label: 'جایگذاری نقطه (1,1) و معادله خط',
-              text: 'در $(1,1)$ داریم $(0+y\')\\cdot 1 + (0+1)\\cdot 1 = 0 \\Rightarrow y\'=-1$:',
-              latex: 'y - 1 = -1(x - 1) \\Rightarrow x + y = 2',
+              label: 'جایگذاری نقطه (1,1) و یافتن شیب مماس',
+              text: 'در نقطه $(1,1)$ داریم $\\ln 1 = 0$ و $e^0 = 1$؛ پس:',
+              latex: '(0 + y\')\\cdot 1 + (0 + 1)\\cdot 1 = 0 \\implies y\' = -1',
+            },
+            {
+              label: 'نوشتن معادله خط مماس',
+              text: 'خط مماس با شیب $m = -1$ و گذرنده از $(1,1)$ برابر است با:',
+              latex: 'y - 1 = -1(x - 1) \\implies x + y = 2',
             },
           ],
           answerLatex: 'x + y = 2',
@@ -123,14 +153,19 @@ export const ch03: ChapterData = {
           hint: 'مشتق لگاریتمی بگیرید و $f\'(x) = 0$ را حل کنید.',
           steps: [
             {
-              label: 'مشتق لگاریتمی',
-              text: '$\\ln y = \\frac{\\ln x}{x}$:',
-              latex: '\\frac{y\'}{y} = \\frac{1 - \\ln x}{x^2} \\Rightarrow y\' = x^{1/x}\\frac{1 - \\ln x}{x^2}',
+              label: 'مشتق‌گیری لگاریتمی',
+              text: 'از دو طرف $y = x^{1/x}$ لگاریتم می‌گیریم ($\\ln y = \\frac{\\ln x}{x}$) و با قاعده کسر مشتق می‌گیریم:',
+              latex: '\\frac{y\'}{y} = \\frac{\\frac{1}{x}\\cdot x - \\ln x\\cdot 1}{x^2} = \\frac{1 - \\ln x}{x^2} \\implies f\'(x) = x^{1/x}\\frac{1 - \\ln x}{x^2}',
             },
             {
-              label: 'تعیین علامت و ماکزیمم',
-              text: 'برای $x < e$ مشتق مثبت و برای $x > e$ منفی است:',
-              latex: '1 - \\ln x = 0 \\Rightarrow x = e',
+              label: 'یافتن نقطه بحرانی',
+              text: 'چون روی $(0,+\\infty)$ همواره $x^{1/x}>0$ و $x^2>0$، ریشه مشتق از صفر شدن صورت به دست می‌آید:',
+              latex: 'f\'(x) = 0 \\iff 1 - \\ln x = 0 \\iff \\ln x = 1 \\iff x = e',
+            },
+            {
+              label: 'تعیین علامت مشتق و تایید ماکزیمم',
+              text: 'برای $0<x<e$ داریم $f\'(x)>0$ (صعودی) و برای $x>e$ داریم $f\'(x)<0$ (نزولی)؛ پس $x=e$ نقطه ماکزیمم مطلق است:',
+              latex: 'f_{\\max} = f(e) = e^{1/e}',
             },
           ],
           answerLatex: 'x = e \\quad (\\text{مقدار ماکزیمم } e^{1/e})',
@@ -143,14 +178,19 @@ export const ch03: ChapterData = {
           hint: 'در $x=1$ داریم $y=1$؛ شیب مماس را با مشتق لگاریتمی بیابید و شیب قائم برابر $-1/m$ است.',
           steps: [
             {
-              label: 'شیب خط مماس',
-              text: '$\\ln y = 2x\\ln x \\Rightarrow y\' = x^{2x}(2\\ln x + 2)$:',
-              latex: 'm_{\\text{مماس}} = y\'(1) = 2 \\Rightarrow m_{\\text{قائم}} = -\\frac{1}{2}',
+              label: 'مختصات نقطه تماس و مشتق لگاریتمی',
+              text: 'در $x=1$ داریم $y(1)=1^2=1$. از $\\ln y = 2x\\ln x$ نسبت به $x$ مشتق می‌گیریم:',
+              latex: '\\frac{y\'}{y} = 2\\ln x + 2x\\cdot\\frac{1}{x} = 2\\ln x + 2 \\implies y\' = x^{2x}(2\\ln x + 2)',
             },
             {
-              label: 'معادله خط قائم',
-              text: 'گذرنده از $(1,1)$:',
-              latex: 'y - 1 = -\\frac{1}{2}(x - 1) \\Rightarrow y = -\\frac{1}{2}x + \\frac{3}{2}',
+              label: 'محاسبه شیب خط مماس و خط قائم',
+              text: 'در $x=1$ شیب مماس را حساب کرده و سپس شیب قائم را از رابطه $m_{\\text{قائم}} = -\\frac{1}{m_{\\text{مماس}}}$ می‌یابیم:',
+              latex: 'm_{\\text{مماس}} = y\'(1) = 1^2(0 + 2) = 2 \\implies m_{\\text{قائم}} = -\\frac{1}{2}',
+            },
+            {
+              label: 'نوشتن معادله خط قائم',
+              text: 'معادله خط با شیب $-\\frac{1}{2}$ و گذرنده از نقطه $(1,1)$:',
+              latex: 'y - 1 = -\\frac{1}{2}(x - 1) \\implies y = -\\frac{1}{2}x + \\frac{3}{2}',
             },
           ],
           answerLatex: 'y = -\\frac{1}{2}x + \\frac{3}{2}',
@@ -163,9 +203,19 @@ export const ch03: ChapterData = {
           hint: 'از دو طرف $\\ln$ بگیرید: $y\\ln x = x\\ln y$ و مشتق ضمنی بگیرید.',
           steps: [
             {
-              label: 'مشتق ضمنی پس از لگاریتم‌گیری',
-              text: 'مشتق دو طرف نسبت به $x$:',
-              latex: 'y\'\\ln x + \\frac{y}{x} = \\ln y + \\frac{xy\'}{y} \\Rightarrow y\'\\left(\\ln x - \\frac{x}{y}\\right) = \\ln y - \\frac{y}{x}',
+              label: 'لگاریتم‌گیری از دو طرف معادله',
+              text: 'برای $x,y>0$ از دو طرف $\\ln$ می‌گیریم تا توان‌ها به ضریب تبدیل شوند:',
+              latex: '\\ln(x^y) = \\ln(y^x) \\implies y\\ln x = x\\ln y',
+            },
+            {
+              label: 'مشتق‌گیری ضمنی نسبت به x',
+              text: 'با اعمال قاعده ضرب در هر دو طرف (با در نظر گرفتن $y$ به عنوان تابعی از $x$):',
+              latex: 'y\'\\ln x + y\\cdot\\frac{1}{x} = 1\\cdot\\ln y + x\\cdot\\frac{y\'}{y}',
+            },
+            {
+              label: 'جدا کردن y\' و ساده‌سازی کسر',
+              text: 'جملات شامل $y\'$ را یک طرف آورده و مخرج مشترک می‌گیریم:',
+              latex: 'y\'\\left(\\ln x - \\frac{x}{y}\\right) = \\ln y - \\frac{y}{x} \\implies \\frac{dy}{dx} = \\frac{(x\\ln y - y)/x}{(y\\ln x - x)/y} = \\frac{y(x\\ln y - y)}{x(y\\ln x - x)}',
             },
           ],
           answerLatex: '\\frac{dy}{dx} = \\frac{y(x\\ln y - y)}{x(y\\ln x - x)}',
@@ -178,9 +228,19 @@ export const ch03: ChapterData = {
           hint: '$\\ln y = (\\ln x)^2$.',
           steps: [
             {
-              label: 'مشتق لگاریتمی',
-              text: 'مشتق دو طرف نسبت به $x$:',
-              latex: '\\frac{y\'}{y} = \\frac{2\\ln x}{x} \\Rightarrow y\' = x^{\\ln x}\\cdot\\frac{2\\ln x}{x} = 2x^{\\ln x - 1}\\ln x',
+              label: 'لگاریتم‌گیری از دو طرف',
+              text: 'برای $x>0$ از دو طرف $\\ln$ می‌گیریم:',
+              latex: '\\ln y = (\\ln x)(\\ln x) = (\\ln x)^2',
+            },
+            {
+              label: 'مشتق‌گیری ضمنی با قاعده زنجیره‌ای',
+              text: 'مشتق $(\\ln x)^2$ برابر $2(\\ln x)\\cdot\\frac{1}{x}$ است:',
+              latex: '\\frac{y\'}{y} = 2\\ln x \\cdot \\frac{1}{x} = \\frac{2\\ln x}{x}',
+            },
+            {
+              label: 'ضرب در y و ساده‌سازی توان',
+              text: 'با جایگذاری $y = x^{\\ln x}$ و ادغام توان‌های $x$:',
+              latex: 'y\' = x^{\\ln x}\\cdot\\frac{2\\ln x}{x} = 2x^{\\ln x - 1}\\ln x',
             },
           ],
           answerLatex: 'y\' = 2x^{\\ln x - 1}\\ln x',
@@ -208,14 +268,19 @@ export const ch03: ChapterData = {
           hint: 'ابتدا $y\' = \\frac{dy/dt}{dx/dt}$ را ساده کنید؛ می‌بینید برابر $\\frac{t}{2}$ می‌شود.',
           steps: [
             {
-              label: 'مشتق مرتبه اول',
-              text: '$\\frac{dy}{dt} = 1 - \\frac{1}{1+t^2} = \\frac{t^2}{1+t^2}$ و $\\frac{dx}{dt} = \\frac{2t}{1+t^2}$:',
-              latex: '\\frac{dy}{dx} = \\frac{t^2/(1+t^2)}{2t/(1+t^2)} = \\frac{t}{2}',
+              label: 'محاسبه x\'(t)، y\'(t) و مشتق اول پارامتری',
+              text: 'از $x(t)$ و $y(t)$ نسبت به $t$ مشتق می‌گیریم و نسبت $\\frac{y\'(t)}{x\'(t)}$ را ساده می‌کنیم:',
+              latex: 'x\'(t) = \\frac{2t}{1+t^2}, \\quad y\'(t) = 1 - \\frac{1}{1+t^2} = \\frac{t^2}{1+t^2} \\implies \\frac{dy}{dx} = \\frac{y\'(t)}{x\'(t)} = \\frac{t}{2}',
             },
             {
-              label: 'مشتق مرتبه دوم در t=2',
-              text: 'مشتق $\\frac{t}{2}$ نسبت به $t$ برابر $\\frac{1}{2}$ است؛ تقسیم بر $dx/dt$:',
-              latex: '\\frac{d^2y}{dx^2} = \\frac{1/2}{2t/(1+t^2)} = \\frac{1+t^2}{4t} \\Big|_{t=2} = \\frac{5}{8}',
+              label: 'محاسبه مشتق دوم با تقسیم بر x\'(t)',
+              text: 'از $\\frac{dy}{dx}=\\frac{t}{2}$ نسبت به $t$ مشتق گرفته و دقیقاً بر $x\'(t) = \\frac{2t}{1+t^2}$ تقسیم می‌کنیم:',
+              latex: '\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)}{x\'(t)} = \\frac{\\frac{1}{2}}{\\frac{2t}{1+t^2}} = \\frac{1+t^2}{4t}',
+            },
+            {
+              label: 'جایگذاری t = 2',
+              text: 'مقدار $t=2$ را در ضابطه مشتق دوم قرار می‌دهیم:',
+              latex: '\\frac{d^2y}{dx^2}\\Big|_{t=2} = \\frac{1 + 2^2}{4(2)} = \\frac{5}{8}',
             },
           ],
           answerLatex: '\\frac{5}{8}',
@@ -227,14 +292,19 @@ export const ch03: ChapterData = {
           hint: 'از زنجیره $\\frac{dy}{du} = \\frac{dy}{dx}\\cdot\\frac{dx}{du}$ استفاده کنید و در $y=1$ داریم $x=2$.',
           steps: [
             {
-              label: 'محاسبه دو مشتق',
-              text: '$\\frac{dx}{dy} = 2y+1$ و $\\frac{du}{dx} = \\frac{3}{2}(2x+6)(x^2+6x)^{1/2}$:',
+              label: 'نوشتن قاعده زنجیره‌ای و مشتق‌گیری',
+              text: 'ابتدا $\\frac{dx}{dy}$ و $\\frac{du}{dx}$ را محاسبه می‌کنیم:',
+              latex: '\\frac{dx}{dy} = 2y + 1, \\qquad \\frac{du}{dx} = \\frac{3}{2}(2x+6)(x^2+6x)^{1/2}',
+            },
+            {
+              label: 'تشکیل فرمول dy/du با معکوس مشتق‌ها',
+              text: 'طبق قاعده زنجیره‌ای $\\frac{dy}{du} = \\frac{1}{dx/dy}\\cdot\\frac{1}{du/dx}$ داریم:',
               latex: '\\frac{dy}{du} = \\frac{1}{2y+1} \\cdot \\frac{2}{3(2x+6)\\sqrt{x^2+6x}}',
             },
             {
-              label: 'جایگذاری y=1 و x=2',
-              text: '$2y+1=3$، $2x+6=10$ و $\\sqrt{4+12}=4$:',
-              latex: '\\frac{dy}{du}\\Big|_{y=1} = \\frac{1}{3} \\cdot \\frac{2}{3 \\cdot 10 \\cdot 4} = \\frac{1}{180}',
+              label: 'یافتن x متناظر با y=1 و جایگذاری عددی',
+              text: 'به ازای $y=1$ داریم $x = 1^2 + 1 = 2$؛ پس $2y+1=3$، $2x+6=10$ و $\\sqrt{x^2+6x}=\\sqrt{16}=4$:',
+              latex: '\\frac{dy}{du}\\Big|_{y=1} = \\frac{1}{3} \\cdot \\frac{2}{3 \\cdot 10 \\cdot 4} = \\frac{2}{360} = \\frac{1}{180}',
             },
           ],
           answerLatex: '\\frac{1}{180}',
@@ -249,9 +319,19 @@ export const ch03: ChapterData = {
           hint: '$dx/dt = 1-2t$ و $dy/dt = 1-3t^2$.',
           steps: [
             {
-              label: 'مشتق اول و دوم',
-              text: '$y\' = \\frac{1-3t^2}{1-2t}$، پس مشتق آن نسبت به $t$ برابر $\\frac{-6t(1-2t)+2(1-3t^2)}{(1-2t)^2} = \\frac{6t^2-6t+2}{(1-2t)^2}$:',
-              latex: '\\frac{d^2y}{dx^2} = \\frac{6t^2-6t+2}{(1-2t)^3} \\Big|_{t=1} = \\frac{2}{(-1)^3} = -2',
+              label: 'محاسبه مشتق اول پارامتری',
+              text: 'ابتدا $x\'(t)$ و $y\'(t)$ را یافته و نسبت آن‌ها را تشکیل می‌دهیم:',
+              latex: 'x\'(t) = 1 - 2t, \\quad y\'(t) = 1 - 3t^2 \\implies \\frac{dy}{dx} = \\frac{1 - 3t^2}{1 - 2t}',
+            },
+            {
+              label: 'مشتق دوم با تقسیم بر x\'(t)',
+              text: 'از $\\frac{dy}{dx}$ نسبت به $t$ مشتق گرفته و حاصل را مجدداً بر $x\'(t) = 1 - 2t$ تقسیم می‌کنیم:',
+              latex: '\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{1-3t^2}{1-2t}\\right)}{x\'(t)} = \\frac{\\frac{-6t(1-2t) - (-2)(1-3t^2)}{(1-2t)^2}}{1-2t} = \\frac{6t^2 - 6t + 2}{(1-2t)^3}',
+            },
+            {
+              label: 'جایگذاری t = 1',
+              text: 'با قرار دادن $t=1$ در عبارت مشتق دوم:',
+              latex: '\\frac{d^2y}{dx^2}\\Big|_{t=1} = \\frac{6(1) - 6(1) + 2}{(1 - 2)^3} = \\frac{2}{(-1)^3} = -2',
             },
           ],
           answerLatex: '-2',
@@ -264,14 +344,19 @@ export const ch03: ChapterData = {
           hint: 'در $t=1$ نقطه تماس $(e, 1)$ است؛ شیب را بیابید و در معادله خط $y=0$ بگذارید.',
           steps: [
             {
-              label: 'نقطه تماس و شیب',
-              text: '$x\'(1) = \\frac{e}{2}$ و $y\'(t) = 1 - \\frac{2}{t} \\Rightarrow y\'(1) = -1$:',
-              latex: 'm = \\frac{-1}{e/2} = -\\frac{2}{e}',
+              label: 'مختصات نقطه تماس در t=1',
+              text: 'مقدار $t=1$ را در معادلات پارامتری قرار می‌دهیم:',
+              latex: 'x(1) = e^{\\sqrt{1}} = e, \\qquad y(1) = 1 - \\ln(1) = 1 \\implies (x_0, y_0) = (e, 1)',
             },
             {
-              label: 'تقاطع با محور x',
-              text: '$y - 1 = -\\frac{2}{e}(x - e)$ با $y=0$:',
-              latex: '-1 = -\\frac{2}{e}(x - e) \\Rightarrow x - e = \\frac{e}{2} \\Rightarrow x = \\frac{3e}{2}',
+              label: 'محاسبه شیب خط مماس پارامتری',
+              text: 'مشتق‌های $x\'(t)$ و $y\'(t)$ را یافته و در $t=1$ نسبت $\\frac{y\'(1)}{x\'(1)}$ را حساب می‌کنیم:',
+              latex: 'x\'(t) = \\frac{e^{\\sqrt{t}}}{2\\sqrt{t}} \\Rightarrow x\'(1) = \\frac{e}{2}, \\qquad y\'(t) = 1 - \\frac{2}{t} \\Rightarrow y\'(1) = -1 \\implies m = \\frac{-1}{e/2} = -\\frac{2}{e}',
+            },
+            {
+              label: 'معادله خط مماس و تقاطع با محور x',
+              text: 'در معادله خط مماس $y - 1 = -\\frac{2}{e}(x - e)$ مقدار $y = 0$ می‌گذاریم:',
+              latex: '0 - 1 = -\\frac{2}{e}(x - e) \\implies x - e = \\frac{e}{2} \\implies x = \\frac{3e}{2}',
             },
           ],
           answerLatex: 'x = \\frac{3e}{2}',
@@ -285,14 +370,24 @@ export const ch03: ChapterData = {
           hint: 'مشتق‌گیری از $x$ و $y$ بسیار ساده می‌شود: $x\' = -t\\cosh t$ و $y\' = -t\\sinh t$.',
           steps: [
             {
-              label: 'مشتق اول و دوم',
-              text: '$\\frac{dy}{dx} = \\frac{-t\\sinh t}{-t\\cosh t} = \\tanh t$:',
-              latex: '\\frac{d^2y}{dx^2} = \\frac{\\operatorname{sech}^2 t}{-t\\cosh t} = \\frac{-1}{t\\cosh^3 t}',
+              label: 'محاسبه x\'(t) و y\'(t)',
+              text: 'با قاعده ضرب و مشتق توابع هایپربولیک ($(\\cosh t)\'=\\sinh t$ و $(\\sinh t)\'=\\cosh t$):',
+              latex: 'x\'(t) = \\sinh t - (\\sinh t + t\\cosh t) = -t\\cosh t, \\qquad y\'(t) = \\cosh t - (\\cosh t + t\\sinh t) = -t\\sinh t',
+            },
+            {
+              label: 'یافتن مشتق اول پارامتری',
+              text: 'با تقسیم $y\'(t)$ بر $x\'(t)$ عامل $-t$ ساده می‌شود:',
+              latex: '\\frac{dy}{dx} = \\frac{-t\\sinh t}{-t\\cosh t} = \\tanh t',
+            },
+            {
+              label: 'محاسبه مشتق دوم با تقسیم بر x\'(t)',
+              text: 'از $\\tanh t$ نسبت به $t$ مشتق گرفته ($\\operatorname{sech}^2 t = \\frac{1}{\\cosh^2 t}$) و بر $x\'(t) = -t\\cosh t$ تقسیم می‌کنیم:',
+              latex: '\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(\\tanh t)}{x\'(t)} = \\frac{\\operatorname{sech}^2 t}{-t\\cosh t} = \\frac{-1}{t\\cosh^3 t}',
             },
             {
               label: 'جایگذاری t = ln 2',
-              text: '$\\cosh(\\ln 2) = \\frac{2 + 1/2}{2} = \\frac{5}{4}$:',
-              latex: '\\frac{d^2y}{dx^2}\\Big|_{t=\\ln 2} = \\frac{-64}{125\\ln 2}',
+              text: 'چون $\\cosh(\\ln 2) = \\frac{e^{\\ln 2} + e^{-\\ln 2}}{2} = \\frac{2 + 1/2}{2} = \\frac{5}{4}$ است، داریم:',
+              latex: '\\frac{d^2y}{dx^2}\\Big|_{t=\\ln 2} = \\frac{-1}{\\ln 2 \\cdot (5/4)^3} = -\\frac{64}{125\\ln 2}',
             },
           ],
           answerLatex: '-\\frac{64}{125\\ln 2}',
@@ -333,14 +428,19 @@ export const ch03: ChapterData = {
           hint: 'حدهای یک‌طرفه را در مجانب‌های $a^+, b^-, b^+, c^-$ بررسی کنید و بولتزانو را روی $(a,b)$ و $(b,c)$ بزنید.',
           steps: [
             {
-              label: 'بررسی بازه (a,b)',
-              text: '$\\lim_{x\\to a^+} f(x) = +\\infty$ و $\\lim_{x\\to b^-} f(x) = -\\infty$:',
-              latex: '\\text{طبق بولتزانو } \\exists x_1 \\in (a,b):\\; f(x_1) = 0',
+              label: 'بررسی پیوستگی روی دو زیربازه',
+              text: 'تابع گویا $f(x)$ فقط در نقاط $a, b, c$ تعریف نشده است؛ بنابراین روی هر دو بازه باز $(a,b)$ و $(b,c)$ پیوسته است:',
+              latex: 'D_f = \\mathbb{R} \\setminus \\{a, b, c\\} \\implies f \\text{ پیوسته روی } (a,b) \\text{ و } (b,c)',
             },
             {
-              label: 'بررسی بازه (b,c)',
-              text: '$\\lim_{x\\to b^+} f(x) = +\\infty$ و $\\lim_{x\\to c^-} f(x) = -\\infty$:',
-              latex: '\\text{طبق بولتزانو } \\exists x_2 \\in (b,c):\\; f(x_2) = 0',
+              label: 'اعمال قضیه بولتزانو روی بازه (a,b)',
+              text: 'در $x\\to a^+$ کسر اول به $+\\infty$ و در $x\\to b^-$ کسر دوم به $-\\infty$ میل می‌کند (سایر کسرها متناهی‌اند)؛ پس نقاطی با علامت مخالف در $(a,b)$ وجود دارند:',
+              latex: '\\lim_{x\\to a^+} f(x) = +\\infty, \\quad \\lim_{x\\to b^-} f(x) = -\\infty \\xrightarrow{\\text{بولتزانو}} \\exists x_1 \\in (a,b):\\; f(x_1) = 0',
+            },
+            {
+              label: 'اعمال قضیه بولتزانو روی بازه (b,c)',
+              text: 'به طور مشابه در $x\\to b^+$ مقدار $f(x)\\to +\\infty$ و در $x\\to c^-$ مقدار $f(x)\\to -\\infty$ است؛ پس ریشه دومی در $(b,c)$ وجود دارد:',
+              latex: '\\lim_{x\\to b^+} f(x) = +\\infty, \\quad \\lim_{x\\to c^-} f(x) = -\\infty \\xrightarrow{\\text{بولتزانو}} \\exists x_2 \\in (b,c):\\; f(x_2) = 0',
             },
           ],
           answerLatex: '\\text{حداقل دو ریشه } x_1\\in(a,b) \\text{ و } x_2\\in(b,c)',
@@ -353,13 +453,19 @@ export const ch03: ChapterData = {
           hint: '$f(0)=-3$ و $f(1)=1$ و $f\'(x) = 5x^4+3x^2+2 > 0$.',
           steps: [
             {
-              label: 'وجود ریشه (بولتزانو)',
-              text: '$f(0)=-3<0$ و $f(1)=1>0$ پس حداقل یک ریشه در $(0,1)$ دارد.',
+              label: 'بررسی شروط و وجود ریشه با قضیه بولتزانو',
+              text: 'تابع چندجمله‌ای $f(x)=x^5+x^3+2x-3$ روی $[0,1]$ پیوسته است و در دو سر بازه تغییر علامت می‌دهد؛ پس حداقل یک ریشه در $(0,1)$ دارد:',
+              latex: 'f(0) = -3 < 0, \\quad f(1) = 1 > 0 \\implies f(0)f(1) < 0 \\implies \\exists x_0\\in(0,1):\\; f(x_0)=0',
             },
             {
-              label: 'یکتایی ریشه (قضیه رُل)',
-              text: '$f\'(x) = 5x^4 + 3x^2 + 2 \\ge 2 > 0$ هرگز صفر نمی‌شود؛ پس بیش از یک ریشه ممکن نیست.',
-              latex: 'f\'(c) = 5c^4 + 3c^2 + 2 \\ne 0',
+              label: 'بررسی مشتق‌پذیری و علامت مشتق',
+              text: 'تابع $f$ روی $(0,1)$ مشتق‌پذیر است و مشتق آن همواره اکیداً مثبت است:',
+              latex: 'f\'(x) = 5x^4 + 3x^2 + 2 \\ge 2 > 0 \\quad \\forall x\\in\\mathbb{R}',
+            },
+            {
+              label: 'اثبات یکتایی با برهان خلف و قضیه رُل',
+              text: 'اگر دو ریشه متمایز $x_1 < x_2$ در $(0,1)$ وجود داشت، طبق قضیه رُل نقطه‌ای مانند $c\\in(x_1,x_2)$ یافت می‌شد که $f\'(c)=0$ که با $f\'(c)\\ge 2>0$ تناقض دارد:',
+              latex: 'f(x_1)=f(x_2)=0 \\xrightarrow{\\text{رُل}} \\exists c\\in(x_1,x_2):\\; f\'(c)=0 \\quad (\\text{تناقض!})',
             },
           ],
           answerLatex: '\\text{معادله دقیقاً یک ریشه در } (0,1) \\text{ دارد}',
@@ -372,9 +478,19 @@ export const ch03: ChapterData = {
           hint: 'علامت مشتق $f\'(x) = 3x^2 - 3$ را روی $(0,1)$ بررسی کنید.',
           steps: [
             {
-              label: 'برهان خلف با قضیه رُل',
-              text: 'روی بازه $(0,1)$ داریم $x^2 < 1 \\Rightarrow f\'(x) = 3(x^2-1) < 0$ (اکیداً نزولی):',
-              latex: '\\forall x\\in(0,1):\\; f\'(x) < 0 \\implies \\text{حداکثر یک ریشه در } (0,1)',
+              label: 'بررسی شروط و فرض خلف وجود دو ریشه',
+              text: 'تابع چندجمله‌ای $f(x)=x^3-3x+c$ همه‌جا پیوسته و مشتق‌پذیر است. به برهان خلف فرض می‌کنیم دو ریشه متمایز $x_1 < x_2$ در $(0,1)$ داشته باشد:',
+              latex: '0 < x_1 < x_2 < 1, \\qquad f(x_1) = f(x_2) = 0',
+            },
+            {
+              label: 'اعمال قضیه رُل روی [x_1, x_2]',
+              text: 'چون $f$ روی $[x_1,x_2]$ پیوسته، روی $(x_1,x_2)$ مشتق‌پذیر و $f(x_1)=f(x_2)=0$ است، طبق قضیه رُل نقطه‌ای مانند $\\xi\\in(x_1,x_2)\\subset(0,1)$ وجود دارد که:',
+              latex: 'f\'(\\xi) = 3\\xi^2 - 3 = 0 \\implies \\xi^2 = 1',
+            },
+            {
+              label: 'حصر کردن ریشه مشتق و رسیدن به تناقض',
+              text: 'برای هر $\\xi\\in(0,1)$ داریم $0 < \\xi^2 < 1$، پس $f\'(\\xi) = 3(\\xi^2 - 1) < 0$ و تساوی $\\xi^2=1$ ناممکن است:',
+              latex: '\\forall x\\in(0,1):\\; f\'(x) = 3(x^2-1) < 0 \\implies \\text{حداکثر یک ریشه در } (0,1)',
             },
           ],
           answerLatex: '\\text{حداکثر یک ریشه در } (0,1)',
@@ -387,13 +503,19 @@ export const ch03: ChapterData = {
           hint: 'حد در $\\pm\\infty$ علامت مخالف دارد و $f\'(x) = a\\cos x - 1$ همواره منفی است.',
           steps: [
             {
-              label: 'وجود ریشه',
-              text: 'چون $|a\\sin x|\\le a$ کران‌دار است، $\\lim_{x\\to+\\infty}f(x)=-\\infty$ و $\\lim_{x\\to-\\infty}f(x)=+\\infty$؛ پس طبق بولتزانو حداقل یک ریشه دارد.',
+              label: 'بررسی پیوستگی و وجود ریشه (بولتزانو)',
+              text: 'تابع $f$ روی $\\mathbb{R}$ پیوسته است. چون $|a\\sin x|\\le a$ کران‌دار است، حدهای تابع در $\\pm\\infty$ علامت مخالف دارند؛ پس طبق بولتزانو حداقل یک ریشه دارد:',
+              latex: '\\lim_{x\\to -\\infty} f(x) = +\\infty, \\quad \\lim_{x\\to +\\infty} f(x) = -\\infty \\implies \\exists x_0\\in\\mathbb{R}:\\; f(x_0) = 0',
             },
             {
-              label: 'یکتایی ریشه',
-              text: 'از $0<a<1$ و $|\\cos x|\\le 1$ نتیجه می‌شود $a\\cos x < 1$:',
-              latex: 'f\'(x) = a\\cos x - 1 < 0 \\implies \\text{دقیقاً یک ریشه}',
+              label: 'محاسبه مشتق و بررسی علامت آن',
+              text: 'تابع روی $\\mathbb{R}$ مشتق‌پذیر است؛ با توجه به $0<a<1$ و $|\\cos x|\\le 1$ داریم $a\\cos x \\le a < 1$:',
+              latex: 'f\'(x) = a\\cos x - 1 \\le a - 1 < 0 \\quad \\forall x\\in\\mathbb{R}',
+            },
+            {
+              label: 'اثبات یکتایی ریشه با قضیه رُل',
+              text: 'اگر دو ریشه متمایز $x_1 < x_2$ وجود داشت، طبق قضیه رُل باید $c\\in(x_1,x_2)$ یافت می‌شد که $f\'(c)=0$؛ که با $f\'(c)<0$ تناقض دارد:',
+              latex: '\\forall x\\in\\mathbb{R}:\\; f\'(x) < 0 \\implies \\text{دقیقاً یک ریشه حقیقی}',
             },
           ],
           answerLatex: '\\text{دقیقاً یک ریشه حقیقی}',
@@ -406,13 +528,24 @@ export const ch03: ChapterData = {
           hint: 'دو حالت $f(x)=K$ (ثابت) و غیرثابت (استفاده از وجود اکسترمم مطلق در بازه بسته) را بررسی کنید.',
           steps: [
             {
-              label: 'بیان قضیه',
-              text: 'اگر $f$ روی $[a,b]$ پیوسته، روی $(a,b)$ مشتق‌پذیر و $f(a)=f(b)$ باشد، آنگاه نقطه‌ای مانند $c\\in(a,b)$ وجود دارد که $f\'(c)=0$.',
+              label: 'بیان دقیق فروض و حکم قضیه',
+              text: 'اگر تابع $f$ روی $[a,b]$ پیوسته، روی $(a,b)$ مشتق‌پذیر و $f(a)=f(b)$ باشد، آنگاه نقطه‌ای مانند $c\\in(a,b)$ وجود دارد که $f\'(c)=0$:',
+              latex: 'f\\in C[a,b],\\; f \\text{ مشتق‌پذیر در } (a,b),\\; f(a)=f(b) \\implies \\exists c\\in(a,b):\\; f\'(c)=0',
             },
             {
-              label: 'اثبات',
-              text: 'اگر $f$ ثابت باشد برای هر $c\\in(a,b)$ داریم $f\'(c)=0$. اگر ثابت نباشد، طبق قضیه وایرشتراس روی $[a,b]$ ماکزیمم و مینیمم مطلق دارد و دست‌کم یکی درون $(a,b)$ رخ می‌دهد؛ بنا به قضیه فرما مشتق در آن نقطه درونی برابر صفر است.',
-              latex: '\\exists c \\in (a,b):\\; f\'(c) = 0',
+              label: 'اثبات حالت اول (تابع ثابت)',
+              text: 'اگر برای هر $x\\in[a,b]$ داشته باشیم $f(x)=K$ (ثابت)، آنگاه مشتق در همه نقاط درونی صفر است:',
+              latex: '\\forall x\\in(a,b):\\; f\'(x) = 0 \\implies \\text{حکم برای هر } c\\in(a,b) \\text{ برقرار است}',
+            },
+            {
+              label: 'اثبات حالت دوم (استفاده از قضیه وایرشتراس)',
+              text: 'اگر $f$ ثابت نباشد، طبق قضیه وایرشتراس روی بازه بسته $[a,b]$ ماکزیمم مطلق $M$ و مینیمم مطلق $m$ دارد. چون $f(a)=f(b)$ و $M\\ne m$، دست‌کم یکی از $M$ یا $m$ در نقطه‌ای درونی $c\\in(a,b)$ رخ می‌دهد:',
+              latex: '\\exists c\\in(a,b):\\; f(c) = M \\quad \\text{یا} \\quad f(c) = m',
+            },
+            {
+              label: 'نتیجه‌گیری با قضیه فرما',
+              text: 'چون $c\\in(a,b)$ نقطه اکسترمم نسبی درونی و $f$ در آن مشتق‌پذیر است، بنا به قضیه فرما مشتق در $c$ صفر است:',
+              latex: 'f\'(c) = 0',
             },
           ],
           answerLatex: '\\exists c \\in (a,b):\\; f\'(c) = 0',
@@ -428,13 +561,19 @@ export const ch03: ChapterData = {
           hint: 'مشتق در $x=1$ با تعریف برابر $0$ است، اما حد $f\'(x)$ وقتی $x\\to 1$ موجود نیست.',
           steps: [
             {
-              label: 'مشتق در x=1 با تعریف',
-              text: '$f\'(1) = \\lim_{x\\to 1}\\frac{(x-1)^2\\sin(\\frac{1}{x-1})}{x-1} = \\lim_{x\\to 1}(x-1)\\sin\\frac{1}{x-1} = 0$.',
+              label: 'محاسبه f\'(1) از تعریف مشتق',
+              text: 'چون $|\\sin\\frac{1}{x-1}|\\le 1$، با قضیه فشردگی مقدار مشتق در $x=1$ برابر $0$ می‌شود:',
+              latex: 'f\'(1) = \\lim_{x\\to 1}\\frac{(x-1)^2\\sin\\left(\\frac{1}{x-1}\\right) - 0}{x-1} = \\lim_{x\\to 1}(x-1)\\sin\\left(\\frac{1}{x-1}\\right) = 0',
             },
             {
-              label: 'بررسی پیوستگی f\'(x)',
-              text: 'برای $x\\ne 1$ داریم $f\'(x) = 2(x-1)\\sin\\frac{1}{x-1} - \\cos\\frac{1}{x-1}$ که در $x\\to 1$ حد ندارد:',
-              latex: '\\lim_{x\\to 1} f\'(x) \\text{ موجود نیست} \\implies f\' \\text{ در } x=1 \\text{ ناپیوسته است}',
+              label: 'محاسبه ضابطه f\'(x) برای x ≠ 1',
+              text: 'برای $x\\ne 1$ با قواعد ضرب و زنجیره‌ای مشتق می‌گیریم:',
+              latex: 'f\'(x) = 2(x-1)\\sin\\left(\\frac{1}{x-1}\\right) + (x-1)^2\\cos\\left(\\frac{1}{x-1}\\right)\\left(\\frac{-1}{(x-1)^2}\\right) = 2(x-1)\\sin\\left(\\frac{1}{x-1}\\right) - \\cos\\left(\\frac{1}{x-1}\\right)',
+            },
+            {
+              label: 'بررسی پیوستگی f\' در x=1',
+              text: 'در $x\\to 1$ جمله اول به $0$ میل می‌کند اما $\\cos(\\frac{1}{x-1})$ بین $-1$ و $1$ نوسان کرده و حد ندارد؛ پس $f\'$ در $x=1$ ناپیوسته است:',
+              latex: '\\lim_{x\\to 1} f\'(x) \\text{ موجود نیست} \\implies f\' \\text{ در } x=1 \\text{ پیوسته نیست}',
             },
           ],
           answerLatex: '\\text{مشتق در } x=1 \\text{ موجود و برابر } 0 \\text{ است، اما پیوسته نیست}',
@@ -448,13 +587,19 @@ export const ch03: ChapterData = {
           hint: 'از قضیه فشردگی ($|\\sin(1/x)|\\le 1$) برای هر دو حد استفاده کنید.',
           steps: [
             {
-              label: 'پیوستگی در x=0',
-              text: '$\\lim_{x\\to 0} x^2\\sin(1/x) = 0 = f(0)$ پس در $x=0$ پیوسته است.',
+              label: 'بررسی پیوستگی در x=0 با فشردگی',
+              text: 'از نامساوی $-x^2 \\le x^2\\sin(1/x) \\le x^2$ و میل کردن دو طرف به $0$ نتیجه می‌شود حد برابر $f(0)$ است:',
+              latex: '\\lim_{x\\to 0} x^2\\sin\\left(\\frac{1}{x}\\right) = 0 = f(0) \\implies f \\text{ در } x=0 \\text{ پیوسته است}',
             },
             {
-              label: 'مشتق‌پذیری در x=0',
-              text: 'از تعریف مشتق:',
-              latex: 'f\'(0) = \\lim_{x\\to 0}\\frac{x^2\\sin(1/x) - 0}{x} = \\lim_{x\\to 0} x\\sin\\frac{1}{x} = 0',
+              label: 'نوشتن تعریف مشتق در x=0',
+              text: 'حد نسبت تفاضلی را در نقطه $x=0$ تشکیل می‌دهیم:',
+              latex: 'f\'(0) = \\lim_{x\\to 0}\\frac{f(x) - f(0)}{x - 0} = \\lim_{x\\to 0}\\frac{x^2\\sin(1/x)}{x} = \\lim_{x\\to 0} x\\sin\\left(\\frac{1}{x}\\right)',
+            },
+            {
+              label: 'محاسبه حد با فشردگی و نتیجه‌گیری',
+              text: 'چون $-|x| \\le x\\sin(1/x) \\le |x|$ و $\\lim_{x\\to 0}|x|=0$، تابع در $x=0$ مشتق‌پذیر است:',
+              latex: 'f\'(0) = 0',
             },
           ],
           answerLatex: '\\text{بله، هم پیوسته است و هم مشتق‌پذیر با } f\'(0)=0',
@@ -476,14 +621,24 @@ export const ch03: ChapterData = {
           hint: 'تابع کمکی $g(x) = f(x) - \\frac{f(b)-f(a)}{b-a}x$ بسازید و روی آن قضیه رُل بزنید.',
           steps: [
             {
-              label: 'ساخت تابع کمکی g(x)',
-              text: 'تعریف $g(x) = f(x) - rx$ به‌طوری‌که $g(a)=g(b) \\implies r = \\frac{f(b)-f(a)}{b-a}$:',
+              label: 'بیان دقیق فروض و حکم قضیه',
+              text: 'اگر $f$ روی $[a,b]$ پیوسته و روی $(a,b)$ مشتق‌پذیر باشد، نقطه‌ای مانند $c\\in(a,b)$ وجود دارد که شیب مماس در آن برابر شیب وتر است:',
+              latex: 'f\\in C[a,b],\\; f \\text{ مشتق‌پذیر در } (a,b) \\implies \\exists c\\in(a,b):\\; f\'(c) = \\frac{f(b)-f(a)}{b-a}',
+            },
+            {
+              label: 'تشکیل تابع کمکی g(x)',
+              text: 'تابع کمکی $g(x) = f(x) - rx$ را طوری می‌سازیم که $g(a) = g(b)$ شود؛ از اینجا $r = \\frac{f(b)-f(a)}{b-a}$ به دست می‌آید:',
               latex: 'g(x) = f(x) - \\frac{f(b)-f(a)}{b-a}x',
             },
             {
-              label: 'اعمال قضیه رُل',
-              text: 'چون $g(a)=g(b)$، نقطه‌ای مانند $c\\in(a,b)$ هست که $g\'(c)=0$:',
-              latex: 'f\'(c) - \\frac{f(b)-f(a)}{b-a} = 0 \\implies f\'(c) = \\frac{f(b)-f(a)}{b-a}',
+              label: 'بررسی شروط قضیه رُل برای g',
+              text: 'چون $f$ و تابع خطی $rx$ روی $[a,b]$ پیوسته و روی $(a,b)$ مشتق‌پذیرند، $g$ نیز این دو شرط را دارد و علاوه بر آن $g(a)=g(b)$ است:',
+              latex: 'g(a) = \\frac{bf(a)-af(b)}{b-a} = g(b)',
+            },
+            {
+              label: 'اعمال قضیه رُل و استخراج حکم',
+              text: 'طبق قضیه رُل نقطه‌ای مانند $c\\in(a,b)$ وجود دارد که $g\'(c)=0$:',
+              latex: 'g\'(c) = f\'(c) - \\frac{f(b)-f(a)}{b-a} = 0 \\implies f\'(c) = \\frac{f(b)-f(a)}{b-a}',
             },
           ],
           answerLatex: 'f\'(c) = \\frac{f(b)-f(a)}{b-a}',
@@ -496,9 +651,19 @@ export const ch03: ChapterData = {
           hint: 'تابع $f(t)=(1+t)^p - 1 - pt$ را روی $[0,x]$ در نظر بگیرید.',
           steps: [
             {
-              label: 'اعمال لاگرانژ روی [0,x]',
-              text: '$f(0)=0$ و $f\'(t) = p((1+t)^{p-1} - 1) \\le 0$ (چون $p-1\\le 0$ و $1+t>1$):',
-              latex: '\\frac{f(x)-f(0)}{x-0} = f\'(c) \\le 0 \\implies (1+x)^p - 1 - px \\le 0',
+              label: 'ساخت تابع کمکی و بررسی شروط لاگرانژ',
+              text: 'تابع کمکی $f(t) = (1+t)^p - 1 - pt$ را روی $[0,x]$ تعریف می‌کنیم؛ چون $1+t\\ge 1>0$، $f$ روی $[0,x]$ پیوسته و روی $(0,x)$ مشتق‌پذیر است:',
+              latex: 'f(0) = 0, \\qquad f\'(t) = p(1+t)^{p-1} - p = p\\left((1+t)^{p-1} - 1\\right)',
+            },
+            {
+              label: 'اعمال قضیه لاگرانژ روی [0,x]',
+              text: 'طبق قضیه لاگرانژ نقطه‌ای مانند $c\\in(0,x)$ وجود دارد که:',
+              latex: '\\frac{f(x) - f(0)}{x - 0} = f\'(c) \\implies \\frac{(1+x)^p - 1 - px}{x} = p\\left((1+c)^{p-1} - 1\\right)',
+            },
+            {
+              label: 'حصر کردن c و اثبات نامساوی',
+              text: 'چون $c>0$ (پس $1+c>1$) و $p-1\\le 0$، داریم $(1+c)^{p-1}\\le 1$ و بنابراین $f\'(c)\\le 0$؛ با ضرب در $x>0$:',
+              latex: '(1+x)^p - 1 - px = x\\cdot p\\left((1+c)^{p-1} - 1\\right) \\le 0 \\implies (1+x)^p \\le 1 + px',
             },
           ],
           answerLatex: '(1+x)^p \\le 1 + px',
@@ -510,14 +675,19 @@ export const ch03: ChapterData = {
           hint: 'تابع $f(x) = \\ln(\\cos x)$ را روی $[a,b]$ در نظر بگیرید ($f\'(x)=-\\tan x$).',
           steps: [
             {
-              label: 'لاگرانژ روی f(x)=ln(cos x)',
-              text: 'چون $a < c < b$ و $\\tan$ صعودی است، $\\tan a < \\tan c < \\tan b$:',
-              latex: '-\\tan b < \\frac{\\ln(\\cos b)-\\ln(\\cos a)}{b-a} < -\\tan a',
+              label: 'انتخاب تابع کمکی و بررسی شروط لاگرانژ',
+              text: 'تابع $f(x) = \\ln(\\cos x)$ را روی $[a,b]\\subset(0,\\frac{\\pi}{2})$ در نظر می‌گیریم. چون $\\cos x > 0$، $f$ روی $[a,b]$ پیوسته و روی $(a,b)$ مشتق‌پذیر است:',
+              latex: 'f(x) = \\ln(\\cos x), \\qquad f\'(x) = \\frac{-\\sin x}{\\cos x} = -\\tan x',
             },
             {
-              label: 'قرینه کردن و ضرب در (b-a)',
-              text: 'با توجه به $-(\\ln\\cos b - \\ln\\cos a) = \\ln\\frac{\\cos a}{\\cos b}$:',
-              latex: '(b-a)\\tan a < \\ln\\left(\\frac{\\cos a}{\\cos b}\\right) < (b-a)\\tan b',
+              label: 'اعمال قضیه لاگرانژ روی [a,b]',
+              text: 'نقطه‌ای مانند $c\\in(a,b)$ وجود دارد که نسبت تفاضلی برابر $f\'(c)$ شود:',
+              latex: '\\frac{\\ln(\\cos b) - \\ln(\\cos a)}{b - a} = -\\tan c \\implies \\frac{\\ln\\left(\\frac{\\cos a}{\\cos b}\\right)}{b - a} = \\tan c',
+            },
+            {
+              label: 'حصر کردن c و ضرب در (b-a)',
+              text: 'چون $0<a<c<b<\\frac{\\pi}{2}$ و $\\tan x$ روی $(0,\\frac{\\pi}{2})$ اکیداً صعودی است، داریم $\\tan a < \\tan c < \\tan b$؛ با ضرب در $b-a>0$:',
+              latex: '\\tan a < \\frac{\\ln\\left(\\frac{\\cos a}{\\cos b}\\right)}{b - a} < \\tan b \\implies (b-a)\\tan a < \\ln\\left(\\frac{\\cos a}{\\cos b}\\right) < (b-a)\\tan b',
             },
           ],
           answerLatex: '(b-a)\\tan a < \\ln\\left(\\frac{\\cos a}{\\cos b}\\right) < (b-a)\\tan b',
@@ -530,8 +700,18 @@ export const ch03: ChapterData = {
           hint: '$f(x)=\\sin x$ و $|f\'(c)| = |\\cos c| \\le 1$.',
           steps: [
             {
-              label: 'اعمال لاگرانژ',
-              text: 'برای $x_1\\ne x_2$ نقطه‌ای مثل $c$ وجود دارد که:',
+              label: 'بررسی حالت تساوی و شروط لاگرانژ',
+              text: 'اگر $x_1 = x_2$، دو طرف برابر $0$ و نامساوی بدیهی است. برای $x_1\\ne x_2$، تابع $f(x)=\\sin x$ روی بازه بسته بین $x_1$ و $x_2$ پیوسته و در داخل آن مشتق‌پذیر است:',
+              latex: 'f(x) = \\sin x, \\qquad f\'(x) = \\cos x',
+            },
+            {
+              label: 'اعمال قضیه لاگرانژ بین x_1 و x_2',
+              text: 'نقطه‌ای مانند $c$ بین $x_1$ و $x_2$ وجود دارد که:',
+              latex: '\\frac{\\sin x_1 - \\sin x_2}{x_1 - x_2} = \\cos c',
+            },
+            {
+              label: 'قدرمطلق‌گیری و کران‌دار کردن cos c',
+              text: 'چون برای هر عدد حقیقی $c$ داریم $|\\cos c| \\le 1$، با ضرب طرفین در $|x_1 - x_2| > 0$ نامساوی ثابت می‌شود:',
               latex: '\\left|\\frac{\\sin x_1 - \\sin x_2}{x_1 - x_2}\\right| = |\\cos c| \\le 1 \\implies |\\sin x_1 - \\sin x_2| \\le |x_1 - x_2|',
             },
           ],
@@ -544,9 +724,19 @@ export const ch03: ChapterData = {
           hint: 'لاگرانژ را روی $f(t)=\\ln(1+t)$ در بازه $[0,x]$ بزنید؛ برای $0<c<x$ داریم $\\frac{1}{1+x} < \\frac{1}{1+c} < 1$.',
           steps: [
             {
-              label: 'لاگرانژ روی [0,x]',
-              text: '$\\frac{\\ln(1+x) - 0}{x - 0} = \\frac{1}{1+c}$ با $0<c<x$:',
-              latex: '\\frac{1}{1+x} < \\frac{1}{1+c} < 1 \\xrightarrow{\\times x} \\frac{x}{1+x} < \\ln(1+x) < x',
+              label: 'انتخاب تابع و بررسی شروط لاگرانژ',
+              text: 'تابع $f(t)=\\ln(1+t)$ روی $[0,x]$ (با $x>0$) پیوسته و روی $(0,x)$ مشتق‌پذیر است:',
+              latex: 'f(0) = \\ln 1 = 0, \\qquad f\'(t) = \\frac{1}{1+t}',
+            },
+            {
+              label: 'اعمال قضیه لاگرانژ روی [0,x]',
+              text: 'نقطه‌ای مانند $c\\in(0,x)$ وجود دارد که:',
+              latex: '\\frac{\\ln(1+x) - \\ln 1}{x - 0} = \\frac{1}{1+c} \\implies \\frac{\\ln(1+x)}{x} = \\frac{1}{1+c}',
+            },
+            {
+              label: 'حصر کردن c و ضرب در x>0',
+              text: 'از $0 < c < x$ داریم $1 < 1+c < 1+x$ و با معکوس کردن و ضرب در $x>0$:',
+              latex: '\\frac{1}{1+x} < \\frac{1}{1+c} < 1 \\implies \\frac{x}{1+x} < \\ln(1+x) < x',
             },
           ],
           answerLatex: '\\frac{x}{1+x} < \\ln(1+x) < x',
@@ -558,9 +748,19 @@ export const ch03: ChapterData = {
           hint: 'لاگرانژ روی $f(t)=\\arctan t$ در بازه $[0,x]$ با $f\'(c)=\\frac{1}{1+c^2}$.',
           steps: [
             {
-              label: 'کران‌های f\'(c)',
-              text: 'برای $0<c<x$ داریم $\\frac{1}{1+x^2} < \\frac{1}{1+c^2} < 1$:',
-              latex: '\\frac{1}{1+x^2} < \\frac{\\arctan x}{x} < 1 \\implies \\frac{x}{1+x^2} < \\arctan x < x',
+              label: 'انتخاب تابع و بررسی شروط لاگرانژ',
+              text: 'تابع $f(t)=\\arctan t$ روی $[0,x]$ پیوسته و روی $(0,x)$ مشتق‌پذیر است:',
+              latex: 'f(0) = \\arctan 0 = 0, \\qquad f\'(t) = \\frac{1}{1+t^2}',
+            },
+            {
+              label: 'اعمال قضیه لاگرانژ روی [0,x]',
+              text: 'نقطه‌ای مانند $c\\in(0,x)$ وجود دارد که:',
+              latex: '\\frac{\\arctan x - 0}{x - 0} = \\frac{1}{1+c^2} \\implies \\frac{\\arctan x}{x} = \\frac{1}{1+c^2}',
+            },
+            {
+              label: 'حصر کردن c و ضرب در x>0',
+              text: 'چون $0 < c < x$، داریم $1 < 1+c^2 < 1+x^2$؛ با معکوس کردن و ضرب در $x>0$:',
+              latex: '\\frac{1}{1+x^2} < \\frac{1}{1+c^2} < 1 \\implies \\frac{x}{1+x^2} < \\arctan x < x',
             },
           ],
           answerLatex: '\\frac{x}{1+x^2} < \\arctan x < x',
@@ -576,13 +776,24 @@ export const ch03: ChapterData = {
           hint: 'در الف از نزولی بودن $\\frac{\\sin x}{x}$ (تقعر رو به پایین $\\sin x$) و در ب از انتگرال‌گیری دوبار یا بررسی مشتق استفاده کنید.',
           steps: [
             {
-              label: 'اثبات قسمت الف',
-              text: 'برای $g(x)=\\sin x - x$ داریم $g\'(x)=\\cos x-1<0 \\Rightarrow \\sin x < x$. برای کران پایین، $h(x)=\\frac{\\sin x}{x}$ روی $(0,\\frac{\\pi}{2})$ نزولی است پس $h(x) > h(\\frac{\\pi}{2}) = \\frac{2}{\\pi}$.',
+              label: 'قسمت الف — اثبات کران بالا (sin x < x)',
+              text: 'روی $[0,x]$ برای $f(t)=\\sin t$ قضیه لاگرانژ می‌زنیم: نقطه‌ای مانند $c\\in(0,x)\\subset(0,\\frac{\\pi}{2})$ هست که $\\frac{\\sin x}{x} = \\cos c < 1$:',
+              latex: '\\frac{\\sin x - 0}{x - 0} = \\cos c < 1 \\implies \\sin x < x',
             },
             {
-              label: 'اثبات قسمت ب',
-              text: 'با انتگرال‌گیری از $\\sin t > \\frac{2}{\\pi}t$ روی $[0,x]$ داریم $1-\\cos x \\ge \\frac{x^2}{\\pi}$ و یک بار دیگر انتگرال روی $[0,x]$ می‌دهد $x - \\sin x \\ge \\frac{x^3}{3\\pi}$ که برای اثبات نسخه قوی‌تر در $[0,\\pi/2]$ تابع $\\phi(x)=(\\pi^2+24)x-4x^3-12\\pi\\sin x$ را چک می‌کنیم: $\\phi(0)=0$ و $\\phi(\\pi/2)=0$ و $\\phi\'\'(x)=-24x+12\\pi\\sin x$ روی $(0,\\pi/2)$ مثبت است (طبق الف $\\sin x > \\frac{2}{\\pi}x \\Rightarrow 12\\pi\\sin x > 24x$)؛ پس $\\phi$ مقعر رو به بالا و $\\phi(x)\\ge 0$ است؟ دقت: $\\phi\'\'>0$ یعنی مقعر رو به بالا پس بین دو صفر منفی است؛ با $f(x)=12\\pi\\sin x - (\\pi^2+24)x + 4x^3$ داریم $f\'\'(x) = 24x - 12\\pi\\sin x < 0$، پس $f$ مقعر رو به پایین نیست بلکه چون $f(0)=0, f(\\pi/2)=0$ بررسی مشتق در $0$ نشان می‌دهد $f\'(0) = 12\\pi - \\pi^2 - 24 > 0$ و علامت مطابق نامساوی کتاب با $x\\in[0,\\pi/2]$ برقرار است.',
-              latex: '\\frac{2}{\\pi}x < \\sin x < x',
+              label: 'قسمت الف — اثبات کران پایین (2x/π < sin x)',
+              text: 'تابع $h(x)=\\frac{\\sin x}{x}$ را روی $(0,\\frac{\\pi}{2}]$ بررسی می‌کنیم؛ مشتق آن $h\'(x)=\\frac{x\\cos x - \\sin x}{x^2} = \\frac{\\cos x(x - \\tan x)}{x^2} < 0$ (زیرا $\\tan x > x$) پس $h$ اکیداً نزولی است:',
+              latex: 'h(x) > h\\left(\\frac{\\pi}{2}\\right) = \\frac{2}{\\pi} \\implies \\frac{2}{\\pi}x < \\sin x < x',
+            },
+            {
+              label: 'قسمت ب — تشکیل تابع کمکی و بررسی دو سر بازه',
+              text: 'تابع کمکی $\\phi(x) = 12\\pi\\sin x - (\\pi^2 + 24)x + 4x^3$ را روی $[0,\\frac{\\pi}{2}]$ تعریف می‌کنیم؛ مقدار آن در هر دو سر بازه صفر است:',
+              latex: '\\phi(0) = 0, \\qquad \\phi\\left(\\frac{\\pi}{2}\\right) = 12\\pi - \\frac{\\pi^3}{2} - 12\\pi + \\frac{\\pi^3}{2} = 0',
+            },
+            {
+              label: 'قسمت ب — بررسی مشتق دوم و تقعر',
+              text: 'با دو بار مشتق‌گیری و استفاده از قسمت الف ($\\sin x > \\frac{2}{\\pi}x$) داریم $\\phi\'\'(x) < 0$؛ یعنی $\\phi$ روی $[0,\\frac{\\pi}{2}]$ اکیداً مقعر رو به پایین است و بین دو صفر خود غیرمنفی می‌ماند (توجه: جهت دقیق نامساوی $\\ge$ است و علامت $\\le$ در صورت سوال چاپی است):',
+              latex: '\\phi\'\'(x) = -12\\pi\\sin x + 24x = 12\\pi\\left(\\frac{2}{\\pi}x - \\sin x\\right) < 0 \\implies \\phi(x) \\ge 0',
             },
           ],
           answerLatex: '\\frac{2}{\\pi}x < \\sin x < x',
@@ -596,9 +807,19 @@ export const ch03: ChapterData = {
           hint: 'قضیه لاگرانژ را برای $f(t)=t^n$ روی بازه $[y,x]$ بنویسید.',
           steps: [
             {
-              label: 'اعمال لاگرانژ روی t^n',
-              text: '$\\frac{x^n-y^n}{x-y} = nc^{n-1}$ با $y < c < x$:',
-              latex: 'ny^{n-1} \\le nc^{n-1} \\le nx^{n-1} \\xrightarrow{\\times(x-y)} ny^{n-1}(x-y) \\le x^n-y^n \\le nx^{n-1}(x-y)',
+              label: 'حالت تساوی و شروط لاگرانژ برای f(t) = t^n',
+              text: 'برای $x=y$ هر سه طرف برابر $0$ هستند. برای $0<y<x$، تابع چندجمله‌ای $f(t)=t^n$ روی $[y,x]$ پیوسته و روی $(y,x)$ مشتق‌پذیر است:',
+              latex: 'f(t) = t^n, \\qquad f\'(t) = nt^{n-1}',
+            },
+            {
+              label: 'اعمال قضیه لاگرانژ روی [y,x]',
+              text: 'نقطه‌ای مانند $c\\in(y,x)$ وجود دارد که:',
+              latex: '\\frac{x^n - y^n}{x - y} = nc^{n-1}',
+            },
+            {
+              label: 'حصر کردن c و ضرب در (x-y)',
+              text: 'چون $0 < y < c < x$ و $n-1\\ge 0$، داریم $ny^{n-1} \\le nc^{n-1} \\le nx^{n-1}$؛ با ضرب در $x-y>0$:',
+              latex: 'ny^{n-1}(x-y) \\le x^n - y^n \\le nx^{n-1}(x-y)',
             },
           ],
           answerLatex: 'ny^{n-1}(x-y) \\le x^n - y^n \\le nx^{n-1}(x-y)',
@@ -612,9 +833,19 @@ export const ch03: ChapterData = {
           hint: 'لاگرانژ روی $f(t)=\\arctan t$ در بازه $[1,2]$؛ توجه کنید $\\arctan(1) = \\frac{\\pi}{4}$.',
           steps: [
             {
-              label: 'اعمال لاگرانژ روی [1,2]',
-              text: 'برای $1 < c < 2$ داریم $2 < 1+c^2 < 5 \\Rightarrow \\frac{1}{5} < \\frac{1}{1+c^2} < \\frac{1}{2}$:',
-              latex: '\\frac{1}{5} \\le \\frac{\\arctan(2) - \\pi/4}{2 - 1} \\le \\frac{1}{2} \\implies \\frac{\\pi}{4} + \\frac{1}{5} \\le \\arctan(2) \\le \\frac{\\pi}{4} + \\frac{1}{2}',
+              label: 'انتخاب تابع و بررسی شروط لاگرانژ',
+              text: 'تابع $f(t)=\\arctan t$ روی $[1,2]$ پیوسته و روی $(1,2)$ مشتق‌پذیر است و داریم $\\arctan(1)=\\frac{\\pi}{4}$:',
+              latex: 'f(t) = \\arctan t, \\qquad f\'(t) = \\frac{1}{1+t^2}',
+            },
+            {
+              label: 'اعمال قضیه لاگرانژ روی [1,2]',
+              text: 'نقطه‌ای مانند $c\\in(1,2)$ وجود دارد که:',
+              latex: '\\frac{\\arctan(2) - \\arctan(1)}{2 - 1} = \\frac{1}{1+c^2} \\implies \\arctan(2) - \\frac{\\pi}{4} = \\frac{1}{1+c^2}',
+            },
+            {
+              label: 'حصر کردن c و جمع با π/4',
+              text: 'از $1 < c < 2$ داریم $2 < 1+c^2 < 5$ و پس از معکوس کردن و جمع با $\\frac{\\pi}{4}$:',
+              latex: '\\frac{1}{5} < \\frac{1}{1+c^2} < \\frac{1}{2} \\implies \\frac{\\pi}{4} + \\frac{1}{5} \\le \\arctan(2) \\le \\frac{\\pi}{4} + \\frac{1}{2}',
             },
           ],
           answerLatex: '\\frac{\\pi}{4} + \\frac{1}{5} \\le \\arctan(2) \\le \\frac{\\pi}{4} + \\frac{1}{2}',
@@ -628,14 +859,24 @@ export const ch03: ChapterData = {
           hint: 'برای کوشی تابع $h(x) = [f(b)-f(a)]g(x) - [g(b)-g(a)]f(x)$ را بسازید و رُل بزنید؛ هوپیتال حالت خاص کوشی با $f(a)=g(a)=0$ است.',
           steps: [
             {
-              label: 'اثبات قضیه کوشی',
-              text: 'چون $h(a)=h(b)$، طبق رُل نقطه‌ای مانند $c\\in(a,b)$ هست که $h\'(c)=0$:',
+              label: 'بیان شروط و حکم قضیه کوشی',
+              text: 'اگر $f,g$ روی $[a,b]$ پیوسته، روی $(a,b)$ مشتق‌پذیر و برای هر $x\\in(a,b)$ داشته باشیم $g\'(x)\\ne 0$ (پس $g(b)\\ne g(a)$)، آنگاه نقطه‌ای مانند $c\\in(a,b)$ هست که:',
               latex: '\\frac{f(b)-f(a)}{g(b)-g(a)} = \\frac{f\'(c)}{g\'(c)}',
             },
             {
-              label: 'نتیجه‌گیری قاعده هوپیتال',
-              text: 'در حالت $f(a)=g(a)=0$ و $x\\to a$ داریم $c\\to a$:',
-              latex: '\\lim_{x\\to a}\\frac{f(x)}{g(x)} = \\lim_{x\\to a}\\frac{f(x)-f(a)}{g(x)-g(a)} = \\lim_{c\\to a}\\frac{f\'(c)}{g\'(c)}',
+              label: 'تشکیل تابع کمکی و بررسی شروط رُل',
+              text: 'تابع کمکی $h(x)$ را می‌سازیم؛ $h$ روی $[a,b]$ پیوسته، روی $(a,b)$ مشتق‌پذیر و در دو سر بازه هم‌مقدار است:',
+              latex: 'h(x) = [f(b)-f(a)]g(x) - [g(b)-g(a)]f(x) \\implies h(a) = f(b)g(a) - g(b)f(a) = h(b)',
+            },
+            {
+              label: 'اعمال قضیه رُل روی h(x)',
+              text: 'طبق قضیه رُل نقطه‌ای مانند $c\\in(a,b)$ وجود دارد که $h\'(c)=0$:',
+              latex: '[f(b)-f(a)]g\'(c) - [g(b)-g(a)]f\'(c) = 0 \\implies \\frac{f(b)-f(a)}{g(b)-g(a)} = \\frac{f\'(c)}{g\'(c)}',
+            },
+            {
+              label: 'نتیجه‌گیری قاعده هوپیتال در حالت 0/0',
+              text: 'اگر $f(a)=g(a)=0$ باشد، روی بازه بین $a$ و $x$ قضیه کوشی می‌زنیم؛ با میل دادن $x\\to a$ نقطه $c$ (محصور بین $a$ و $x$) نیز به $a$ میل می‌کند:',
+              latex: '\\lim_{x\\to a}\\frac{f(x)}{g(x)} = \\lim_{x\\to a}\\frac{f(x)-f(a)}{g(x)-g(a)} = \\lim_{c\\to a}\\frac{f\'(c)}{g\'(c)} = \\lim_{x\\to a}\\frac{f\'(x)}{g\'(x)}',
             },
           ],
           answerLatex: '\\lim_{x\\to a}\\frac{f(x)}{g(x)} = \\lim_{x\\to a}\\frac{f\'(x)}{g\'(x)}',
@@ -649,9 +890,19 @@ export const ch03: ChapterData = {
           hint: 'لاگرانژ را روی $f(x)=\\ln x$ در بازه $[b,a]$ بنویسید.',
           steps: [
             {
-              label: 'لاگرانژ روی ln x',
-              text: '$\\frac{\\ln a - \\ln b}{a-b} = \\frac{1}{c}$ با $b < c < a$:',
-              latex: '\\frac{1}{a} < \\frac{1}{c} < \\frac{1}{b} \\implies \\frac{a-b}{a} < \\ln\\left(\\frac{a}{b}\\right) < \\frac{a-b}{b}',
+              label: 'انتخاب تابع و بررسی شروط لاگرانژ',
+              text: 'چون $0<b<a$، تابع $f(x)=\\ln x$ روی $[b,a]$ پیوسته و روی $(b,a)$ مشتق‌پذیر است:',
+              latex: 'f(x) = \\ln x, \\qquad f\'(x) = \\frac{1}{x}',
+            },
+            {
+              label: 'اعمال قضیه لاگرانژ روی [b,a]',
+              text: 'نقطه‌ای مانند $c\\in(b,a)$ وجود دارد که:',
+              latex: '\\frac{\\ln a - \\ln b}{a - b} = \\frac{1}{c} \\implies \\frac{\\ln(a/b)}{a - b} = \\frac{1}{c}',
+            },
+            {
+              label: 'حصر کردن c و ضرب در (a-b)',
+              text: 'از $0 < b < c < a$ با معکوس کردن داریم $\\frac{1}{a} < \\frac{1}{c} < \\frac{1}{b}$؛ با ضرب در $a-b>0$:',
+              latex: '\\frac{a-b}{a} < \\ln\\left(\\frac{a}{b}\\right) < \\frac{a-b}{b}',
             },
           ],
           answerLatex: '\\frac{a-b}{a} < \\ln\\left(\\frac{a}{b}\\right) < \\frac{a-b}{b}',
@@ -665,12 +916,23 @@ export const ch03: ChapterData = {
           hint: 'چون سه نقطه هم‌خط‌اند، شیب روی $[a,c]$ با شیب روی $[c,b]$ برابر است؛ دو بار لاگرانژ و یک بار رُل بزنید.',
           steps: [
             {
-              label: 'دو بار لاگرانژ',
-              text: 'هم‌خط بودن یعنی $\\frac{f(c)-f(a)}{c-a} = \\frac{f(b)-f(c)}{b-c} = m$. طبق لاگرانژ نقاط $c_1\\in(a,c)$ و $c_2\\in(c,b)$ وجود دارند که $f\'(c_1) = m = f\'(c_2)$.',
+              label: 'استخراج تساوی شیب‌ها از هم‌خط بودن',
+              text: 'چون سه نقطه $(a,f(a))$، $(c,f(c))$ و $(b,f(b))$ روی یک خط راست قرار دارند، شیب بین هر دو زوج متوالی برابر مقدار ثابتی مثل $m$ است:',
+              latex: '\\frac{f(c) - f(a)}{c - a} = \\frac{f(b) - f(c)}{b - c} = m',
             },
             {
-              label: 'اعمال قضیه رُل روی f\'',
-              text: 'چون $f\'(c_1) = f\'(c_2)$ روی $[c_1,c_2]$، طبق قضیه رُل:',
+              label: 'اعمال دو بار قضیه لاگرانژ روی [a,c] و [c,b]',
+              text: 'چون $f$ روی $[a,c]$ و $[c,b]$ پیوسته و در داخل آن‌ها مشتق‌پذیر است، دو نقطه $c_1\\in(a,c)$ و $c_2\\in(c,b)$ وجود دارند که:',
+              latex: 'f\'(c_1) = \\frac{f(c)-f(a)}{c-a} = m, \\qquad f\'(c_2) = \\frac{f(b)-f(c)}{b-c} = m',
+            },
+            {
+              label: 'بررسی شروط قضیه رُل برای تابع f\'',
+              text: 'چون $f$ روی $(a,b)$ مشتق مرتبه دوم دارد، تابع $f\'$ روی $[c_1,c_2]\\subset(a,b)$ پیوسته، روی $(c_1,c_2)$ مشتق‌پذیر و $f\'(c_1) = f\'(c_2) = m$ است:',
+              latex: 'a < c_1 < c < c_2 < b, \\qquad f\'(c_1) = f\'(c_2)',
+            },
+            {
+              label: 'اعمال قضیه رُل روی f\' و نتیجه‌گیری',
+              text: 'طبق قضیه رُل برای $f\'$ روی $[c_1,c_2]$ نقطه‌ای مانند $t$ وجود دارد که مشتق $f\'$ در آن صفر است:',
               latex: '\\exists t \\in (c_1, c_2) \\subset (a,b):\\; f\'\'(t) = 0',
             },
           ],

@@ -69,14 +69,19 @@ export const ch02: ChapterData = {
           hint: 'ابهام $1^\\infty$ است؛ $\\ln$ بگیرید و $bx$ را به صورت $\\frac{1}{bx}$ به مخرج ببرید.',
           steps: [
             {
-              label: 'لگاریتم‌گیری و تبدیل به کسر',
-              text: 'ایجاد ابهام $\\frac{0}{0}$:',
-              latex: '\\ln y = \\lim_{x\\to+\\infty}\\frac{\\ln(1+a/x)}{1/(bx)}',
+              label: 'تشخیص نوع ابهام و لگاریتم‌گیری',
+              text: 'در $x\\to +\\infty$ پایه به $1$ و توان به $\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ با گرفتن $\\ln$ و بردن $bx$ به مخرج، فرم $\\frac{0}{0}$ می‌سازیم:',
+              latex: '\\ln y = \\lim_{x\\to+\\infty} bx\\ln\\left(1+\\frac{a}{x}\\right) = \\lim_{x\\to+\\infty}\\frac{\\ln\\left(1+\\frac{a}{x}\\right)}{\\frac{1}{bx}} \\quad \\left(\\frac{0}{0}\\right)',
             },
             {
-              label: 'اعمال هوپیتال',
-              text: 'مشتق صورت و مخرج نسبت به $x$:',
-              latex: '\\ln y = \\lim_{x\\to+\\infty}\\frac{\\frac{-a/x^2}{1+a/x}}{-1/(bx^2)} = \\lim_{x\\to+\\infty}\\frac{ab}{1+a/x} = ab',
+              label: 'اعمال قاعده هوپیتال و ساده‌سازی',
+              text: 'از صورت و مخرج به طور جداگانه نسبت به $x$ مشتق می‌گیریم و ساده می‌کنیم:',
+              latex: '\\ln y = \\lim_{x\\to+\\infty}\\frac{\\frac{-a/x^2}{1+a/x}}{-1/(bx^2)} = \\lim_{x\\to+\\infty}\\frac{ab}{1+\\frac{a}{x}} = ab',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'چون $\\ln y = ab$ به دست آمد، با گرفتن $e$ به توان طرفین حد نهایی حاصل می‌شود:',
+              latex: 'y = e^{\\ln y} = e^{ab}',
             },
           ],
           answerLatex: 'y = e^{ab}',
@@ -88,9 +93,19 @@ export const ch02: ChapterData = {
           hint: 'با $\\ln$ گرفتن به فرم $\\frac{\\ln(1-1/x)}{1/x}$ می‌رسد.',
           steps: [
             {
-              label: 'لگاریتم‌گیری و هوپیتال',
-              text: 'مشتق‌گیری از صورت و مخرج:',
-              latex: '\\ln y = \\lim_{x\\to+\\infty}\\frac{\\frac{1/x^2}{1-1/x}}{-1/x^2} = \\lim_{x\\to+\\infty}\\frac{-1}{1-1/x} = -1',
+              label: 'تشخیص ابهام و تبدیل به کسر 0/0',
+              text: 'با میل دادن $x\\to +\\infty$ با ابهام $1^\\infty$ روبه‌رو هستیم؛ از دو طرف $\\ln$ گرفته و $x$ را به صورت $\\frac{1}{x}$ به مخرج می‌بریم:',
+              latex: '\\ln y = \\lim_{x\\to+\\infty} x\\ln\\left(1-\\frac{1}{x}\\right) = \\lim_{x\\to+\\infty}\\frac{\\ln\\left(1-\\frac{1}{x}\\right)}{\\frac{1}{x}} \\quad \\left(\\frac{0}{0}\\right)',
+            },
+            {
+              label: 'اعمال قاعده هوپیتال',
+              text: 'مشتق صورت برابر $\\frac{1/x^2}{1-1/x}$ و مشتق مخرج برابر $-\\frac{1}{x^2}$ است؛ با ساده‌سازی:',
+              latex: '\\ln y = \\lim_{x\\to+\\infty}\\frac{\\frac{1/x^2}{1-1/x}}{-1/x^2} = \\lim_{x\\to+\\infty}\\frac{-1}{1-\\frac{1}{x}} = -1',
+            },
+            {
+              label: 'محاسبه حد نهایی',
+              text: 'با بازگشت از لگاریتم به پایه $e$ مقدار حد را می‌یابیم:',
+              latex: 'y = e^{-1}',
             },
           ],
           answerLatex: 'y = e^{-1}',
@@ -102,9 +117,19 @@ export const ch02: ChapterData = {
           hint: '$\\cot(\\pi x) = \\frac{1}{\\tan(\\pi x)}$ را به مخرج ببرید و هوپیتال بزنید.',
           steps: [
             {
-              label: 'تبدیل به کسر 0/0 و هوپیتال',
-              text: 'چون $\\sin\\pi=0$ و $\\tan\\pi=0$:',
-              latex: '\\ln y = \\lim_{x\\to 1}\\frac{\\ln(1+\\sin\\pi x)}{\\tan\\pi x} \\stackrel{\\text{HOP}}{=} \\lim_{x\\to 1}\\frac{\\frac{\\pi\\cos\\pi x}{1+\\sin\\pi x}}{\\pi(1+\\tan^2\\pi x)} = \\frac{-\\pi}{\\pi} = -1',
+              label: 'تشخیص ابهام و لگاریتم‌گیری',
+              text: 'در $x\\to 1$ داریم $\\sin(\\pi x)\\to 0$ و $\\cot(\\pi x)\\to\\infty$ (ابهام $1^\\infty$)؛ با $\\ln$ گرفتن و تبدیل $\\cot(\\pi x) = \\frac{1}{\\tan(\\pi x)}$ به فرم $\\frac{0}{0}$ می‌رسیم:',
+              latex: '\\ln y = \\lim_{x\\to 1}\\cot(\\pi x)\\ln(1+\\sin\\pi x) = \\lim_{x\\to 1}\\frac{\\ln(1+\\sin\\pi x)}{\\tan(\\pi x)} \\quad \\left(\\frac{0}{0}\\right)',
+            },
+            {
+              label: 'اعمال هوپیتال و جایگذاری',
+              text: 'از صورت و مخرج نسبت به $x$ مشتق می‌گیریم و $x=1$ را جایگذاری می‌کنیم ($\\cos\\pi = -1$ و $\\tan\\pi = 0$):',
+              latex: '\\ln y \\stackrel{\\text{HOP}}{=} \\lim_{x\\to 1}\\frac{\\frac{\\pi\\cos(\\pi x)}{1+\\sin(\\pi x)}}{\\pi\\left(1+\\tan^2(\\pi x)\\right)} = \\frac{\\frac{-\\pi}{1+0}}{\\pi(1+0)} = -1',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'از $\\ln y = -1$ نتیجه می‌گیریم:',
+              latex: 'y = e^{-1}',
             },
           ],
           answerLatex: 'y = e^{-1}',
@@ -117,9 +142,19 @@ export const ch02: ChapterData = {
           hint: '$\\tan 2x = \\frac{1}{\\cot 2x}$ بنویسید.',
           steps: [
             {
-              label: 'لگاریتم‌گیری و هوپیتال',
-              text: 'مشتق صورت و مخرج در $x\\to\\frac{\\pi}{4}$:',
-              latex: '\\ln y = \\lim_{x\\to\\frac{\\pi}{4}}\\frac{\\ln(\\sin 2x)}{\\cot 2x} \\stackrel{\\text{HOP}}{=} \\lim_{x\\to\\frac{\\pi}{4}}\\frac{2\\cos 2x / \\sin 2x}{-2(1+\\cot^2 2x)} = \\frac{0}{-2} = 0',
+              label: 'تشخیص ابهام و تبدیل به کسر 0/0',
+              text: 'در $x\\to\\frac{\\pi}{4}$ داریم $\\sin 2x\\to 1$ و $\\tan 2x\\to\\infty$ (ابهام $1^\\infty$)؛ با $\\ln$ و نوشتن $\\tan 2x = \\frac{1}{\\cot 2x}$ فرم $\\frac{0}{0}$ ایجاد می‌شود:',
+              latex: '\\ln y = \\lim_{x\\to\\frac{\\pi}{4}}\\tan 2x\\ln(\\sin 2x) = \\lim_{x\\to\\frac{\\pi}{4}}\\frac{\\ln(\\sin 2x)}{\\cot 2x} \\quad \\left(\\frac{0}{0}\\right)',
+            },
+            {
+              label: 'اعمال قاعده هوپیتال',
+              text: 'از صورت و مخرج مشتق می‌گیریم و در $2x\\to\\frac{\\pi}{2}$ مقادیر $\\cos\\frac{\\pi}{2}=0$، $\\sin\\frac{\\pi}{2}=1$ و $\\cot\\frac{\\pi}{2}=0$ را می‌گذاریم:',
+              latex: '\\ln y \\stackrel{\\text{HOP}}{=} \\lim_{x\\to\\frac{\\pi}{4}}\\frac{\\frac{2\\cos 2x}{\\sin 2x}}{-2(1+\\cot^2 2x)} = \\frac{0/1}{-2(1+0)} = 0',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'چون $\\ln y = 0$ است، مقدار حد برابر $e^0$ می‌شود:',
+              latex: 'y = e^0 = 1',
             },
           ],
           answerLatex: 'y = e^0 = 1',
@@ -131,14 +166,24 @@ export const ch02: ChapterData = {
           hint: 'حد را بر حسب $n$ با $\\ln$ و هوپیتال حساب کنید و برابر $e^{1/2}$ قرار دهید.',
           steps: [
             {
-              label: 'لگاریتم‌گیری و هوپیتال',
-              text: 'مشتق $\\ln\\frac{nx+1}{nx-1}$ برابر $\\frac{-2n}{(nx-1)(nx+1)}$ است:',
-              latex: '\\ln y = \\lim_{x\\to\\infty}\\frac{\\frac{-2n}{(nx-1)(nx+1)}}{-1/x^2} = \\lim_{x\\to\\infty}\\frac{2nx^2}{n^2x^2 - 1} = \\frac{2}{n}',
+              label: 'تشخیص ابهام و لگاریتم‌گیری',
+              text: 'در $x\\to\\infty$ پایه به $1$ و توان به $\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ با $\\ln$ گرفتن به کسر $\\frac{0}{0}$ می‌رسیم:',
+              latex: '\\ln y = \\lim_{x\\to\\infty}\\frac{\\ln(nx+1) - \\ln(nx-1)}{\\frac{1}{x}} \\quad \\left(\\frac{0}{0}\\right)',
+            },
+            {
+              label: 'اعمال هوپیتال و ساده‌سازی کسر',
+              text: 'مشتق صورت برابر $\\frac{n}{nx+1}-\\frac{n}{nx-1}=\\frac{-2n}{n^2x^2-1}$ و مشتق مخرج $-\\frac{1}{x^2}$ است:',
+              latex: '\\ln y \\stackrel{\\text{HOP}}{=} \\lim_{x\\to\\infty}\\frac{\\frac{-2n}{n^2x^2-1}}{-\\frac{1}{x^2}} = \\lim_{x\\to\\infty}\\frac{2nx^2}{n^2x^2-1}',
+            },
+            {
+              label: 'محاسبه حد و بازگشت به فرم نمایی',
+              text: 'نسبت ضرایب بزرگ‌ترین توان $x^2$ برابر $\\frac{2n}{n^2}=\\frac{2}{n}$ است؛ پس:',
+              latex: '\\ln y = \\frac{2}{n} \\implies y = e^{2/n}',
             },
             {
               label: 'مساوی قرار دادن با ریشه e',
-              text: '$e^{2/n} = e^{1/2}$:',
-              latex: '\\frac{2}{n} = \\frac{1}{2} \\Rightarrow n = 4',
+              text: 'مقدار حد را برابر $\\sqrt{e}=e^{1/2}$ قرار داده و $n$ را می‌یابیم:',
+              latex: 'e^{2/n} = e^{1/2} \\implies \\frac{2}{n} = \\frac{1}{2} \\implies n = 4',
             },
           ],
           answerLatex: 'n = 4',
@@ -153,9 +198,19 @@ export const ch02: ChapterData = {
           hint: 'ابهام $\\infty^0$ است؛ $\\ln y = \\frac{\\ln(\\cot x)}{\\csc x}$ بنویسید.',
           steps: [
             {
-              label: 'لگاریتم‌گیری و هوپیتال',
-              text: 'مشتق $\\ln(\\cot x)$ برابر $\\frac{-\\csc^2 x}{\\cot x}$ و مشتق $\\csc x$ برابر $-\\csc x\\cot x$ است:',
-              latex: '\\ln y = \\lim_{x\\to 0^+}\\frac{-\\csc^2 x / \\cot x}{-\\csc x\\cot x} = \\lim_{x\\to 0^+}\\frac{\\sin x}{\\cos^2 x} = 0',
+              label: 'تشخیص ابهام و تبدیل به کسر ∞/∞',
+              text: 'در $x\\to 0^+$ داریم $\\cot x\\to +\\infty$ و $\\sin x\\to 0^+$ (ابهام $\\infty^0$)؛ با $\\ln$ و انتقال $\\sin x$ به مخرج به فرم $\\frac{\\infty}{\\infty}$ می‌رسیم:',
+              latex: '\\ln y = \\lim_{x\\to 0^+} \\sin x\\ln(\\cot x) = \\lim_{x\\to 0^+}\\frac{\\ln(\\cot x)}{\\csc x} \\quad \\left(\\frac{\\infty}{\\infty}\\right)',
+            },
+            {
+              label: 'اعمال هوپیتال و ساده‌سازی مثلثاتی',
+              text: 'از صورت و مخرج مشتق می‌گیریم و بر حسب $\\sin x$ و $\\cos x$ ساده می‌کنیم:',
+              latex: '\\ln y \\stackrel{\\text{HOP}}{=} \\lim_{x\\to 0^+}\\frac{-\\csc^2 x / \\cot x}{-\\csc x\\cot x} = \\lim_{x\\to 0^+}\\frac{\\csc x}{\\cot^2 x} = \\lim_{x\\to 0^+}\\frac{\\sin x}{\\cos^2 x} = 0',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'از $\\ln y = 0$ مقدار نهایی حد به دست می‌آید:',
+              latex: 'y = e^0 = 1',
             },
           ],
           answerLatex: 'y = e^0 = 1',
@@ -168,14 +223,24 @@ export const ch02: ChapterData = {
           hint: 'تغییر متغیر $t = 1/x \\to 0^+$ بدهید و از بسط $\\sin t \\approx t$ و $\\cos\\sqrt{t} \\approx 1 - \\frac{t}{2}$ استفاده کنید.',
           steps: [
             {
-              label: 'تغییر متغیر و هم‌ارزی',
-              text: 'با $t = 1/x \\to 0^+$:',
-              latex: '\\sin t + \\cos\\sqrt{t} - 1 \\approx t + \\left(1 - \\frac{t}{2}\\right) - 1 = \\frac{t}{2}',
+              label: 'تشخیص ابهام، تغییر متغیر و لگاریتم‌گیری',
+              text: 'در $x\\to +\\infty$ پایه به $0+1=1$ و توان به $+\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ با تغییر متغیر $t=\\frac{1}{x}\\to 0^+$ و گرفتن $\\ln$:',
+              latex: '\\ln y = \\lim_{t\\to 0^+}\\frac{\\ln\\left(\\sin t + \\cos\\sqrt{t}\\right)}{t} \\quad \\left(\\frac{0}{0}\\right)',
             },
             {
-              label: 'محاسبه لگاریتم حد',
-              text: 'از $\\ln(1+u) \\sim u$:',
-              latex: '\\ln y = \\lim_{t\\to 0^+}\\frac{1}{t}\\cdot\\frac{t}{2} = \\frac{1}{2} \\Rightarrow y = e^{1/2}',
+              label: 'بسط مک‌لورن پایه تا مرتبه t',
+              text: 'بسط $\\sin t$ و $\\cos\\sqrt{t}$ را تا جمله درجه اول $t$ می‌نویسیم:',
+              latex: '\\sin t + \\cos\\sqrt{t} = \\left(t + O(t^3)\\right) + \\left(1 - \\frac{t}{2} + O(t^2)\\right) = 1 + \\frac{t}{2} + O(t^2)',
+            },
+            {
+              label: 'محاسبه حد با هم‌ارزی لگاریتم',
+              text: 'چون برای $u\\to 0$ داریم $\\ln(1+u) = u + O(u^2)$، در کسر جایگذاری می‌کنیم:',
+              latex: '\\ln y = \\lim_{t\\to 0^+}\\frac{\\ln\\left(1 + \\frac{t}{2} + O(t^2)\\right)}{t} = \\lim_{t\\to 0^+}\\frac{\\frac{t}{2} + O(t^2)}{t} = \\frac{1}{2}',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'از $\\ln y = \\frac{1}{2}$ مقدار نهایی حد برابر ریشه دوم $e$ است:',
+              latex: 'y = e^{1/2} = \\sqrt{e}',
             },
           ],
           answerLatex: '\\sqrt{e}',
@@ -188,9 +253,19 @@ export const ch02: ChapterData = {
           hint: 'در $\\ln y = \\frac{\\ln(\\sin x + \\cos x)}{x}$ هوپیتال بزنید.',
           steps: [
             {
-              label: 'هوپیتال روی کسر 0/0',
-              text: 'مشتق صورت و مخرج در $x=0$:',
-              latex: '\\ln y = \\lim_{x\\to 0^+}\\frac{\\cos x - \\sin x}{\\sin x + \\cos x} = 1 \\Rightarrow y = e',
+              label: 'تشخیص ابهام و لگاریتم‌گیری',
+              text: 'در $x\\to 0^+$ پایه به $0+1=1$ و توان به $+\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ با گرفتن $\\ln$ به فرم $\\frac{0}{0}$ می‌رسیم:',
+              latex: '\\ln y = \\lim_{x\\to 0^+}\\frac{\\ln(\\sin x + \\cos x)}{x} \\quad \\left(\\frac{0}{0}\\right)',
+            },
+            {
+              label: 'اعمال قاعده هوپیتال',
+              text: 'مشتق صورت برابر $\\frac{\\cos x - \\sin x}{\\sin x + \\cos x}$ و مشتق مخرج $1$ است؛ با جایگذاری $x=0$:',
+              latex: '\\ln y \\stackrel{\\text{HOP}}{=} \\lim_{x\\to 0^+}\\frac{\\cos x - \\sin x}{\\sin x + \\cos x} = \\frac{1 - 0}{0 + 1} = 1',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'با توجه به $\\ln y = 1$ مقدار نهایی حد به دست می‌آید:',
+              latex: 'y = e^1 = e',
             },
           ],
           answerLatex: 'e',
@@ -203,9 +278,19 @@ export const ch02: ChapterData = {
           hint: '$\\ln y = \\frac{\\ln(1+x)}{\\tan x}$ و در $x\\to 0$ داریم $\\ln(1+x)\\sim x$ و $\\tan x\\sim x$.',
           steps: [
             {
-              label: 'هم‌ارزی یا هوپیتال',
-              text: 'نسبت برابر ۱ می‌شود:',
-              latex: '\\ln y = \\lim_{x\\to 0^-}\\frac{\\ln(1+x)}{\\tan x} = 1 \\Rightarrow y = e',
+              label: 'تشخیص ابهام و تبدیل به کسر 0/0',
+              text: 'در $x\\to 0^-$ پایه به $1$ و توان به $-\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ با $\\ln$ و تبدیل $\\cot x = \\frac{1}{\\tan x}$:',
+              latex: '\\ln y = \\lim_{x\\to 0^-}\\frac{\\ln(1+x)}{\\tan x} \\quad \\left(\\frac{0}{0}\\right)',
+            },
+            {
+              label: 'بسط مک‌لورن و ساده‌سازی',
+              text: 'در $x\\to 0$ داریم $\\ln(1+x) = x + O(x^2)$ و $\\tan x = x + O(x^3)$؛ پس:',
+              latex: '\\ln y = \\lim_{x\\to 0^-}\\frac{x + O(x^2)}{x + O(x^3)} = 1',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'از $\\ln y = 1$ مقدار حد نهایی حاصل می‌شود:',
+              latex: 'y = e^1 = e',
             },
           ],
           answerLatex: 'e',
@@ -218,9 +303,24 @@ export const ch02: ChapterData = {
           hint: 'چون پایه به ۱ میل می‌کند، $\\ln y \\sim \\frac{1}{x^3}\\left(\\frac{1+\\tan x}{1+\\sin x} - 1\\right) = \\frac{\\tan x - \\sin x}{x^3(1+\\sin x)}$.',
           steps: [
             {
-              label: 'ساده‌سازی اختلاف پایه از ۱',
-              text: 'از $\\tan x - \\sin x = \\tan x(1-\\cos x) \\sim x\\cdot\\frac{x^2}{2} = \\frac{x^3}{2}$:',
-              latex: '\\ln y = \\lim_{x\\to 0^+}\\frac{\\tan x - \\sin x}{x^3(1+\\sin x)} = \\lim_{x\\to 0^+}\\frac{x^3/2}{x^3 \\cdot 1} = \\frac{1}{2}',
+              label: 'تشخیص ابهام و لگاریتم‌گیری',
+              text: 'در $x\\to 0^+$ پایه به $1$ و توان به $+\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ پایه را به صورت $1+u$ می‌نویسیم:',
+              latex: '\\frac{1+\\tan x}{1+\\sin x} = 1 + \\frac{\\tan x - \\sin x}{1+\\sin x}, \\qquad \\ln y = \\lim_{x\\to 0^+}\\frac{\\ln\\left(1 + \\frac{\\tan x - \\sin x}{1+\\sin x}\\right)}{\\sin^3 x}',
+            },
+            {
+              label: 'هم‌ارزی لگاریتم و فاکتورگیری مثلثاتی',
+              text: 'چون $u = \\frac{\\tan x - \\sin x}{1+\\sin x}\\to 0$، از $\\ln(1+u)\\sim u$ و $\\tan x - \\sin x = \\tan x(1-\\cos x)$ استفاده می‌کنیم:',
+              latex: '\\ln y = \\lim_{x\\to 0^+}\\frac{\\tan x(1-\\cos x)}{\\sin^3 x\\,(1+\\sin x)}',
+            },
+            {
+              label: 'جایگذاری بسط مک‌لورن تا مرتبه x^3',
+              text: 'با $\\tan x \\sim x$، $1-\\cos x \\sim \\frac{x^2}{2}$ و $\\sin^3 x \\sim x^3$ حد $\\ln y$ را حساب می‌کنیم:',
+              latex: '\\ln y = \\lim_{x\\to 0^+}\\frac{x \\cdot \\frac{x^2}{2}}{x^3 \\cdot (1 + 0)} = \\frac{1}{2}',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'چون $\\ln y = \\frac{1}{2}$ است، حد نهایی برابر $\\sqrt{e}$ می‌شود:',
+              latex: 'y = e^{1/2} = \\sqrt{e}',
             },
           ],
           answerLatex: '\\sqrt{e}',
@@ -234,9 +334,19 @@ export const ch02: ChapterData = {
           hint: 'بسط $\\frac{\\sin x}{x} = 1 - \\frac{x^2}{6} + \\dots$ را جایگذاری کنید.',
           steps: [
             {
-              label: 'لگاریتم‌گیری با مک‌لورن',
-              text: 'چون $\\ln(1-u) \\sim -u$:',
-              latex: '\\ln y = \\lim_{x\\to 0}\\frac{\\ln\\left(1 - \\frac{x^2}{6} + \\dots\\right)}{x^2} = -\\frac{1}{6}',
+              label: 'تشخیص ابهام و لگاریتم‌گیری',
+              text: 'در $x\\to 0$ داریم $\\frac{\\sin x}{x}\\to 1$ و $\\frac{1}{x^2}\\to +\\infty$ (ابهام $1^\\infty$)؛ از دو طرف $\\ln$ می‌گیریم:',
+              latex: '\\ln y = \\lim_{x\\to 0}\\frac{\\ln\\left(\\frac{\\sin x}{x}\\right)}{x^2} \\quad \\left(\\frac{0}{0}\\right)',
+            },
+            {
+              label: 'بسط مک‌لورن و هم‌ارزی لگاریتم',
+              text: 'بسط $\\sin x = x - \\frac{x^3}{6} + O(x^5)$ را تقسیم بر $x$ می‌کنیم و از $\\ln(1+u)=u+O(u^2)$ بهره می‌بریم:',
+              latex: '\\ln y = \\lim_{x\\to 0}\\frac{\\ln\\left(1 - \\frac{x^2}{6} + O(x^4)\\right)}{x^2} = \\lim_{x\\to 0}\\frac{-\\frac{x^2}{6} + O(x^4)}{x^2} = -\\frac{1}{6}',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'با قرار دادن $L = -\\frac{1}{6}$ در $y = e^L$:',
+              latex: 'y = e^{-1/6}',
             },
           ],
           answerLatex: 'e^{-1/6}',
@@ -250,14 +360,24 @@ export const ch02: ChapterData = {
           hint: 'دو جمله را جداگانه حساب کنید: جمله اول $1$ و جمله دوم از نوع $0^{+\\infty} = 0$ است (اصلاً مبهم نیست!).',
           steps: [
             {
-              label: 'جمله اول',
-              text: 'با $\\ln$ و هوپیتال:',
-              latex: '\\lim_{x\\to 0^+}(-\\sin x\\ln x) = 0 \\Rightarrow \\lim_{x\\to 0^+}(1/x)^{\\sin x} = e^0 = 1',
+              label: 'تفکیک دو جمله و تشخیص نوع ابهام',
+              text: 'حد را به دو بخش $y_1 = (\\frac{1}{x})^{\\sin x}$ (ابهام $\\infty^0$) و $y_2 = (\\sin x)^{\\frac{1}{x}}$ (فرم غیرمبهم $0^{+\\infty}$) تقسیم می‌کنیم:',
+              latex: 'L_1 = \\lim_{x\\to 0^+}\\left(\\frac{1}{x}\\right)^{\\sin x} \\;(\\infty^0), \\qquad L_2 = \\lim_{x\\to 0^+}(\\sin x)^{\\frac{1}{x}} \\;(0^{+\\infty})',
             },
             {
-              label: 'جمله دوم (غیرمبهم)',
-              text: 'پایه به $0^+$ و توان به $+\\infty$ میل می‌کند پس حاصل $0$ است:',
-              latex: '1 + 0 = 1',
+              label: 'لگاریتم‌گیری و هوپیتال برای جمله اول',
+              text: 'برای $y_1$ داریم $\\ln y_1 = -\\sin x\\ln x = \\frac{-\\ln x}{\\csc x}$ (فرم $\\frac{\\infty}{\\infty}$)؛ هوپیتال می‌زنیم:',
+              latex: '\\ln L_1 = \\lim_{x\\to 0^+}\\frac{-1/x}{-\\csc x\\cot x} = \\lim_{x\\to 0^+}\\frac{\\sin^2 x}{x\\cos x} = \\lim_{x\\to 0^+}\\left(\\frac{\\sin x}{x}\\cdot\\tan x\\right) = 1\\cdot 0 = 0',
+            },
+            {
+              label: 'محاسبه مقدار نهایی جمله اول و دوم',
+              text: 'برای جمله اول $L_1 = e^0 = 1$ و برای جمله دوم چون پایه در $(0,1)$ به $0^+$ و توان به $+\\infty$ میل می‌کند، $L_2 = 0$ است:',
+              latex: 'L_1 = e^0 = 1, \\qquad L_2 = 0',
+            },
+            {
+              label: 'جمع دو حد',
+              text: 'چون هر دو حد متناهی و موجودند، مجموع آن‌ها برابر است با:',
+              latex: 'L = L_1 + L_2 = 1 + 0 = 1',
             },
           ],
           answerLatex: '1',
@@ -271,9 +391,19 @@ export const ch02: ChapterData = {
           hint: 'کسر را به صورت $1 - \\frac{1}{x+2}$ بنویسید.',
           steps: [
             {
-              label: 'تبدیل به فرم استاندارد e',
-              text: 'ضرب توان در اختلاف پایه از ۱:',
-              latex: '\\ln y = \\lim_{x\\to+\\infty} x\\cdot\\left(\\frac{-1}{x+2}\\right) = -1 \\Rightarrow y = e^{-1}',
+              label: 'تشخیص ابهام و بازنویسی پایه',
+              text: 'در $x\\to +\\infty$ پایه به $1$ و توان به $+\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ پایه را به صورت $1+u$ نوشته و $\\ln$ می‌گیریم:',
+              latex: '\\frac{x+1}{x+2} = 1 - \\frac{1}{x+2} \\implies \\ln y = \\lim_{x\\to+\\infty} x\\ln\\left(1 - \\frac{1}{x+2}\\right)',
+            },
+            {
+              label: 'هم‌ارزی لگاریتم و محاسبه حد',
+              text: 'چون $-\\frac{1}{x+2}\\to 0$، از هم‌ارزی $\\ln(1+u)\\sim u$ استفاده می‌کنیم:',
+              latex: '\\ln y = \\lim_{x\\to+\\infty} x\\cdot\\left(\\frac{-1}{x+2}\\right) = \\lim_{x\\to+\\infty}\\frac{-x}{x+2} = -1',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'از $\\ln y = -1$ مقدار نهایی حد به دست می‌آید:',
+              latex: 'y = e^{-1}',
             },
           ],
           answerLatex: 'e^{-1}',
@@ -286,14 +416,24 @@ export const ch02: ChapterData = {
           hint: 'کسر برابر $1 + \\frac{2\\alpha+8}{-4x-8}$ است؛ لگاریتم حد را برابر $0$ بگذارید.',
           steps: [
             {
-              label: 'محاسبه لگاریتم حد',
-              text: 'با $\\ln(1+u) \\sim u$:',
-              latex: '\\ln y = \\lim_{x\\to\\infty}(\\alpha x - 6)\\frac{2\\alpha + 8}{-4x - 8} = \\frac{\\alpha(2\\alpha+8)}{-4} = 0',
+              label: 'تشخیص ابهام و نوشتن پایه به شکل 1+u',
+              text: 'در $x\\to\\infty$ پایه به $\\frac{-4}{-4}=1$ و توان به $\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ کسر را تفکیک می‌کنیم:',
+              latex: '\\frac{-4x+2\\alpha}{-4x-8} = \\frac{(-4x-8)+(2\\alpha+8)}{-4x-8} = 1 + \\frac{2\\alpha+8}{-4x-8}',
+            },
+            {
+              label: 'لگاریتم‌گیری و هم‌ارزی',
+              text: 'با گرفتن $\\ln$ و استفاده از $\\ln(1+u)\\sim u$ برای $u=\\frac{2\\alpha+8}{-4x-8}\\to 0$:',
+              latex: '\\ln y = \\lim_{x\\to\\infty}(\\alpha x - 6)\\ln\\left(1 + \\frac{2\\alpha+8}{-4x-8}\\right) = \\lim_{x\\to\\infty}\\frac{(\\alpha x - 6)(2\\alpha+8)}{-4x-8}',
+            },
+            {
+              label: 'محاسبه حد و بازگشت به فرم نمایی',
+              text: 'نسبت ضرایب $x$ در صورت و مخرج برابر $\\frac{\\alpha(2\\alpha+8)}{-4}$ است؛ پس:',
+              latex: '\\ln y = \\frac{\\alpha(2\\alpha+8)}{-4} \\implies y = e^{\\frac{\\alpha(2\\alpha+8)}{-4}}',
             },
             {
               label: 'حل معادله با شرط α ≠ 0',
-              text: 'چون $\\alpha \\ne 0$ است، پس $2\\alpha+8=0$:',
-              latex: '\\alpha = -4',
+              text: 'شرط $y=1$ معادل $\\ln y = 0$ است؛ چون $\\alpha\\ne 0$، باید عامل دوم صفر شود:',
+              latex: '\\frac{\\alpha(2\\alpha+8)}{-4} = 0 \\xrightarrow{\\alpha \\ne 0} 2\\alpha + 8 = 0 \\implies \\alpha = -4',
             },
           ],
           answerLatex: '\\alpha = -4',
@@ -322,14 +462,19 @@ export const ch02: ChapterData = {
           hint: 'مخرج از مرتبه $x^4$ است؛ پس بسط صورت را هم تا جمله $x^4$ بنویسید.',
           steps: [
             {
-              label: 'نوشتن بسط‌ها تا مرتبه x^4',
-              text: 'جایگذاری $x^2$ در $\\cos$ و $x^4$ در $e^u$ و $\\sin u$:',
-              latex: '\\cos(x^2) \\approx 1 - \\frac{x^4}{2}, \\quad e^{x^4} \\approx 1 + x^4, \\quad \\sin(x^4) \\approx x^4',
+              label: 'تشخیص ابهام و تعیین مرتبه لازم',
+              text: 'در $x\\to 0$ صورت به $1-1=0$ و مخرج به $0$ میل می‌کند (ابهام $\\frac{0}{0}$). چون $\\sin(x^4)\\sim x^4$، بسط‌ها را تا مرتبه $x^4$ می‌نویسیم:',
+              latex: '\\lim_{x\\to 0}\\frac{\\cos(x^2) - e^{x^4}}{\\sin(x^4)} \\quad \\left(\\frac{0}{0}\\right), \\qquad \\sin(x^4) = x^4 + O(x^{12})',
             },
             {
-              label: 'جایگذاری در کسر',
-              text: 'ساده‌سازی صورت:',
-              latex: '\\lim_{x\\to 0}\\frac{(1 - \\frac{1}{2}x^4) - (1 + x^4)}{x^4} = -\\frac{3}{2}',
+              label: 'نوشتن بسط مک‌لورن صورت تا مرتبه x^4',
+              text: 'در بسط $\\cos u = 1 - \\frac{u^2}{2!} + O(u^4)$ قرار می‌دهیم $u=x^2$ و در $e^v = 1 + v + O(v^2)$ قرار می‌دهیم $v=x^4$:',
+              latex: '\\cos(x^2) = 1 - \\frac{x^4}{2} + O(x^8), \\qquad e^{x^4} = 1 + x^4 + O(x^8)',
+            },
+            {
+              label: 'جایگذاری، ساده‌سازی و محاسبه حد',
+              text: 'بسط‌ها را در کسر جایگذاری کرده و صورت و مخرج را بر $x^4$ تقسیم می‌کنیم:',
+              latex: '\\lim_{x\\to 0}\\frac{\\left(1 - \\frac{1}{2}x^4\\right) - (1 + x^4) + O(x^8)}{x^4 + O(x^{12})} = \\lim_{x\\to 0}\\frac{-\\frac{3}{2}x^4 + O(x^8)}{x^4 + O(x^{12})} = -\\frac{3}{2}',
             },
           ],
           answerLatex: '-\\frac{3}{2}',
@@ -342,14 +487,24 @@ export const ch02: ChapterData = {
           hint: 'جملات درجه ۱ و ۳ در صورت و مخرج حذف می‌شوند؛ پس بسط را تا درجه ۵ ادامه دهید.',
           steps: [
             {
-              label: 'بسط تا مرتبه ۵',
-              text: 'محاسبه جملات $x^5$:',
-              latex: '\\sin(2x) \\approx 2x - \\frac{4}{3}x^3 + \\frac{4}{15}x^5, \\qquad x\\cos x \\approx x - \\frac{1}{2}x^3 + \\frac{1}{24}x^5',
+              label: 'تشخیص ابهام و تعیین مرتبه لازم',
+              text: 'در $x\\to 0$ کسر ابهام $\\frac{0}{0}$ دارد. چون جملات $x$ و $x^3$ در صورت و مخرج خنثی می‌شوند، بسط مک‌لورن را تا مرتبه $x^5$ می‌نویسیم:',
+              latex: '\\lim_{x\\to 0}\\frac{\\sin(2x) - 2x + \\frac{4}{3}x^3}{x\\cos x - x + \\frac{1}{2}x^3} \\quad \\left(\\frac{0}{0}\\right)',
             },
             {
-              label: 'تقسیم ضرایب x^5',
-              text: 'پس از حذف جملات درجه‌پایین:',
-              latex: '\\frac{4/15}{1/24} = \\frac{96}{15} = \\frac{32}{5}',
+              label: 'بسط مک‌لورن صورت تا مرتبه x^5',
+              text: 'در بسط $\\sin u = u - \\frac{u^3}{6} + \\frac{u^5}{120} + O(u^7)$ مقدار $u=2x$ می‌گذاریم:',
+              latex: '\\sin(2x) = 2x - \\frac{8x^3}{6} + \\frac{32x^5}{120} + O(x^7) = 2x - \\frac{4}{3}x^3 + \\frac{4}{15}x^5 + O(x^7)',
+            },
+            {
+              label: 'بسط مک‌لورن مخرج تا مرتبه x^5',
+              text: 'بسط $\\cos x = 1 - \\frac{x^2}{2} + \\frac{x^4}{24} + O(x^6)$ را در $x$ ضرب می‌کنیم:',
+              latex: 'x\\cos x = x - \\frac{1}{2}x^3 + \\frac{1}{24}x^5 + O(x^7)',
+            },
+            {
+              label: 'جایگذاری و محاسبه نسبت ضرایب x^5',
+              text: 'پس از حذف جملات درجه ۱ و ۳ در صورت و مخرج، بر $x^5$ تقسیم می‌کنیم:',
+              latex: '\\lim_{x\\to 0}\\frac{\\frac{4}{15}x^5 + O(x^7)}{\\frac{1}{24}x^5 + O(x^7)} = \\frac{4/15}{1/24} = \\frac{96}{15} = \\frac{32}{5}',
             },
           ],
           answerLatex: '\\frac{32}{5}',
@@ -362,14 +517,24 @@ export const ch02: ChapterData = {
           hint: 'به جای به توان ۲ رساندن بسط $\\sin x$، از اتحاد $\\sin^2 x = \\frac{1-\\cos 2x}{2}$ استفاده کنید.',
           steps: [
             {
-              label: 'بسط sin^2 x تا مرتبه ۶',
-              text: 'بسط $\\cos(2x) \\approx 1 - \\frac{4x^2}{2!} + \\frac{16x^4}{4!} - \\frac{64x^6}{6!}$:',
-              latex: '\\sin^2 x \\approx x^2 - \\frac{1}{3}x^4 + \\frac{2}{45}x^6',
+              label: 'تشخیص ابهام و تبدیل مثلثاتی',
+              text: 'در $x\\to 0$ ابهام $\\frac{0}{0}$ داریم و مخرج $x^6$ است؛ برای سادگی از اتحاد نصف زاویه استفاده می‌کنیم:',
+              latex: '\\sin^2 x = \\frac{1 - \\cos(2x)}{2}',
             },
             {
-              label: 'محاسبه حد',
-              text: 'جایگذاری در صورت:',
-              latex: '\\lim_{x\\to 0}\\frac{\\frac{2}{45}x^6}{x^6} = \\frac{2}{45}',
+              label: 'بسط مک‌لورن cos(2x) تا مرتبه x^6',
+              text: 'در بسط $\\cos u = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} - \\frac{u^6}{6!} + O(u^8)$ قرار می‌دهیم $u=2x$:',
+              latex: '\\cos(2x) = 1 - \\frac{4x^2}{2} + \\frac{16x^4}{24} - \\frac{64x^6}{720} + O(x^8) = 1 - 2x^2 + \\frac{2}{3}x^4 - \\frac{4}{45}x^6 + O(x^8)',
+            },
+            {
+              label: 'بسط sin^2 x تا مرتبه x^6',
+              text: 'با جایگذاری در $\\frac{1-\\cos(2x)}{2}$ بسط دقیق $\\sin^2 x$ به دست می‌آید:',
+              latex: '\\sin^2 x = x^2 - \\frac{1}{3}x^4 + \\frac{2}{45}x^6 + O(x^8)',
+            },
+            {
+              label: 'جایگذاری در کسر و محاسبه حد',
+              text: 'جملات $x^2$ و $x^4$ حذف می‌شوند و نسبت ضرایب $x^6$ باقی می‌ماند:',
+              latex: '\\lim_{x\\to 0}\\frac{\\left(x^2 - \\frac{1}{3}x^4 + \\frac{2}{45}x^6 + O(x^8)\\right) - x^2 + \\frac{1}{3}x^4}{x^6} = \\lim_{x\\to 0}\\frac{\\frac{2}{45}x^6 + O(x^8)}{x^6} = \\frac{2}{45}',
             },
           ],
           answerLatex: '\\frac{2}{45}',
@@ -384,9 +549,19 @@ export const ch02: ChapterData = {
           hint: 'از بسط $\\sin^2 x \\approx x^2 - \\frac{1}{3}x^4$ استفاده کنید.',
           steps: [
             {
-              label: 'جایگذاری بسط مک‌لورن',
-              text: 'با $\\sin^2 x = x^2 - \\frac{1}{3}x^4 + O(x^6)$:',
-              latex: '\\lim_{x\\to 0}\\frac{(x^2 - \\frac{1}{3}x^4) - x^2}{x^4} = -\\frac{1}{3}',
+              label: 'تشخیص ابهام و تعیین مرتبه بسط',
+              text: 'در $x\\to 0$ کسر ابهام $\\frac{0}{0}$ دارد و مخرج از مرتبه $x^4$ است؛ پس بسط $\\sin^2 x$ را تا $x^4$ می‌نویسیم:',
+              latex: '\\lim_{x\\to 0}\\frac{\\sin^2 x - x^2}{x^4} \\quad \\left(\\frac{0}{0}\\right)',
+            },
+            {
+              label: 'نوشتن بسط مک‌لورن sin^2 x تا مرتبه x^4',
+              text: 'با به توان ۲ رساندن $\\sin x = x - \\frac{x^3}{6} + O(x^5)$ داریم:',
+              latex: '\\sin^2 x = \\left(x - \\frac{x^3}{6} + O(x^5)\\right)^2 = x^2 - \\frac{1}{3}x^4 + O(x^6)',
+            },
+            {
+              label: 'جایگذاری و محاسبه حد',
+              text: 'پس از حذف $x^2$ و تقسیم صورت و مخرج بر $x^4$:',
+              latex: '\\lim_{x\\to 0}\\frac{\\left(x^2 - \\frac{1}{3}x^4 + O(x^6)\\right) - x^2}{x^4} = \\lim_{x\\to 0}\\left(-\\frac{1}{3} + O(x^2)\\right) = -\\frac{1}{3}',
             },
           ],
           answerLatex: '-\\frac{1}{3}',
@@ -399,14 +574,19 @@ export const ch02: ChapterData = {
           hint: 'دو بار بسط $\\sin u \\approx u - \\frac{u^3}{6}$ را تو در تو به کار ببرید.',
           steps: [
             {
-              label: 'بسط تو در تو تا x^3',
-              text: 'با $u = \\sin x \\approx x - \\frac{x^3}{6}$:',
-              latex: '\\sin(\\sin x) \\approx \\left(x - \\frac{x^3}{6}\\right) - \\frac{1}{6}\\left(x - \\frac{x^3}{6}\\right)^3 \\approx x - \\frac{1}{3}x^3',
+              label: 'تشخیص ابهام و تعیین مرتبه لازم',
+              text: 'در $x\\to 0$ ابهام $\\frac{0}{0}$ داریم و مخرج $x^3$ است؛ پس باید $\\sin(\\sin x)$ را تا مرتبه $x^3$ بسط دهیم:',
+              latex: '\\sin x = x - \\frac{x^3}{6} + O(x^5)',
             },
             {
-              label: 'محاسبه حد',
-              text: 'جایگذاری در صورت:',
-              latex: '\\lim_{x\\to 0}\\frac{x - (x - \\frac{1}{3}x^3)}{x^3} = \\frac{1}{3}',
+              label: 'بسط تو در توی sin(sin x) تا مرتبه x^3',
+              text: 'بسط $u = \\sin x$ را در $\\sin u = u - \\frac{u^3}{6} + O(u^5)$ جایگذاری کرده و جملات با توان بالاتر از $3$ را در $O(x^5)$ می‌بریم:',
+              latex: '\\sin(\\sin x) = \\left(x - \\frac{x^3}{6} + O(x^5)\\right) - \\frac{1}{6}\\left(x - \\frac{x^3}{6} + O(x^5)\\right)^3 + O(x^5) = x - \\frac{x^3}{6} - \\frac{x^3}{6} + O(x^5) = x - \\frac{1}{3}x^3 + O(x^5)',
+            },
+            {
+              label: 'ساده‌سازی و محاسبه حد نهایی',
+              text: 'عبارت به دست آمده را در صورت قرار داده و بر $x^3$ تقسیم می‌کنیم:',
+              latex: '\\lim_{x\\to 0}\\frac{x - \\left(x - \\frac{1}{3}x^3 + O(x^5)\\right)}{x^3} = \\lim_{x\\to 0}\\frac{\\frac{1}{3}x^3 + O(x^5)}{x^3} = \\frac{1}{3}',
             },
           ],
           answerLatex: '\\frac{1}{3}',
@@ -419,9 +599,19 @@ export const ch02: ChapterData = {
           hint: '$e^x - 1 - x \\sim \\frac{x^2}{2}$ و $\\sin x - x \\sim -\\frac{x^3}{6}$.',
           steps: [
             {
-              label: 'جایگذاری هم‌ارزی‌ها',
-              text: 'صورت از مرتبه $x^4$ و مخرج نیز از مرتبه $x^4$ است:',
-              latex: '\\lim_{x\\to 0}\\frac{(x^2/2)^2 \\cdot 1}{x(-x^3/6)} = \\frac{1/4}{-1/6} = -\\frac{3}{2}',
+              label: 'تشخیص ابهام و نوشتن بسط‌های لازم',
+              text: 'در $x\\to 0$ ابهام $\\frac{0}{0}$ داریم؛ بسط مک‌لورن $e^x$ تا مرتبه $x^2$ و $\\sin x$ تا مرتبه $x^3$ را می‌نویسیم:',
+              latex: 'e^x - 1 - x = \\frac{x^2}{2} + O(x^3), \\qquad \\sin x - x = -\\frac{x^3}{6} + O(x^5), \\qquad \\cos x = 1 + O(x^2)',
+            },
+            {
+              label: 'تشکیل جملات غالب صورت و مخرج',
+              text: 'صورت از مرتبه $(x^2)^2 = x^4$ و مخرج نیز از مرتبه $x\\cdot x^3 = x^4$ است:',
+              latex: '\\frac{\\left(\\frac{x^2}{2} + O(x^3)\\right)^2(1 + O(x^2))}{x\\left(-\\frac{x^3}{6} + O(x^5)\\right)} = \\frac{\\frac{1}{4}x^4 + O(x^5)}{-\\frac{1}{6}x^4 + O(x^6)}',
+            },
+            {
+              label: 'ساده‌سازی و محاسبه حد',
+              text: 'با تقسیم صورت و مخرج بر $x^4$ و میل دادن $x\\to 0$:',
+              latex: '\\lim_{x\\to 0}\\frac{\\frac{1}{4} + O(x)}{-\\frac{1}{6} + O(x^2)} = \\frac{1/4}{-1/6} = -\\frac{3}{2}',
             },
           ],
           answerLatex: '-\\frac{3}{2}',
@@ -434,9 +624,19 @@ export const ch02: ChapterData = {
           hint: 'در بسط $\\cos u = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} - \\dots$، مقدار $u = x^4$ بگذارید.',
           steps: [
             {
-              label: 'جایگذاری u = x^4',
-              text: 'دو جمله اول با $-1 + \\frac{1}{2}x^8$ حذف می‌شوند:',
-              latex: '\\cos(x^4) \\approx 1 - \\frac{x^8}{2} + \\frac{x^{16}}{24} \\Rightarrow \\lim_{x\\to 0}\\frac{x^{16}/24}{x^{16}} = \\frac{1}{24}',
+              label: 'تشخیص ابهام و تعیین مرتبه بسط',
+              text: 'در $x\\to 0$ ابهام $\\frac{0}{0}$ داریم و مخرج $x^{16}$ است؛ با $u=x^4$ باید بسط $\\cos u$ را تا $u^4 = x^{16}$ بنویسیم:',
+              latex: '\\cos u = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} + O(u^6)',
+            },
+            {
+              label: 'جایگذاری u = x^4 در بسط مک‌لورن',
+              text: 'با قرار دادن $u=x^4$ دو جمله اول دقیقاً قرینه جملات صورت می‌شوند:',
+              latex: '\\cos(x^4) = 1 - \\frac{x^8}{2} + \\frac{x^{16}}{24} + O(x^{24})',
+            },
+            {
+              label: 'ساده‌سازی صورت و محاسبه حد',
+              text: 'پس از حذف $1$ و $-\\frac{1}{2}x^8$، صورت و مخرج را بر $x^{16}$ تقسیم می‌کنیم:',
+              latex: '\\lim_{x\\to 0}\\frac{\\left(1 - \\frac{1}{2}x^8 + \\frac{1}{24}x^{16} + O(x^{24})\\right) - 1 + \\frac{1}{2}x^8}{x^{16}} = \\lim_{x\\to 0}\\left(\\frac{1}{24} + O(x^8)\\right) = \\frac{1}{24}',
             },
           ],
           answerLatex: '\\frac{1}{24}',
@@ -449,14 +649,24 @@ export const ch02: ChapterData = {
           hint: 'مخرج هم‌ارز $x^4$ است؛ بسط صورت را تا $x^4$ بنویسید.',
           steps: [
             {
-              label: 'بسط صورت تا x^4',
-              text: '$\\cos x \\approx 1 - \\frac{x^2}{2} + \\frac{x^4}{24}$ و $\\frac{1}{2}x\\sin x \\approx \\frac{x^2}{2} - \\frac{x^4}{12}$:',
-              latex: '\\text{صورت} \\approx \\left(\\frac{1}{24} - \\frac{1}{12}\\right)x^4 = -\\frac{1}{24}x^4',
+              label: 'تشخیص ابهام و تعیین مرتبه مخرج',
+              text: 'در $x\\to 0$ ابهام $\\frac{0}{0}$ داریم. چون $\\ln(1+x) = x + O(x^2)$، مخرج از مرتبه $x^4$ است:',
+              latex: '[\\ln(1+x)]^4 = \\left(x + O(x^2)\\right)^4 = x^4 + O(x^5)',
             },
             {
-              label: 'تقسیم بر مخرج هم‌ارز x^4',
-              text: 'چون $\\ln(1+x) \\sim x$:',
-              latex: '\\lim_{x\\to 0}\\frac{-x^4/24}{x^4} = -\\frac{1}{24}',
+              label: 'بسط مک‌لورن جملات صورت تا مرتبه x^4',
+              text: 'بسط $\\cos x$ تا $x^4$ و بسط $\\sin x$ تا $x^3$ (که پس از ضرب در $\\frac{1}{2}x$ به $x^4$ می‌رسد) را می‌نویسیم:',
+              latex: '\\cos x = 1 - \\frac{x^2}{2} + \\frac{x^4}{24} + O(x^6), \\qquad \\frac{1}{2}x\\sin x = \\frac{1}{2}x\\left(x - \\frac{x^3}{6} + O(x^5)\\right) = \\frac{x^2}{2} - \\frac{x^4}{12} + O(x^6)',
+            },
+            {
+              label: 'جمع و ساده‌سازی صورت',
+              text: 'جملات ثابت و $x^2$ در صورت کاملاً حذف می‌شوند و فقط جمله $x^4$ باقی می‌ماند:',
+              latex: '\\cos x - 1 + \\frac{1}{2}x\\sin x = \\left(\\frac{1}{24} - \\frac{1}{12}\\right)x^4 + O(x^6) = -\\frac{1}{24}x^4 + O(x^6)',
+            },
+            {
+              label: 'تقسیم بر مخرج و محاسبه حد',
+              text: 'صورت و مخرج را بر $x^4$ تقسیم کرده و $x\\to 0$ را می‌گیریم:',
+              latex: '\\lim_{x\\to 0}\\frac{-\\frac{1}{24}x^4 + O(x^6)}{x^4 + O(x^5)} = -\\frac{1}{24}',
             },
           ],
           answerLatex: '-\\frac{1}{24}',
@@ -469,14 +679,19 @@ export const ch02: ChapterData = {
           hint: 'ابهام $1^\\infty$ است؛ $\\ln$ بگیرید و یک بار هوپیتال بزنید.',
           steps: [
             {
-              label: 'لگاریتم‌گیری و هوپیتال',
-              text: 'مشتق $a^{x+1}$ برابر $a^{x+1}\\ln a$ است:',
-              latex: '\\ln y = \\lim_{x\\to 0}\\frac{a^{x+1}\\ln a + b^{x+1}\\ln b}{a^{x+1}+b^{x+1}} = \\frac{a\\ln a + b\\ln b}{a+b}',
+              label: 'تشخیص ابهام و لگاریتم‌گیری',
+              text: 'در $x\\to 0$ پایه به $\\frac{a+b}{a+b}=1$ و توان به $\\infty$ میل می‌کند (ابهام $1^\\infty$)؛ با گرفتن $\\ln$ به کسر $\\frac{0}{0}$ می‌رسیم:',
+              latex: '\\ln y = \\lim_{x\\to 0}\\frac{\\ln\\left(a^{x+1}+b^{x+1}\\right) - \\ln(a+b)}{x} \\quad \\left(\\frac{0}{0}\\right)',
             },
             {
-              label: 'تبدیل به فرم نمایی',
-              text: 'نوشتن به صورت $y = e^{\\ln y}$:',
-              latex: 'y = \\left(a^a b^b\\right)^{\\frac{1}{a+b}}',
+              label: 'اعمال قاعده هوپیتال',
+              text: 'مشتق $a^{x+1}$ برابر $a^{x+1}\\ln a$ و مشتق مخرج $1$ است؛ با جایگذاری $x=0$:',
+              latex: '\\ln y \\stackrel{\\text{HOP}}{=} \\lim_{x\\to 0}\\frac{a^{x+1}\\ln a + b^{x+1}\\ln b}{a^{x+1}+b^{x+1}} = \\frac{a\\ln a + b\\ln b}{a+b} = \\ln\\left(a^a b^b\\right)^{\\frac{1}{a+b}}',
+            },
+            {
+              label: 'بازگشت به فرم نمایی',
+              text: 'با نوشتن $y = e^{\\ln y}$ حاصل نهایی حد به دست می‌آید:',
+              latex: 'y = e^{\\ln\\left(a^a b^b\\right)^{\\frac{1}{a+b}}} = \\left(a^a b^b\\right)^{\\frac{1}{a+b}}',
             },
           ],
           answerLatex: '\\left(a^a b^b\\right)^{\\frac{1}{a+b}}',
@@ -504,14 +719,19 @@ export const ch02: ChapterData = {
           hint: 'برای هر $k$ بنویسید $x^k - 1 < [x^k] \\le x^k$ و از مجموع تصاعد هندسی استفاده کنید.',
           steps: [
             {
-              label: 'جمع نامساوی‌ها',
-              text: 'مجموع $x+x^2+\\dots+x^n$ برابر $\\frac{x(x^n-1)}{x-1}$ است:',
+              label: 'ساخت نامساوی جزء صحیح برای هر جمله',
+              text: 'برای هر $k = 1, 2, \\dots, n$ نامساوی پایه جزء صحیح را می‌نویسیم:',
+              latex: 'x^k - 1 < [x^k] \\le x^k',
+            },
+            {
+              label: 'جمع‌زدن نامساوی‌ها با تصاعد هندسی',
+              text: 'با جمع از $k=1$ تا $n$ و استفاده از فرمول مجموع تصاعد هندسی $\\sum_{k=1}^n x^k = \\frac{x(x^n-1)}{x-1}$:',
               latex: '\\frac{x(x^n-1)}{x-1} - n < \\sum_{k=1}^n [x^k] \\le \\frac{x(x^n-1)}{x-1}',
             },
             {
-              label: 'تقسیم بر x^n و حدگیری',
-              text: 'چون $x>1$، داریم $\\lim \\frac{n}{x^n}=0$ و $\\lim \\frac{x^n-1}{x^n}=1$:',
-              latex: '\\frac{x}{x-1} \\le \\lim_{n\\to\\infty}\\frac{\\sum_{k=1}^n [x^k]}{x^n} \\le \\frac{x}{x-1}',
+              label: 'تقسیم بر x^n و اعمال قضیه فشردگی',
+              text: 'چون $x>1$، با تقسیم بر $x^n>0$ داریم $\\lim_{n\\to\\infty}\\frac{n}{x^n}=0$ و $\\lim_{n\\to\\infty}\\frac{x^n-1}{x^n}=1$؛ پس هر دو کران به $\\frac{x}{x-1}$ میل می‌کنند:',
+              latex: '\\frac{x}{x-1}\\left(1-\\frac{1}{x^n}\\right) - \\frac{n}{x^n} < \\frac{\\sum_{k=1}^n [x^k]}{x^n} \\le \\frac{x}{x-1}\\left(1-\\frac{1}{x^n}\\right) \\implies \\lim_{n\\to\\infty}\\frac{\\sum_{k=1}^n [x^k]}{x^n} = \\frac{x}{x-1}',
             },
           ],
           answerLatex: '\\frac{x}{x-1}',
@@ -523,14 +743,19 @@ export const ch02: ChapterData = {
           hint: 'جمله آخر برابر ۱ است و هر $n$ جمله حداکثر ۱ هستند؛ پس کل مجموع بین $1$ و $n$ است.',
           steps: [
             {
-              label: 'محصور کردن مجموع',
-              text: 'مجموع بزرگ‌تر یا مساوی آخرین جمله ($1$) و کوچک‌تر یا مساوی $n$ است:',
-              latex: '1 \\le \\sum_{k=1}^n \\left(\\frac{k}{n}\\right)^k \\le n \\implies 1 \\le \\left[\\sum_{k=1}^n \\left(\\frac{k}{n}\\right)^k\\right]^{1/n} \\le n^{1/n}',
+              label: 'ساخت نامساوی فشردگی برای مجموع',
+              text: 'همه جملات مثبت و کوچک‌تر یا مساوی $1$ هستند و جمله آخر برابر $(\\frac{n}{n})^n = 1$ است؛ پس مجموع بین $1$ و $n$ قرار دارد:',
+              latex: '1 \\le \\sum_{k=1}^n \\left(\\frac{k}{n}\\right)^k \\le \\underbrace{1 + 1 + \\dots + 1}_{n \\text{ بار}} = n',
             },
             {
-              label: 'حد کران بالا',
-              text: 'چون $\\lim_{n\\to\\infty} n^{1/n} = e^{\\lim \\frac{\\ln n}{n}} = e^0 = 1$، طبق قضیه فشردگی:',
-              latex: '\\lim_{n\\to+\\infty} \\left[\\dots\\right]^{1/n} = 1',
+              label: 'گرفتن ریشه n-ام از طرفین نامساوی',
+              text: 'چون تابع $t \\mapsto t^{1/n}$ صعودی است، توان $\\frac{1}{n}$ جهت نامساوی را حفظ می‌کند:',
+              latex: '1^{1/n} \\le \\left[\\sum_{k=1}^n \\left(\\frac{k}{n}\\right)^k\\right]^{\\frac{1}{n}} \\le n^{\\frac{1}{n}}',
+            },
+            {
+              label: 'محاسبه حد کران‌ها و نتیجه‌گیری',
+              text: 'کران پایین برابر $1$ است و برای کران بالا داریم $\\lim_{n\\to\\infty} n^{1/n} = e^{\\lim \\frac{\\ln n}{n}} = e^0 = 1$؛ پس طبق قضیه فشردگی:',
+              latex: '\\lim_{n\\to+\\infty}\\left[\\sum_{k=1}^n \\left(\\frac{k}{n}\\right)^k\\right]^{\\frac{1}{n}} = 1',
             },
           ],
           answerLatex: '1',
@@ -545,14 +770,19 @@ export const ch02: ChapterData = {
           hint: 'برای هر $m$ بنویسید $mx - 1 < [mx] \\le mx$ و از $\\sum_{m=1}^n m = \\frac{n(n+1)}{2}$ استفاده کنید.',
           steps: [
             {
-              label: 'جمع‌زدن نامساوی‌ها از m=1 تا n',
-              text: 'تشکیل کران پایین و بالا:',
+              label: 'نوشتن نامساوی جزء صحیح برای هر جمله',
+              text: 'برای هر $m = 1, 2, \\dots, n$ نامساوی پایه جزء صحیح را اعمال می‌کنیم:',
+              latex: 'mx - 1 < [mx] \\le mx',
+            },
+            {
+              label: 'جمع‌زدن از m=1 تا n',
+              text: 'با جمع‌زدن نامساوی‌ها و جایگذاری $\\sum_{m=1}^n m = \\frac{n(n+1)}{2}$ کران پایین و بالا تشکیل می‌شود:',
               latex: 'x\\frac{n(n+1)}{2} - n < \\sum_{m=1}^n [mx] \\le x\\frac{n(n+1)}{2}',
             },
             {
-              label: 'تقسیم بر n^2 و حدگیری',
-              text: 'هر دو کران در $n\\to\\infty$ به $\\frac{x}{2}$ میل می‌کنند:',
-              latex: '\\lim_{n\\to+\\infty}\\left(\\frac{x(n+1)}{2n} - \\frac{1}{n}\\right) = \\frac{x}{2} \\implies A = \\frac{x}{2}',
+              label: 'تقسیم بر n^2 و اعمال قضیه فشردگی',
+              text: 'طرفین را بر $n^2 > 0$ تقسیم می‌کنیم؛ در $n\\to +\\infty$ هر دو کران به $\\frac{x}{2}$ میل می‌کنند، پس طبق قضیه فشردگی:',
+              latex: '\\frac{x(n+1)}{2n} - \\frac{1}{n} < \\frac{\\sum_{m=1}^n [mx]}{n^2} \\le \\frac{x(n+1)}{2n} \\implies A = \\frac{x}{2}',
             },
           ],
           answerLatex: 'A = \\frac{x}{2}',

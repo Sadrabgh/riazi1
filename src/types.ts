@@ -43,6 +43,21 @@ export interface PracticeExercise {
   answerLatex: string;
 }
 
+export interface ThomasProblem {
+  id: string;
+  number: string;
+  chapterId: string;
+  chapterNumber: number;
+  stepId: string;
+  sectionRef: string;
+  difficulty: 'پایه' | 'امتحانی' | 'چالشی';
+  question: string;
+  questionLatex?: string;
+  hint: string;
+  steps: WorkedStep[];
+  answerLatex: string;
+}
+
 export interface LessonStep {
   id: string;
   title: string;
